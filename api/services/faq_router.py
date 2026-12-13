@@ -134,6 +134,15 @@ TNEA_UPWARD_MOVEMENT_REPLY = (
 )
 
 
+def _has_phrase(text: str, phrases: tuple[str, ...]) -> bool:
+    """True if any phrase occurs as whole words (\\b...\\b), not as a substring.
+
+    "dates" must not fire on "candidates", "upward" not on "upwards-compatible",
+    and the "cit" code entry not on "city".
+    """
+    return any(re.search(rf"\b{re.escape(p)}\b", text) for p in phrases)
+
+
 def match_instant_faq(query: str) -> Optional[Tuple[str, list[str]]]:
     """Check if query matches a deterministic institutional FAQ for sub-50ms reply."""
     q = query.strip().lower()
@@ -142,7 +151,7 @@ def match_instant_faq(query: str) -> Optional[Tuple[str, list[str]]]:
     code_match = re.search(r"\b(?:code|counselling code|tnea code)\b", q)
     if code_match:
         for key, data in COLLEGE_CODES.items():
-            if key in q:
+            if _has_phrase(q, (key,)):
                 ans = (
                     f"*{data['name']}*\n\n"
                     f"• *TNEA College Code:* *{data['code']}*\n"
@@ -154,9 +163,9 @@ def match_instant_faq(query: str) -> Optional[Tuple[str, list[str]]]:
                 return ans, [f"TNEA Official College Code Directory ({data['code']})"]
 
     # 2. Cutoff calculation formula
-    if any(
-        phrase in q
-        for phrase in (
+    if _has_phrase(
+        q,
+        (
             "how to calculate cutoff",
             "calculate cutoff",
             "cutoff formula",
@@ -164,7 +173,7 @@ def match_instant_faq(query: str) -> Optional[Tuple[str, list[str]]]:
             "how is cutoff calculated",
             "how cutoff is calculated",
             "cutoff calculation",
-        )
+        ),
     ):
         logger.info("instant_faq_hit", topic="cutoff_formula")
         return TNEA_FORMULA_REPLY, [
@@ -172,9 +181,9 @@ def match_instant_faq(query: str) -> Optional[Tuple[str, list[str]]]:
         ]
 
     # 3. Documents required
-    if any(
-        phrase in q
-        for phrase in (
+    if _has_phrase(
+        q,
+        (
             "documents required",
             "certificates required",
             "documents needed",
@@ -182,30 +191,30 @@ def match_instant_faq(query: str) -> Optional[Tuple[str, list[str]]]:
             "document verification",
             "what documents",
             "certificate list",
-        )
+        ),
     ):
         logger.info("instant_faq_hit", topic="documents_required")
         return TNEA_DOCS_REPLY, ["TNEA Official Verification Information Brochure"]
 
     # 4. Counselling stages
-    if any(
-        phrase in q
-        for phrase in (
+    if _has_phrase(
+        q,
+        (
             "counselling process",
             "counseling process",
             "how counselling works",
             "counselling steps",
             "counselling stages",
             "tnea procedure",
-        )
+        ),
     ):
         logger.info("instant_faq_hit", topic="counselling_procedure")
         return TNEA_PROCESS_REPLY, ["TNEA Online Portal Handbook"]
 
     # 5. Counselling Round Schedule & Timeline
-    if any(
-        phrase in q
-        for phrase in (
+    if _has_phrase(
+        q,
+        (
             "schedule",
             "timeline",
             "dates",
@@ -215,22 +224,22 @@ def match_instant_faq(query: str) -> Optional[Tuple[str, list[str]]]:
             "counselling dates",
             "counselling schedule",
             "when is round",
-        )
+        ),
     ):
         logger.info("instant_faq_hit", topic="counselling_schedule")
         return TNEA_SCHEDULE_REPLY, ["TNEA Official Annual Schedule"]
 
     # 6. Upward Movement Explanation
-    if any(
-        phrase in q
-        for phrase in (
+    if _has_phrase(
+        q,
+        (
             "upward movement",
             "upward",
             "what is upward",
             "accept and upward",
             "how upward works",
             "upward option",
-        )
+        ),
     ):
         logger.info("instant_faq_hit", topic="upward_movement")
         return TNEA_UPWARD_MOVEMENT_REPLY, ["TNEA Candidate Choice-Filling Guidance"]

@@ -22,6 +22,7 @@ class AgentState(TypedDict, total=False):
     # Retrieval & evaluation
     rewritten_query: str
     retrieved_chunks: list[dict[str, Any]]
+    tool_outputs: list[str]  # raw output of every tool call (critic grounding)
     sources: list[str]
     is_grounded: bool
 

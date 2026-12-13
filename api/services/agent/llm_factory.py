@@ -55,6 +55,21 @@ def _get_groq_model() -> Any | None:
     return ChatOpenAI(**kwargs)
 
 
+def _get_nvidia_model() -> Any:
+    if not settings.NVIDIA_API_KEY:
+        raise DocumentProcessingError("NVIDIA_API_KEY is not configured.")
+    from langchain_openai import ChatOpenAI
+
+    return ChatOpenAI(
+        model=settings.LLM_MODEL,
+        api_key=SecretStr(settings.NVIDIA_API_KEY),
+        base_url=settings.NVIDIA_BASE_URL,
+        temperature=0.2,
+        max_tokens=settings.NVIDIA_MAX_TOKENS,  # type: ignore[call-arg]
+        max_retries=2,
+    )
+
+
 def _get_openai_model() -> Any:
     from langchain_openai import ChatOpenAI
 
@@ -74,8 +89,31 @@ def get_agent_chat_model() -> Any:
     """Return LangChain chat model with GPT-OSS-20B primary and Gemini fallback."""
     provider = (settings.LLM_PROVIDER or "groq").lower()
 
+    if provider == "nvidia":
+        nvidia_model = _get_nvidia_model()
+        fallback = _get_gemini_model() if settings.LLM_FALLBACK_ENABLED else None
+        logger.info(
+            "agent_llm_configured",
+            primary=f"nvidia ({settings.LLM_MODEL})",
+            fallback="gemini" if fallback is not None else None,
+        )
+        if fallback is not None:
+            return nvidia_model.with_fallbacks([fallback])
+        return nvidia_model
+
     gemini_model = _get_gemini_model()
     groq_model = _get_groq_model()
+
+    if (
+        groq_model is not None
+        and gemini_model is not None
+        and not settings.LLM_FALLBACK_ENABLED
+    ):
+        # Evaluation: a single fixed model, so a provider error is surfaced
+        # instead of being masked by a silent switch to the other provider.
+        primary = gemini_model if provider == "gemini" else groq_model
+        logger.info("agent_llm_configured", primary=provider, fallback=None)
+        return primary
 
     if groq_model is not None and gemini_model is not None:
         if provider == "gemini":

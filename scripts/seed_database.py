@@ -50,20 +50,20 @@ async def seed():
     # 2. Seed Structured TNEA Cutoffs
     print("\n[2/4] Seeding structured TNEA cutoffs table...")
     async with async_session_factory() as db:
-        cutoff_file = "data/tnea_top_colleges_cutoffs.txt"
-        if os.path.exists(cutoff_file):
-            seeded_cutoffs = await seed_cutoffs_from_file(db, cutoff_file)
-            await db.commit()
-            print(f" ✓ TNEA Cutoffs seeded/verified: {seeded_cutoffs} records.")
-        else:
-            print(f" ! Cutoff seed file not found: {cutoff_file}")
+        seeded_cutoffs = await seed_cutoffs_from_file(db)
+        await db.commit()
+        print(f" ✓ TNEA Cutoffs seeded/verified: {seeded_cutoffs} records.")
 
     # 3. Seed Knowledge Base Documents (PDF & Scraped Text)
     print("\n[3/4] Ingesting knowledge-base documents into pgvector...")
     seed_docs = [
-        "data/skcet_tnea_knowledge_base.pdf",
+        "data/tnea_2026_brochure.txt",
+        "data/tnea_2026_schedule.txt",
+        "data/tnea_fee_concessions.txt",
         "data/scraped_colleges/psg_tech_scraped.txt",
-        "data/tnea_top_colleges_cutoffs.txt",
+        "data/tnea_2025_cutoffs.txt",
+        "data/tnea_2024_cutoffs.txt",
+        "data/tnea_2023_cutoffs.txt",
     ]
 
     async with async_session_factory() as db:

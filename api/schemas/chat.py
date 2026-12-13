@@ -1,4 +1,4 @@
-from typing import List, Optional
+from typing import Any, Dict, List, Optional
 
 from pydantic import BaseModel, Field, field_validator
 
@@ -17,6 +17,14 @@ class ChatRequest(BaseModel):
             "for a one-off, stateless question."
         ),
         examples=["student-42"],
+    )
+    debug: bool = Field(
+        default=False,
+        description=(
+            "Evaluation only: when true the response includes a `debug` object "
+            "(pipeline path, model, tool calls, chunk ids, verifier result, "
+            "per-stage timings)."
+        ),
     )
 
     @field_validator("message")
@@ -57,4 +65,8 @@ class ChatResponse(BaseModel):
         default=None,
         description="System-calculated TNEA cutoff out of 200 if student gave marks",
         examples=[182.5],
+    )
+    debug: Optional[Dict[str, Any]] = Field(
+        default=None,
+        description="Pipeline trace; present only when the request set debug=true.",
     )

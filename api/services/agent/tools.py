@@ -9,10 +9,14 @@ from api.core.logging import get_logger
 from api.models.cutoff import TNEACutoff
 from api.models.document import Document
 from api.services.cutoff_service import (
+    format_cutoff_value,
     generate_choice_filling_recommendations,
     get_cutoff_records,
+    loaded_years,
+    year_label,
 )
 from api.services.embedding_service import get_embeddings
+from api.services.trace import record_llm_error
 
 logger = get_logger(__name__)
 
@@ -41,7 +45,8 @@ async def _list_colleges_impl(db: AsyncSession) -> str:
                 lines.append(f"• {clean_name}{code_tag} — Cutoffs & Intake")
 
         for ref in doc_refs:
-            base = os.path.basename(ref).replace("_", " ").replace("-", " ")
+            base = os.path.basename(ref.split("#")[0])
+            base = base.replace("_", " ").replace("-", " ")
             for ext in (".pdf", ".txt"):
                 base = base.replace(ext, "")
             if "cutoffs" not in base.lower() and "scraped" not in base.lower():
@@ -74,6 +79,7 @@ async def _query_cutoffs_impl(
     branch: Optional[str] = None,
     community: Optional[str] = None,
     district: Optional[str] = None,
+    years: Optional[List[int]] = None,
 ) -> str:
     """Fetch verified TNEA cutoffs from the database."""
     try:
@@ -86,14 +92,18 @@ async def _query_cutoffs_impl(
             branch=branch,
             community=community,
             district=district,
-            limit=20,
+            limit=20 * max(1, len(years or [])),
+            include_blank=True,
+            years=years,
         )
         if not records:
             target_str = f"'{college}' " if college else ""
             dist_str = f"in {district} " if district else ""
             return (
                 f"No exact cutoff record found for {target_str}{dist_str}"
-                f"(Branch: {branch or 'All'}, Community: {community or 'All'})."
+                f"(Branch: {branch or 'All'}, Community: {community or 'All'}, "
+                f"Year: {', '.join(map(str, years)) if years else 'latest'}). "
+                f"Years in the database: {', '.join(await loaded_years(db))}."
             )
 
         target_label = (
@@ -106,7 +116,8 @@ async def _query_cutoffs_impl(
         for r in records:
             lines.append(
                 f"• {r.college_name} | {r.branch_name} | "
-                f"{r.community}: {r.cutoff_mark:g}"
+                f"{r.community}: {format_cutoff_value(r.cutoff_mark, r.community)}"
+                f"{year_label(r.academic_year)}"
             )
         return "\n".join(lines)
     except Exception as e:
@@ -119,6 +130,7 @@ async def _compare_colleges_impl(
     colleges: list[str],
     branch: Optional[str] = None,
     community: Optional[str] = None,
+    years: Optional[List[int]] = None,
 ) -> str:
     """Fetch verified TNEA cutoffs comparing two or more colleges."""
     try:
@@ -132,12 +144,16 @@ async def _compare_colleges_impl(
             colleges=search_colleges,
             branch=branch,
             community=community,
-            limit=40,
+            limit=40 * max(1, len(years or [])),
+            include_blank=True,
+            years=years,
         )
         if not records:
             return (
                 f"No comparative cutoff records found for {', '.join(colleges)} "
-                f"(Branch: {branch or 'All'}, Community: {community or 'All'})."
+                f"(Branch: {branch or 'All'}, Community: {community or 'All'}, "
+                f"Year: {', '.join(map(str, years)) if years else 'latest'}). "
+                f"Years in the database: {', '.join(await loaded_years(db))}."
             )
 
         comm_label = f"[{community.upper()}]" if community else "[All Communities]"
@@ -146,19 +162,21 @@ async def _compare_colleges_impl(
             f"{', '.join(c.upper() for c in colleges)} {comm_label}:"
         ]
 
-        seen: set[tuple[str, str, str]] = set()
+        seen: set[tuple[str, str, str, str]] = set()
         by_college: dict[str, list[TNEACutoff]] = {}
         for r in records:
-            key = (r.college_code, r.branch_name, r.community)
+            key = (r.college_code, r.branch_name, r.community, r.academic_year)
             if key not in seen:
                 seen.add(key)
                 by_college.setdefault(r.college_name, []).append(r)
 
         for col_name, recs in by_college.items():
             lines.append(f"\n*{col_name}*")
-            for r in recs[:6]:
+            for r in recs[: 6 * max(1, len(years or []))]:
+                value = format_cutoff_value(r.cutoff_mark, r.community)
                 lines.append(
-                    f"• *{r.branch_name}*: *{r.cutoff_mark:g}* ({r.community})"
+                    f"• *{r.branch_name}*: *{value}* ({r.community})"
+                    f"{year_label(r.academic_year)}"
                 )
         return "\n".join(lines)
     except Exception as e:
@@ -237,10 +255,11 @@ async def _search_brochures_impl(
 
         parts = []
         for ch, ref in chunks:
-            parts.append(f"--- Source: {ref} ---\n{ch.text_content.strip()[:1000]}")
+            parts.append(f"--- Source: {ref} ---\n{ch.text_content.strip()}")
         return "\n\n".join(parts)
     except Exception as e:
         logger.error("tool_search_brochures_failed", error=str(e))
+        record_llm_error("search_admission_brochures", e)
         return f"Error searching brochures: {str(e)}"
 
 
@@ -277,14 +296,17 @@ def create_agent_tools(  # noqa: C901
         branch: Optional[str] = None,
         community: Optional[str] = None,
         district: Optional[str] = None,
+        years: Optional[List[int]] = None,
     ) -> str:
         """Query official verified TNEA closing cutoffs (out of 200).
 
         Args:
             college: Optional college name (e.g. SKCET, CIT, PSG, Bannari, Kongu).
             branch: Optional department (CSE, ECE, IT, AIDS, MECH).
-            community: Optional reservation community (OC, BC, BCM, MBC, SC, ST).
+            community: Optional reservation community (OC, BC, BCM, MBC, SC, SCA, ST).
             district: Optional district filter (e.g. Coimbatore, Chennai, Erode).
+            years: Counselling years, e.g. [2024], or [2023, 2025] to compare years.
+                "2024-25" means 2024. Leave out for the latest year.
         """
         logger.info(
             "tool_invoked_query_college_cutoffs",
@@ -292,14 +314,18 @@ def create_agent_tools(  # noqa: C901
             branch=branch,
             community=community,
             district=district,
+            years=years,
         )
-        return await _query_cutoffs_impl(db, college, branch, community, district)
+        return await _query_cutoffs_impl(
+            db, college, branch, community, district, years
+        )
 
     @tool
     async def compare_colleges_cutoffs(
         colleges: List[str],
         branch: Optional[str] = None,
         community: Optional[str] = None,
+        years: Optional[List[int]] = None,
     ) -> str:
         """Compare official TNEA cutoffs between two or more colleges
         (e.g. ['PSG', 'SKCET']).
@@ -308,14 +334,16 @@ def create_agent_tools(  # noqa: C901
             colleges: List of college names or aliases (e.g. ['PSG', 'SKCET', 'CIT']).
             branch: Optional department to compare (e.g. 'CSE', 'ECE').
             community: Optional reservation community (e.g. 'BC', 'OC').
+            years: Counselling years, e.g. [2024]. Leave out for the latest year.
         """
         logger.info(
             "tool_invoked_compare_colleges_cutoffs",
             colleges=colleges,
             branch=branch,
             community=community,
+            years=years,
         )
-        return await _compare_colleges_impl(db, colleges, branch, community)
+        return await _compare_colleges_impl(db, colleges, branch, community, years)
 
     @tool
     async def get_choice_filling_recommendations_tool(
@@ -328,7 +356,7 @@ def create_agent_tools(  # noqa: C901
 
         Args:
             cutoff: Student's TNEA cutoff score out of 200.0.
-            community: Student's community: 'OC', 'BC', 'BCM', 'MBC', 'SC', 'ST'.
+            community: Student's community: 'OC', 'BC', 'BCM', 'MBC', 'SC', 'SCA', 'ST'.
             preferred_branches: Optional desired branches (e.g. ['CSE', 'ECE']).
             district: Optional regional filter (e.g. 'Coimbatore', 'Erode').
         """
@@ -347,10 +375,14 @@ def create_agent_tools(  # noqa: C901
     async def search_admission_brochures(
         query: str, college: Optional[str] = None
     ) -> str:
-        """Search official brochures for fees, hostel, placements, and campus rules.
+        """Search official TNEA documents and college brochures.
+
+        Covers counselling dates and rounds, eligibility, certificates, fees,
+        scholarships and concessions, reservation, hostel and campus rules.
 
         Args:
-            query: Question regarding fees, hostel, placements, or facilities.
+            query: Question regarding the admission process, dates, documents, fees,
+                scholarships, hostel, or facilities.
             college: Optional college name to filter by (e.g. 'SKCET').
         """
         logger.info("tool_invoked_search_brochures", query=query, college=college)
@@ -401,7 +433,7 @@ def create_agent_tools(  # noqa: C901
 
         Args:
             cutoff: Student's TNEA cutoff score out of 200.0.
-            community: Student's community (OC, BC, BCM, MBC, SC, ST).
+            community: Student's community (OC, BC, BCM, MBC, SC, SCA, ST).
         """
         logger.info("tool_invoked_predict_rank", cutoff=cutoff, community=community)
         from api.services.rank_predictor import format_rank_prediction_message
@@ -419,7 +451,7 @@ def create_agent_tools(  # noqa: C901
 
         Args:
             cutoff: Student's TNEA cutoff score out of 200.0.
-            community: Student's community (OC, BC, BCM, MBC, SC, ST).
+            community: Student's community (OC, BC, BCM, MBC, SC, SCA, ST).
             preferred_branches: Optional desired branches (e.g. ['CSE', 'ECE']).
             district: Optional district filter (e.g. 'Coimbatore', 'Chennai').
         """
@@ -468,7 +500,7 @@ def create_agent_tools(  # noqa: C901
             allotted_college: Tentatively allotted college (e.g. 'SKCET', 'PSG').
             allotted_branch: Tentatively allotted department (e.g. 'MECH', 'ECE').
             cutoff: Candidate's cutoff mark (out of 200).
-            community: Candidate's reservation category (OC, BC, BCM, MBC, SC, ST).
+            community: Candidate's reservation category (OC, BC, BCM, MBC, SC, SCA, ST).
             target_branches: Optional higher preference branches (e.g. ['CSE', 'IT']).
         """
         logger.info(

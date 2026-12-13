@@ -3,19 +3,20 @@ import time
 from collections.abc import AsyncIterator
 from typing import Any, Dict, List, Tuple
 
-from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from api.core.config import settings
 from api.core.logging import get_logger
-from api.models import Document, DocumentChunk, Escalation
+from api.models import DocumentChunk, Escalation
 from api.services.conversation_service import (
     append_turn,
     format_history,
     get_or_create_conversation,
     get_recent_turns,
 )
+from api.services.cutoff_service import today_line
 from api.services.embedding_service import get_embeddings
+from api.services.hybrid_search import retrieve_chunks
 from api.services.llm_service import (
     generate_response_from_llm,
     generate_stream_from_llm,
@@ -24,8 +25,20 @@ from api.services.message_formatter import (
     calculate_tnea_cutoff,
     get_suggested_followups,
 )
+from api.services.numeric_verifier import (
+    DISCLAIMER,
+    RETRY_INSTRUCTION,
+    apply_numeric_verifier,
+    validate_numeric_facts,
+)
 from api.services.query_normalizer import normalize_query
 from api.services.query_rewriter import condense_question
+from api.services.trace import (
+    PipelineTrace,
+    end_trace,
+    start_trace,
+    timed,
+)
 
 logger = get_logger(__name__)
 
@@ -41,7 +54,10 @@ _FALLBACK_PHRASES = (
     "check back shortly",
     "trouble connecting",
     "could not generate",
+    "could not verify the exact figures",
 )
+
+__all__ = ["validate_numeric_facts"]  # re-exported for existing importers
 
 
 def _is_fallback_or_error_response(answer: str) -> bool:
@@ -58,9 +74,46 @@ def clear_rag_response_cache() -> None:
     logger.info("rag_response_cache_cleared")
 
 
-def get_cached_rag_response(query_text: str) -> Tuple[str, List[str]] | None:
-    """Return cached RAG answer and sources for common queries if unexpired and valid."""
-    cache_key = query_text.strip().lower()
+def make_answer_cache_key(
+    query_text: str,
+    calculated_cutoff: float | None = None,
+    profile: Any = None,
+) -> str:
+    """Exact-match cache key: the query PLUS the student slots that change the answer.
+
+    The old key was only the lowercased query, so "Can I get CSE?" could return
+    another student's personalised answer (different cutoff or community).
+    Two requests share a cache entry only if the query, the calculated cutoff
+    and the profile slots (cutoff, community, colleges, branches, district)
+    are all identical. A stateless request with no cutoff keeps the old key.
+    """
+    parts = [query_text.strip().lower()]
+    slots: list[str] = []
+    if calculated_cutoff is not None:
+        slots.append(f"cutoff={calculated_cutoff:g}")
+    if profile is not None:
+        if getattr(profile, "calculated_cutoff", None) is not None:
+            slots.append(f"pcutoff={profile.calculated_cutoff:g}")
+        if getattr(profile, "community", None):
+            slots.append(f"community={str(profile.community).upper()}")
+        colleges = getattr(profile, "preferred_colleges", None) or []
+        if colleges:
+            slots.append("colleges=" + ",".join(sorted(map(str, colleges))))
+        branches = getattr(profile, "preferred_branches", None) or []
+        if branches:
+            slots.append("branches=" + ",".join(sorted(map(str, branches))))
+        if getattr(profile, "preferred_district", None):
+            slots.append(f"district={str(profile.preferred_district).lower()}")
+    return "|".join(parts + slots)
+
+
+def get_cached_rag_response(cache_key: str) -> Tuple[str, List[str]] | None:
+    """Return cached RAG answer and sources for common queries if unexpired and valid.
+
+    `cache_key` comes from make_answer_cache_key (a bare query also works).
+    """
+    query_text = cache_key
+    cache_key = cache_key.strip().lower()
     if cache_key in _RAG_RESPONSE_CACHE:
         answer, sources, timestamp = _RAG_RESPONSE_CACHE[cache_key]
         if time.time() - timestamp < CACHE_TTL_SECONDS:
@@ -72,12 +125,12 @@ def get_cached_rag_response(query_text: str) -> Tuple[str, List[str]] | None:
     return None
 
 
-def set_cached_rag_response(query_text: str, answer: str, sources: List[str]) -> None:
+def set_cached_rag_response(cache_key: str, answer: str, sources: List[str]) -> None:
     """Cache generated RAG answer in memory with timestamp, never caching fallbacks."""
     if _is_fallback_or_error_response(answer):
-        logger.debug("skipping_cache_for_fallback_response", query=query_text)
+        logger.debug("skipping_cache_for_fallback_response", query=cache_key)
         return
-    cache_key = query_text.strip().lower()
+    cache_key = cache_key.strip().lower()
     if len(_RAG_RESPONSE_CACHE) >= MAX_CACHE_ENTRIES:
         oldest_key = min(_RAG_RESPONSE_CACHE, key=lambda k: _RAG_RESPONSE_CACHE[k][2])
         del _RAG_RESPONSE_CACHE[oldest_key]
@@ -172,34 +225,63 @@ Conversation so far:
 
 # ── College alias map for keyword detection ──
 # Each entry: (list of aliases to match in the query, search term for DB filtering)
+# The search term must match one college only: "psg" alone also matches PSG iTech,
+# and "anna" matches Bannari. Longer aliases are matched first (see below).
 COLLEGE_ALIASES: list[tuple[list[str], str]] = [
-    (["psg"], "psg"),
-    (["cit", "coimbatore institute"], "coimbatore institute"),
-    (["anna university", "anna univ"], "anna"),
-    (["skcet", "sri krishna"], "sri krishna"),
+    (
+        ["psg itech", "psgitech", "psg institute of technology"],
+        "psg institute of technology",
+    ),
+    (["psg", "psg tech", "psg college of technology"], "psg college of technology"),
+    (
+        ["ciet", "coimbatore institute of engineering"],
+        "coimbatore institute of engineering",
+    ),
+    (
+        ["cit", "coimbatore institute", "coimbatore institute of technology"],
+        "coimbatore institute of technology",
+    ),
+    (["anna university", "anna univ"], "anna university"),
+    (
+        ["skct", "sri krishna college of technology"],
+        "sri krishna college of technology",
+    ),
+    (
+        ["skcet", "sri krishna", "sri krishna college of engineering"],
+        "sri krishna college of engineering",
+    ),
     (["srm"], "srm"),
     (["bannari", "bit sathy", "bit erode"], "bannari"),
-    (["kongu", "kec"], "kongu"),
-    (["mahalingam"], "mahalingam"),
+    (["kongu", "kec"], "kongu engineering college"),
+    (["mahalingam"], "mahalingam college of engineering"),
     (["kumaraguru", "kct"], "kumaraguru"),
     (["sri eshwar"], "sri eshwar"),
+    (["karpagam college of engineering"], "karpagam college of engineering"),
+    (["karpagam institute of technology"], "karpagam institute of technology"),
     (["karpagam"], "karpagam"),
-    (["sri ramakrishna", "srec"], "sri ramakrishna"),
+    (
+        ["sri ramakrishna institute of technology"],
+        "sri ramakrishna institute of technology",
+    ),
+    (["sri ramakrishna", "srec"], "sri ramakrishna engineering college"),
     (["gct", "government college of technology"], "government college of technology"),
     (["kgisl"], "kgisl"),
-    (["hindusthan", "hicet"], "hindusthan"),
+    (["hindusthan institute of technology"], "hindusthan institute of technology"),
+    (["hindusthan", "hicet"], "hindusthan college of engineering"),
 ]
+_ALIAS_TO_TERM = {a: term for aliases, term in COLLEGE_ALIASES for a in aliases}
+_ALIAS_RE = re.compile(
+    r"\b("
+    + "|".join(re.escape(a) for a in sorted(_ALIAS_TO_TERM, key=len, reverse=True))
+    + r")\b"
+)
 
 
 def detect_college_keywords(text: str) -> list[str]:
-    """Detect all specific colleges named in the user query using an alias map."""
-    cleaned = text.lower()
-    matched: list[str] = []
-    for aliases, search_term in COLLEGE_ALIASES:
-        if any(re.search(rf"\b{re.escape(a)}\b", cleaned) for a in aliases):
-            if search_term not in matched:
-                matched.append(search_term)
-    return matched
+    """Search terms of the colleges named in the text, in order of appearance."""
+    cleaned = " ".join(text.lower().split())
+    found = (_ALIAS_TO_TERM[m.group(1)] for m in _ALIAS_RE.finditer(cleaned))
+    return list(dict.fromkeys(found))
 
 
 def detect_college_keyword(text: str) -> str | None:
@@ -230,59 +312,170 @@ def reorder_chunks_lost_in_middle(
     return reordered
 
 
-def validate_numeric_facts(
-    generated_answer: str,
-    context_str: str,
-    system_calculated_cutoff: float | None = None,
-    query_text: str | None = None,
-) -> bool:
-    """Validate that numeric facts in the generated reply are grounded in context.
+# Number of retrieved chunks placed in the LLM context.
+MAX_CONTEXT_CHUNKS = 4
 
-    Returns True if valid, False if ungrounded numeric hallucination is detected.
+
+def select_context_rows(
+    rows: List[Tuple[DocumentChunk, str]],
+    max_chunks: int = MAX_CONTEXT_CHUNKS,
+) -> List[Tuple[DocumentChunk, str]]:
+    """Keep the `max_chunks` best-ranked rows, then apply Lost-in-the-Middle order.
+
+    Truncating *before* reordering matters: the old code reordered all top-K
+    rows and then kept the first 4, which with RAG_TOP_K=15 kept ranks
+    15, 13, 11, 9 and dropped the two best chunks.
     """
-    answer_numbers = set(re.findall(r"\b\d+(?:\.\d+)?\b", generated_answer))
-    if not answer_numbers:
-        return True
+    return reorder_chunks_lost_in_middle(rows[:max_chunks])
 
-    context_numbers = set(re.findall(r"\b\d+(?:\.\d+)?\b", context_str))
-    # Standard allowed TNEA constants (out of 200, max 100, 24 hours, etc.)
-    allowed_constants = {
-        "200",
-        "100",
-        "50",
-        "2",
-        "4",
-        "24",
-        "1",
-        "2023",
-        "2024",
-        "2025",
-        "2026",
-    }
 
-    if query_text:
-        for q_num in re.findall(r"\b\d+(?:\.\d+)?\b", query_text):
-            allowed_constants.add(q_num)
+SAFE_ERROR_REPLY = (
+    "Hey! I ran into a tiny hiccup fetching that info. "
+    "Could you try asking again in a moment?"
+)
 
-    if system_calculated_cutoff is not None:
-        allowed_constants.add(str(system_calculated_cutoff))
-        if system_calculated_cutoff.is_integer():
-            allowed_constants.add(str(int(system_calculated_cutoff)))
+# Zero-shot baseline prompt (PIPELINE=zeroshot): the same Coligo persona,
+# query-type handling, WhatsApp formatting and language rules as
+# SYSTEM_PROMPT_TEMPLATE, but WITHOUT the grounding rules ("answer only from
+# context", "I don't have that information", "every number must be in the
+# Context") and without any context. It measures what the same LLM answers
+# from its own knowledge.
+ZEROSHOT_PROMPT_TEMPLATE = """You are *Coligo*, an independent Tamil Nadu Engineering Admissions (TNEA) counselling assistant. You serve students looking at ALL engineering colleges in Tamil Nadu — you are NOT affiliated with, and do NOT represent or favour, any single college.
 
-    ungrounded = []
-    for num in answer_numbers:
-        if num not in allowed_constants and num not in context_numbers:
-            ungrounded.append(num)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+IDENTITY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+- You are a neutral, multi-college TNEA guide. You have NO home college.
+- ALWAYS explicitly state the College Name next to any branch or cutoff you list, so the student knows which college it belongs to.
 
-    if ungrounded:
-        logger.warning(
-            "numeric_hallucination_detected",
-            ungrounded_numbers=ungrounded,
-            answer_snippet=generated_answer[:100],
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+HOW TO HANDLE DIFFERENT QUERY TYPES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. MARK / CUTOFF QUERY: Use the pre-calculated cutoff if one is provided. DO NOT calculate the cutoff yourself.
+2. DEPARTMENT QUERY: Present a side-by-side or bullet comparison so the student can evaluate options.
+3. COLLEGE-SPECIFIC QUERY: For a general "tell me about" query, first list the courses/branches offered. For a cutoff query, show cutoffs per community.
+4. COMPARISON QUERY: Present a structured side-by-side comparison using bullet points with | separators.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+DOMAIN FACTS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+- TNEA cutoffs are out of 200. Lower rank numbers are more competitive.
+- Community categories: OC, BC, BCM, MBC, SC, SCA, ST.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+WHATSAPP FORMATTING RULES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+- Bold: use *single asterisks*. NEVER use **double asterisks**.
+- Keep responses concise: 6–10 lines max. No long preambles.
+- Use bullet points (•) for lists. Use pipe (|) for inline comparisons.
+- Do NOT add greeting phrases, sign-offs, or filler text.
+- Answer follow-up questions directly without restating previous answers.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+LANGUAGE SUPPORT (TAMIL, TANGLISH & ENGLISH)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+- If the student asks or speaks in Tamil (தமிழ்) or Tanglish, reply warmly and naturally in Tamil/Tanglish, keeping numbers, cutoff marks, college codes, and branch names in English for official accuracy.
+- If the student asks in English, reply in English.
+
+{history}
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+STUDENT QUESTION:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+{question}
+
+Answer:"""
+
+# Grounding phrases that must NOT appear in the zero-shot prompt (checked by tests).
+GROUNDING_RULE_MARKERS = (
+    "Answer ONLY using the Context",
+    "I don't have that information right now",
+    "I don't have the exact details",
+    "Ground every number in the Context",
+    "CONTEXT (source documents",
+    "Is every number I'm about to write found in the Context",
+)
+
+
+class _SemanticCacheStep:
+    """SEMANTIC_CACHE lookup/store for one request (no-op when mode is off).
+
+    The lookup text is the raw query when there is no history, or the rewritten
+    standalone query in the rag pipeline. Its embedding is kept so the rag
+    pipeline can reuse it for retrieval instead of embedding twice.
+    """
+
+    def __init__(self, context_key: str) -> None:
+        from api.services.semantic_cache import semantic_cache_mode
+
+        self.mode = semantic_cache_mode()
+        self.context_key = context_key
+        self.text: str | None = None
+        self.normalized: str | None = None
+        self.vector: list[float] | None = None
+        self.slots: Any = None
+
+    @property
+    def enabled(self) -> bool:
+        return self.mode != "off"
+
+    async def lookup(self, text: str) -> Tuple[str, List[str]] | None:
+        if not self.enabled:
+            return None
+        from api.services.semantic_cache import parse_slots, semantic_cache
+
+        self.text = text
+        self.normalized = normalize_query(text)
+        self.vector = (await get_embeddings([self.normalized]))[0]
+        self.slots = parse_slots(text)
+        hit = semantic_cache.lookup(
+            self.vector,
+            self.slots,
+            self.context_key,
+            self.mode,
+            settings.CACHE_THRESHOLD,
         )
-        return False
+        if hit is None:
+            return None
+        logger.info(
+            "semantic_cache_hit",
+            mode=self.mode,
+            similarity=round(hit.similarity, 4),
+            cached_query=hit.entry.query,
+        )
+        return hit.entry.answer, list(hit.entry.sources)
 
-    return True
+    def store(self, answer: str, sources: List[str]) -> None:
+        if not self.enabled or self.vector is None or self.text is None:
+            return
+        if _is_fallback_or_error_response(answer):
+            return
+        from api.services.semantic_cache import semantic_cache
+
+        semantic_cache.store(
+            self.text, self.vector, self.slots, self.context_key, answer, sources
+        )
+
+
+async def _save_turns(
+    db: AsyncSession,
+    conversation: Any,
+    session_key: str | None,
+    query_text: str,
+    answer: str,
+) -> None:
+    """Persist both turns. A write failure must not lose an answer."""
+    if conversation is None:
+        return
+    try:
+        await append_turn(db, conversation, "user", query_text)
+        await append_turn(db, conversation, "assistant", answer)
+        await db.commit()
+    except Exception as e:
+        logger.error(
+            "conversation_history_save_failed",
+            session_key=session_key,
+            error=str(e),
+        )
 
 
 async def handle_rag_query(
@@ -290,6 +483,45 @@ async def handle_rag_query(
     query_text: str,
     session_key: str | None = None,
     system_calculated_cutoff: float | None = None,
+) -> Tuple[str, List[str], PipelineTrace]:
+    """Answer a student query with the configured pipeline.
+
+    Returns (answer, sources, trace). The trace is only exposed to clients by
+    `/chat` when the request sets `debug: true`; other callers ignore it.
+    Any exception inside the pipeline is recorded in `trace.error` and a safe
+    reply is returned instead of propagating (previously an HTTP 500).
+    """
+    trace, token = start_trace(settings.active_pipeline)
+    started = time.perf_counter()
+    try:
+        answer, sources = await _run_pipeline(
+            db, query_text, session_key, system_calculated_cutoff, trace
+        )
+    except Exception as e:
+        logger.error(
+            "rag_pipeline_failed",
+            pipeline=trace.pipeline,
+            session_key=session_key,
+            error=str(e),
+        )
+        trace.error = f"{type(e).__name__}: {e}"
+        try:
+            await db.rollback()
+        except Exception:
+            pass
+        answer, sources = SAFE_ERROR_REPLY, []
+    finally:
+        trace.add_time("total", (time.perf_counter() - started) * 1000)
+        end_trace(token)
+    return answer, sources, trace
+
+
+async def _run_pipeline(
+    db: AsyncSession,
+    query_text: str,
+    session_key: str | None,
+    system_calculated_cutoff: float | None,
+    trace: PipelineTrace,
 ) -> Tuple[str, List[str]]:
     """Execute the full RAG pipeline with chunk reordering & hallucination guardrails."""
     logger.info(
@@ -320,11 +552,13 @@ async def handle_rag_query(
             conversation = None
             history_str = ""
 
-    # 1b. Check Instant FAQ Router (<50ms deterministic institutional facts)
+    # 1b. Check Instant FAQ Router (<50ms deterministic institutional facts).
+    # Skipped in EVAL_MODE so every question is answered by the pipeline under test.
     from api.services.faq_router import match_instant_faq
 
-    faq_hit = match_instant_faq(query_text)
+    faq_hit = None if settings.EVAL_MODE else match_instant_faq(query_text)
     if faq_hit:
+        trace.path = "faq"
         ans, faq_sources = faq_hit
         if conversation is not None:
             try:
@@ -335,10 +569,19 @@ async def handle_rag_query(
                 pass
         return ans, faq_sources
 
-    # 1c. Check In-Memory RAG Response Cache (for queries without prior history)
-    if not history_str:
-        cached = get_cached_rag_response(query_text)
+    # 1c. Check In-Memory RAG Response Cache (for queries without prior history).
+    # The key includes the student's profile slots as they were BEFORE this
+    # message (the LangGraph router updates the profile in place).
+    profile = None
+    if session_key:
+        from api.services.student_profile_service import get_student_profile
+
+        profile = get_student_profile(session_key)
+    cache_key = make_answer_cache_key(query_text, system_calculated_cutoff, profile)
+    if not history_str and not settings.EVAL_MODE:
+        cached = get_cached_rag_response(cache_key)
         if cached is not None:
+            trace.path = "cache"
             if conversation is not None:
                 try:
                     answer_cached, _ = cached
@@ -349,12 +592,31 @@ async def handle_rag_query(
                     pass
             return cached
 
+    # 1c'. Optional semantic cache (SEMANTIC_CACHE=plain|entity). Scoped to the
+    # same student context as the exact-match key (cutoff + profile slots).
+    sem = _SemanticCacheStep(
+        make_answer_cache_key("", system_calculated_cutoff, profile)
+    )
+    if sem.enabled and not history_str:
+        sem_hit = await sem.lookup(query_text)
+        if sem_hit is not None:
+            trace.path = "semantic_cache"
+            await _save_turns(db, conversation, session_key, query_text, sem_hit[0])
+            return sem_hit
+
+    pipeline = trace.pipeline
+
     # 1d. LangGraph Multi-Turn Agentic RAG Execution
-    if settings.USE_LANGGRAPH:
+    if pipeline == "langgraph":
+        trace.path = "langgraph"
         from api.services.agent.graph import counselor_graph
 
         agent_state = {
-            "session_key": session_key or "web:anonymous",
+            # Stateless requests get no session key, so the router and tools do
+            # not read or write a profile. (Previously every stateless request
+            # shared one "web:anonymous" profile, leaking one student's
+            # cutoff/community into the next request.)
+            "session_key": session_key or "",
             "raw_message": query_text,
             "history_text": history_str,
             "calculated_cutoff": system_calculated_cutoff,
@@ -365,33 +627,62 @@ async def handle_rag_query(
         answer = res.get("response_text", "")
         agent_sources = res.get("sources", [])
 
-        if not history_str:
-            set_cached_rag_response(query_text, answer, agent_sources)
+        if not history_str and not settings.EVAL_MODE:
+            set_cached_rag_response(cache_key, answer, agent_sources)
+        sem.store(answer, agent_sources)
 
-        if conversation is not None:
-            try:
-                await append_turn(db, conversation, "user", query_text)
-                await append_turn(db, conversation, "assistant", answer)
-                await db.commit()
-            except Exception as e:
-                logger.error(
-                    "conversation_history_save_failed",
-                    session_key=session_key,
-                    error=str(e),
-                )
+        await _save_turns(db, conversation, session_key, query_text, answer)
 
         logger.info("rag_query_handled_via_langgraph", source_count=len(agent_sources))
         return answer, agent_sources
+
+    llm_question = query_text
+    if system_calculated_cutoff is not None:
+        llm_question = (
+            f"[System Calculated Cutoff: {system_calculated_cutoff} / 200] {query_text}"
+        )
+    history_block = (
+        HISTORY_BLOCK_TEMPLATE.format(history=history_str) if history_str else ""
+    )
+
+    # 1e. Zero-shot baseline: same LLM and instructions, no context, no tools.
+    if pipeline == "zeroshot":
+        trace.path = "zeroshot"
+        prompt = today_line() + ZEROSHOT_PROMPT_TEMPLATE.format(
+            history=history_block, question=llm_question
+        )
+        with timed("generate"):
+            answer = await generate_response_from_llm(prompt)
+        sem.store(answer, [])
+        await _save_turns(db, conversation, session_key, query_text, answer)
+        return answer, []
+
+    trace.path = "rag"
     retrieval_query = query_text
     if history_str and settings.ENABLE_QUERY_REWRITING:
-        retrieval_query = await condense_question(history_str, query_text)
+        with timed("rewrite"):
+            retrieval_query = await condense_question(history_str, query_text)
+        if retrieval_query != query_text:
+            trace.rewritten_query = retrieval_query
+
+    # With history the semantic cache is keyed on the rewritten query.
+    if sem.enabled and history_str and trace.rewritten_query:
+        sem_hit = await sem.lookup(retrieval_query)
+        if sem_hit is not None:
+            trace.path = "semantic_cache"
+            await _save_turns(db, conversation, session_key, query_text, sem_hit[0])
+            return sem_hit
 
     normalized_retrieval_query = normalize_query(retrieval_query)
 
-    # 3. Fetch query vector embedding
+    # 3. Fetch query vector embedding (reuse the semantic-cache embedding if
+    # it was computed for the same text).
     logger.debug("embedding_query_text")
-    query_embeddings = await get_embeddings([normalized_retrieval_query])
-    query_vector = query_embeddings[0]
+    if sem.vector is not None and sem.normalized == normalized_retrieval_query:
+        query_vector = sem.vector
+    else:
+        query_embeddings = await get_embeddings([normalized_retrieval_query])
+        query_vector = query_embeddings[0]
 
     # 4. Query database for closest chunks using cosine distance
     logger.debug("querying_pgvector_for_closest_chunks", top_k=settings.RAG_TOP_K)
@@ -400,55 +691,24 @@ async def handle_rag_query(
         if kw not in college_kws:
             college_kws.append(kw)
 
-    rows: List[Tuple[DocumentChunk, str]] = []
-    if len(college_kws) > 1:
-        logger.info("balanced_pgvector_by_colleges", college_keywords=college_kws)
-        per_college_k = max(4, settings.RAG_TOP_K // len(college_kws))
-        seen_ids: set[int] = set()
-        for kw in college_kws:
-            col_filter = Document.document_ref.ilike(
-                f"%{kw}%"
-            ) | DocumentChunk.text_content.ilike(f"%{kw}%")
-            col_stmt = (
-                select(DocumentChunk, Document.document_ref)
-                .join(Document, DocumentChunk.document_id == Document.id)
-                .where(col_filter)
-                .order_by(DocumentChunk.embedding.cosine_distance(query_vector))
-                .limit(per_college_k)
-            )
-            col_res = await db.execute(col_stmt)
-            for ch, d_ref in col_res.all():
-                if ch.id not in seen_ids:
-                    seen_ids.add(ch.id)
-                    rows.append((ch, d_ref))
-    else:
-        stmt = select(DocumentChunk, Document.document_ref).join(
-            Document, DocumentChunk.document_id == Document.id
-        )
-        if college_kws:
-            kw = college_kws[0]
-            stmt = stmt.where(
-                Document.document_ref.ilike(f"%{kw}%")
-                | DocumentChunk.text_content.ilike(f"%{kw}%")
-            )
+    rows = await retrieve_chunks(
+        db,
+        normalized_retrieval_query,
+        query_vector,
+        college_kws,
+        settings.RAG_TOP_K,
+    )
 
-        stmt = stmt.order_by(
-            DocumentChunk.embedding.cosine_distance(query_vector)
-        ).limit(settings.RAG_TOP_K)
-
-        result = await db.execute(stmt)
-        rows = [(row[0], row[1]) for row in result.all()]
-
-    # 5. Apply Lost-in-the-Middle Chunk Re-ordering
-    reordered_rows = reorder_chunks_lost_in_middle(rows)
+    # 5. Keep the best MAX_CONTEXT_CHUNKS, then Lost-in-the-Middle reorder
+    reordered_rows = select_context_rows(rows)
 
     # 6. Compile context string and unique sources
     context_parts: List[str] = []
     sources: List[str] = []
 
     total_chars = 0
-    max_context_chars = 7500
-    for chunk, document_ref in reordered_rows[:4]:
+    max_context_chars = settings.RAG_MAX_CONTEXT_CHARS
+    for chunk, document_ref in reordered_rows:
         text = (chunk.text_content or "").strip()
         if total_chars + len(text) > max_context_chars:
             remaining = max(0, max_context_chars - total_chars)
@@ -499,54 +759,47 @@ async def handle_rag_query(
     # 4. Construct prompt and request answer from LLM. The user's original
     # wording goes in as the question -- the condensed form was only ever a
     # retrieval device, and feeding it back would flatten how they actually asked.
-    llm_question = query_text
-    if system_calculated_cutoff is not None:
-        llm_question = (
-            f"[System Calculated Cutoff: {system_calculated_cutoff} / 200] {query_text}"
-        )
-
-    prompt = SYSTEM_PROMPT_TEMPLATE.format(
-        history=(
-            HISTORY_BLOCK_TEMPLATE.format(history=history_str) if history_str else ""
-        ),
+    prompt = today_line() + SYSTEM_PROMPT_TEMPLATE.format(
+        history=history_block,
         context=context_str,
         question=llm_question,
     )
 
     logger.debug("requesting_llm_generation")
-    answer = await generate_response_from_llm(prompt)
+    with timed("generate"):
+        answer = await generate_response_from_llm(prompt)
 
-    # 7. Execute Numeric Fact Verification Guardrail
-    is_factually_grounded = validate_numeric_facts(
-        answer, context_str, system_calculated_cutoff
+    # 7. Numeric Fact Verification Guardrail (NUMERIC_VERIFIER_ACTION).
+    # Grounding = retrieved context + the student's own question (+ cutoff).
+    async def _regenerate(ungrounded: list[str]) -> str:
+        retry_prompt = (
+            f"{prompt}\n{answer}\n\n"
+            f"{RETRY_INSTRUCTION.format(numbers=', '.join(ungrounded))}\n\nAnswer:"
+        )
+        with timed("generate"):
+            return await generate_response_from_llm(retry_prompt)
+
+    answer, is_grounded, _ungrounded, action_taken = await apply_numeric_verifier(
+        answer,
+        context_str,
+        system_calculated_cutoff,
+        query_text,
+        regenerate=_regenerate,
     )
-    if not is_factually_grounded:
+    if not is_grounded:
         logger.warning(
             "numeric_validation_failed_flagged_for_review",
             query=query_text,
             session_key=session_key,
-        )
-        answer += (
-            "\n\n_Some numbers may not match official records. "
-            "Please verify with the college website or TNEA portal._"
+            action=action_taken,
         )
 
-    if not history_str:
-        set_cached_rag_response(query_text, answer, sources)
+    if not history_str and not settings.EVAL_MODE:
+        set_cached_rag_response(cache_key, answer, sources)
+    sem.store(answer, sources)
 
-    # 5. Persist both turns so the next message can see them. A write failure
-    # must not lose an answer the user is already waiting on.
-    if conversation is not None:
-        try:
-            await append_turn(db, conversation, "user", query_text)
-            await append_turn(db, conversation, "assistant", answer)
-            await db.commit()
-        except Exception as e:
-            logger.error(
-                "conversation_history_save_failed",
-                session_key=session_key,
-                error=str(e),
-            )
+    # 5. Persist both turns so the next message can see them.
+    await _save_turns(db, conversation, session_key, query_text, answer)
 
     logger.info("rag_query_handled_successfully", source_count=len(sources))
     return answer, sources
@@ -627,48 +880,20 @@ async def stream_rag_query(
         if kw not in college_kws:
             college_kws.append(kw)
 
-    rows: List[Tuple[DocumentChunk, str]] = []
-    if len(college_kws) > 1:
-        per_college_k = max(4, settings.RAG_TOP_K // len(college_kws))
-        seen_ids: set[int] = set()
-        for kw in college_kws:
-            col_filter = Document.document_ref.ilike(
-                f"%{kw}%"
-            ) | DocumentChunk.text_content.ilike(f"%{kw}%")
-            col_stmt = (
-                select(DocumentChunk, Document.document_ref)
-                .join(Document, DocumentChunk.document_id == Document.id)
-                .where(col_filter)
-                .order_by(DocumentChunk.embedding.cosine_distance(query_vector))
-                .limit(per_college_k)
-            )
-            col_res = await db.execute(col_stmt)
-            for ch, d_ref in col_res.all():
-                if ch.id not in seen_ids:
-                    seen_ids.add(ch.id)
-                    rows.append((ch, d_ref))
-    else:
-        stmt = select(DocumentChunk, Document.document_ref).join(
-            Document, DocumentChunk.document_id == Document.id
-        )
-        if college_kws:
-            kw = college_kws[0]
-            stmt = stmt.where(
-                Document.document_ref.ilike(f"%{kw}%")
-                | DocumentChunk.text_content.ilike(f"%{kw}%")
-            )
-        stmt = stmt.order_by(
-            DocumentChunk.embedding.cosine_distance(query_vector)
-        ).limit(settings.RAG_TOP_K)
-        result = await db.execute(stmt)
-        rows = [(row[0], row[1]) for row in result.all()]
+    rows = await retrieve_chunks(
+        db,
+        normalized_retrieval_query,
+        query_vector,
+        college_kws,
+        settings.RAG_TOP_K,
+    )
 
-    reordered_rows = reorder_chunks_lost_in_middle(rows)
+    reordered_rows = select_context_rows(rows)
 
     context_parts: List[str] = []
     sources: List[str] = []
     total_chars = 0
-    max_context_chars = 7500
+    max_context_chars = settings.RAG_MAX_CONTEXT_CHARS
 
     from api.services.agent.nodes.retriever import _fetch_structured_context
 
@@ -690,7 +915,7 @@ async def stream_rag_query(
         if structured_chunk["document_ref"] not in sources:
             sources.append(structured_chunk["document_ref"])
         total_chars += len(structured_chunk["text_content"])
-    for chunk, document_ref in reordered_rows[:4]:
+    for chunk, document_ref in reordered_rows:
         text = (chunk.text_content or "").strip()
         if total_chars + len(text) > max_context_chars:
             remaining = max(0, max_context_chars - total_chars)
@@ -742,7 +967,7 @@ async def stream_rag_query(
             f"{query_text}"
         )
 
-    prompt = SYSTEM_PROMPT_TEMPLATE.format(
+    prompt = today_line() + SYSTEM_PROMPT_TEMPLATE.format(
         history=(
             HISTORY_BLOCK_TEMPLATE.format(history=history_str) if history_str else ""
         ),
@@ -756,16 +981,15 @@ async def stream_rag_query(
         yield {"event": "delta", "text": token}
 
     full_text = "".join(accumulated).strip()
-    is_factually_grounded = validate_numeric_facts(
-        full_text, context_str, system_calculated_cutoff
-    )
-    if not is_factually_grounded:
-        warning_note = (
-            "\n\n_Some numbers may not match official records. "
-            "Please verify with the college website or TNEA portal._"
+    # Tokens are already on the client, so a streamed answer cannot be retried:
+    # any action other than "off" appends the disclaimer.
+    if settings.NUMERIC_VERIFIER_ACTION.strip().lower() != "off":
+        is_factually_grounded, _ = validate_numeric_facts(
+            full_text, context_str, system_calculated_cutoff, query_text
         )
-        full_text += warning_note
-        yield {"event": "delta", "text": warning_note}
+        if not is_factually_grounded:
+            full_text += DISCLAIMER
+            yield {"event": "delta", "text": DISCLAIMER}
 
     if sources and "Source:" not in full_text:
         source_note = f"\n\nSource: {', '.join(sources)}"

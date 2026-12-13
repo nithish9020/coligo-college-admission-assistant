@@ -105,3 +105,15 @@ data/scraped_colleges/
 data/raw_cutoffs*.txt
 data/choice_sheets/*.pdf
 .obsidian/
+
+# evaluation outputs (scripts/run_all_evals.sh)
+results/
+
+# evaluation run outputs
+eval_results/
+
+# local database backups
+data/backups/
+
+# Contains sample certificates with real student details; data/ is served at /files
+data/first_generation_scholarship.pdf

@@ -74,6 +74,8 @@ ignore = ["B008"]
 # layout without making it easier to follow. Everything under api/ stays
 # subject to the full rule set.
 "administration_portal/**" = ["C901", "E501", "E402"]
+# Frozen copies of superseded evaluation scripts, kept as a record only.
+"archive/**" = ["C901", "E501", "E402"]
 "app/**" = ["C901", "E501"]
 "api/routers/whatsapp.py" = ["C901", "E501"]
 "api/services/whatsapp_service.py" = ["C901", "E501"]
@@ -84,6 +86,10 @@ ignore = ["B008"]
 "api/services/message_formatter.py" = ["C901", "E501"]
 "api/services/embedding_service.py" = ["C901"]
 "api/services/query_normalizer.py" = ["C901", "E501"]
+# Evaluation kit (kept close to the original coligo_eval.zip) and one-off
+# scripts: long report strings / SQL are clearer unwrapped.
+"coligo_eval/**" = ["C401", "C901", "E501"]
+"scripts/**" = ["C901", "E501"]
 
 [tool.ruff.format]
 quote-style = "double"

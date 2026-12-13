@@ -1,0 +1,18390 @@
+University Departments of Anna University Chennai - CEG Campus Sardar Patel Road Guindy Chennai 600 025(1)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+200
+
+200
+
+199.5
+
+198.5
+
+199.5
+
+185.5
+
+-
+
+
+University Departments of Anna University Chennai - CEG Campus Sardar Patel Road Guindy Chennai 600 025(1)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+200
+
+199.5
+
+198.5
+
+195
+
+198
+
+186
+
+180.5
+
+
+University Departments of Anna University Chennai - CEG Campus Sardar Patel Road Guindy Chennai 600 025(1)
+COMPUTER SCIENCE AND ENGINEERING (SS)
+
+CM
+199.5
+
+199
+
+199
+
+196
+
+198.5
+
+178
+
+192
+
+
+University Departments of Anna University Chennai - CEG Campus Sardar Patel Road Guindy Chennai 600 025(1)
+ELECTRONICS AND COMMUNICATION ENGINEERING (SS)
+
+EM
+199
+
+198.5
+
+197
+
+191.5
+
+197.5
+
+190
+
+175.5
+
+
+University Departments of Anna University Chennai - CEG Campus Sardar Patel Road Guindy Chennai 600 025(1)
+INFORMATION TECHNOLOGY (SS)
+
+IM
+199
+
+198.5
+
+198
+
+191.5
+
+198
+
+176
+
+182.5
+
+
+University Departments of Anna University Chennai - MIT Campus Chrompet Tambaram Taluk Chengalpattu District 600 044(4)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+199
+
+198.5
+
+197.5
+
+193.5
+
+198
+
+188
+
+179.5
+
+
+Sri Sivasubramaniya Nadar College of Engineering (Autonomous) Kalavakkam Old Mahabalipuram Road (OMR) Chengalpattu District 603110(1315)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+199
+
+198.5
+
+197
+
+186
+
+198
+
+174
+
+156.5
+
+
+PSG College of Technology (Autonomous) Peelamedu Coimbatore District 641004(2006)
+COMPUTER SCIENCE AND ENGINEERING (SS)
+
+CM
+199
+
+198.5
+
+197.5
+
+187.5
+
+196
+
+179.5
+
+176.5
+
+
+PSG College of Technology (Autonomous) Peelamedu Coimbatore District 641004(2006)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+199
+
+198
+
+197.5
+
+190
+
+195.5
+
+186
+
+-
+
+
+University Departments of Anna University Chennai - MIT Campus Chrompet Tambaram Taluk Chengalpattu District 600 044(4)
+COMPUTER SCIENCE AND ENGINEERING (SS)
+
+CM
+198.5
+
+198
+
+197
+
+190
+
+197
+
+-
+
+175
+
+
+University Departments of Anna University Chennai - MIT Campus Chrompet Tambaram Taluk Chengalpattu District 600 044(4)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+198.5
+
+197.5
+
+196.5
+
+190.5
+
+197
+
+178.5
+
+168.5
+
+
+University Departments of Anna University Chennai - CEG Campus Sardar Patel Road Guindy Chennai 600 025(1)
+ELECTRICAL AND ELECTRONICS ENGINEERING
+
+EE
+198
+
+197.5
+
+195.5
+
+189
+
+195
+
+176.5
+
+171
+
+
+University Departments of Anna University Chennai - MIT Campus Chrompet Tambaram Taluk Chengalpattu District 600 044(4)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE (SS)
+
+AT
+198
+
+197
+
+197
+
+188.5
+
+196
+
+187
+
+175.5
+
+
+Sri Sivasubramaniya Nadar College of Engineering (Autonomous) Kalavakkam Old Mahabalipuram Road (OMR) Chengalpattu District 603110(1315)
+INFORMATION TECHNOLOGY
+
+IT
+198
+
+197
+
+195.5
+
+181.5
+
+195.5
+
+172.5
+
+162.5
+
+
+PSG College of Technology (Autonomous) Peelamedu Coimbatore District 641004(2006)
+Computer Science and Engineering (Artificial Intelligence and Machine Learning) (SS)
+
+CG
+198
+
+197
+
+195.5
+
+183
+
+195.98
+
+187
+
+-
+
+
+Thiagarajar College of Engineering (Autonomous) Tirupparankundram Madurai District 625015(5008)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+198
+
+196.5
+
+194
+
+187
+
+195
+
+178.43
+
+159.5
+
+
+University Departments of Anna University Chennai - MIT Campus Chrompet Tambaram Taluk Chengalpattu District 600 044(4)
+INFORMATION TECHNOLOGY (SS)
+
+IM
+197.5
+
+197
+
+196.5
+
+189
+
+196
+
+179.5
+
+-
+
+
+Sri Sivasubramaniya Nadar College of Engineering (Autonomous) Kalavakkam Old Mahabalipuram Road (OMR) Chengalpattu District 603110(1315)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+197.5
+
+196.5
+
+195
+
+181.99
+
+192
+
+173
+
+-
+
+
+PSG College of Technology (Autonomous) Peelamedu Coimbatore District 641004(2006)
+ELECTRONICS AND COMMUNICATION ENGINEERING (SS)
+
+EM
+197.5
+
+197
+
+195
+
+185.5
+
+195
+
+173.5
+
+-
+
+
+PSG College of Technology (Autonomous) Peelamedu Coimbatore District 641004(2006)
+INFORMATION TECHNOLOGY (SS)
+
+IM
+197.5
+
+197
+
+195.5
+
+180.5
+
+195
+
+179.5
+
+186.61
+
+
+University Departments of Anna University Chennai - MIT Campus Chrompet Tambaram Taluk Chengalpattu District 600 044(4)
+ELECTRONICS AND COMMUNICATION ENGINEERING (SS)
+
+EM
+197
+
+197
+
+196
+
+188.5
+
+195.5
+
+175
+
+-
+
+
+Coimbatore Institute of Technology (Autonomous) Civil Aerodrome Post Coimbatore District 641014(2007)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+197
+
+196.5
+
+195.5
+
+182.5
+
+194.5
+
+180.5
+
+-
+
+
+PSG Institute of Technology and Applied Research Avinashi Road Neelambur Coimbatore 641062(2377)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+197
+
+196.5
+
+193.5
+
+178.5
+
+193
+
+183
+
+-
+
+
+Government College of Technology (Autonomous) Thadagam Road Coimbatore District 641013(2005)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+196.5
+
+195.5
+
+195
+
+184
+
+194
+
+186
+
+168.5
+
+
+PSG College of Technology (Autonomous) Peelamedu Coimbatore District 641004(2006)
+ELECTRICAL AND ELECTRONICS ENGINEERING
+
+EE
+196.5
+
+196
+
+193
+
+179.5
+
+194.5
+
+175
+
+-
+
+
+Coimbatore Institute of Technology (Autonomous) Civil Aerodrome Post Coimbatore District 641014(2007)
+COMPUTER SCIENCE AND ENGINEERING (SS)
+
+CM
+196.5
+
+196
+
+194
+
+179.27
+
+-
+
+178.5
+
+167
+
+
+Coimbatore Institute of Technology (Autonomous) Civil Aerodrome Post Coimbatore District 641014(2007)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+196.5
+
+195.48
+
+194.5
+
+178.5
+
+193.5
+
+172
+
+150.5
+
+
+Coimbatore Institute of Technology (Autonomous) Civil Aerodrome Post Coimbatore District 641014(2007)
+INFORMATION TECHNOLOGY (SS)
+
+IM
+196.5
+
+196
+
+193
+
+175.5
+
+193.5
+
+173
+
+-
+
+
+Thiagarajar College of Engineering (Autonomous) Tirupparankundram Madurai District 625015(5008)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+196.5
+
+195.5
+
+192
+
+179.5
+
+195.5
+
+167.5
+
+-
+
+
+Sri Sivasubramaniya Nadar College of Engineering (Autonomous) Kalavakkam Old Mahabalipuram Road (OMR) Chengalpattu District 603110(1315)
+M.Tech. Computer Science and Engineering (Integrated 5 years)
+
+CJ
+196
+
+195
+
+193
+
+180
+
+191.5
+
+156
+
+-
+
+
+Sri Sivasubramaniya Nadar College of Engineering (Autonomous) Kalavakkam Old Mahabalipuram Road (OMR) Chengalpattu District 603110(1315)
+ELECTRICAL AND ELECTRONICS ENGINEERING
+
+EE
+196
+
+194.5
+
+193
+
+178
+
+191
+
+163
+
+149
+
+
+PSG Institute of Technology and Applied Research Avinashi Road Neelambur Coimbatore 641062(2377)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+196
+
+195
+
+192.5
+
+178.5
+
+195
+
+172
+
+161.5
+
+
+Thiagarajar College of Engineering (Autonomous) Tirupparankundram Madurai District 625015(5008)
+COMPUTER SCIENCE AND ENGINEERING (SS)
+
+CM
+196
+
+195
+
+191.5
+
+174.5
+
+193
+
+171.73
+
+158
+
+
+University Departments of Anna University Chennai - CEG Campus Sardar Patel Road Guindy Chennai 600 025(1)
+MECHANICAL ENGINEERING
+
+ME
+195.5
+
+193.5
+
+191.5
+
+182.5
+
+191
+
+168
+
+-
+
+
+University Departments of Anna University Chennai - MIT Campus Chrompet Tambaram Taluk Chengalpattu District 600 044(4)
+ELECTRONICS AND INSTRUMENTATION ENGINEERING
+
+EI
+195.5
+
+193.5
+
+193
+
+180.5
+
+192
+
+174
+
+-
+
+
+University Departments of Anna University Chennai - MIT Campus Chrompet Tambaram Taluk Chengalpattu District 600 044(4)
+ROBOTICS AND AUTOMATION (SS)
+
+RA
+195.5
+
+193.5
+
+193
+
+186.5
+
+193.5
+
+164
+
+138
+
+
+Chennai Institute of Technology (Autonomous) Puduper Village Nandambakkam Post Kundrathur Chennai 600069(1399)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+195.5
+
+193.5
+
+192
+
+177.5
+
+194
+
+153.5
+
+162.5
+
+
+Government College of Technology (Autonomous) Thadagam Road Coimbatore District 641013(2005)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+195.5
+
+194
+
+192.5
+
+179.5
+
+191.5
+
+174
+
+-
+
+
+Government College of Technology (Autonomous) Thadagam Road Coimbatore District 641013(2005)
+INFORMATION TECHNOLOGY
+
+IT
+195.5
+
+194
+
+193
+
+183
+
+192
+
+176.5
+
+-
+
+
+Coimbatore Institute of Technology (Autonomous) Civil Aerodrome Post Coimbatore District 641014(2007)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE (SS)
+
+AT
+195.5
+
+195
+
+193
+
+178.5
+
+193.5
+
+175
+
+-
+
+
+University Departments of Anna University Chennai - CEG Campus Sardar Patel Road Guindy Chennai 600 025(1)
+BIO MEDICAL ENGINEERING (SS)
+
+BY
+195
+
+191.5
+
+188.85
+
+184
+
+193.5
+
+164
+
+-
+
+
+University Departments of Anna University Chennai - MIT Campus Chrompet Tambaram Taluk Chengalpattu District 600 044(4)
+AERONAUTICAL ENGINEERING
+
+AE
+195
+
+192.5
+
+191
+
+184.55
+
+191.5
+
+159.5
+
+-
+
+
+Coimbatore Institute of Technology (Autonomous) Civil Aerodrome Post Coimbatore District 641014(2007)
+ELECTRONICS AND COMMUNICATION ENGINEERING (SS)
+
+EM
+195
+
+194
+
+192.5
+
+176
+
+193
+
+170.5
+
+164
+
+
+Kumaraguru College of Technology (Autonomous) Chinnavedampatti Post Coimbatore District 641006(2712)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+195
+
+192.5
+
+190.5
+
+173.5
+
+191
+
+162.5
+
+168
+
+
+PSG Institute of Technology and Applied Research Avinashi Road Neelambur Coimbatore 641062(2377)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+194.5
+
+193
+
+190
+
+168.5
+
+194
+
+154
+
+-
+
+
+PSG College of Technology (Autonomous) Peelamedu Coimbatore District 641004(2006)
+ROBOTICS AND AUTOMATION (SS)
+
+RA
+194
+
+191
+
+188
+
+168
+
+185
+
+136
+
+-
+
+
+Thiagarajar College of Engineering (Autonomous) Tirupparankundram Madurai District 625015(5008)
+ELECTRONICS AND COMMUNICATION ENGINEERING (SS)
+
+EM
+194
+
+192.5
+
+188
+
+167.5
+
+189.5
+
+144
+
+146
+
+
+Thiagarajar College of Engineering (Autonomous) Tirupparankundram Madurai District 625015(5008)
+INFORMATION TECHNOLOGY (SS)
+
+IM
+194
+
+193
+
+189
+
+166.5
+
+191.5
+
+166
+
+134
+
+
+Central Electrochemical Research Institute CECRI) Karaikudi Sivagangai District 630006(5012)
+CHEMICAL AND ELECTRO CHEMICAL ENGINEERING (SS)
+
+CC
+194
+
+193
+
+187
+
+179
+
+190
+
+159.5
+
+162
+
+
+Sri Venkateswara College of Engineering (Autonomous) Post Bag No.1 Chennai-Bengaluru High Road Pennalur Irungattukottai S.O. Sriperumbudur Taluk Kancheepuram District 602105(1219)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+193.5
+
+190.5
+
+186
+
+170.5
+
+186.5
+
+165
+
+142.5
+
+
+Chennai Institute of Technology (Autonomous) Puduper Village Nandambakkam Post Kundrathur Chennai 600069(1399)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+193.5
+
+191
+
+189.5
+
+177.5
+
+190
+
+165.51
+
+140
+
+
+Prince Shri Venkateshwara Padmavathy Engineering College (Autonomous) Ponmar Chennai 600048(1414)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+193.5
+
+186.45
+
+186.33
+
+176.8
+
+182.5
+
+80.5
+
+-
+
+
+Coimbatore Institute of Technology (Autonomous) Civil Aerodrome Post Coimbatore District 641014(2007)
+ELECTRICAL AND ELECTRONICS ENGINEERING
+
+EE
+193.5
+
+191.5
+
+191
+
+175.5
+
+190
+
+167
+
+141
+
+
+PSG Institute of Technology and Applied Research Avinashi Road Neelambur Coimbatore 641062(2377)
+COMPUTER SCIENCE AND BUSSINESS SYSTEM
+
+CB
+193.5
+
+192
+
+190
+
+170.5
+
+189
+
+160.5
+
+-
+
+
+Kumaraguru College of Technology (Autonomous) Chinnavedampatti Post Coimbatore District 641006(2712)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+193.5
+
+191
+
+187.76
+
+176.5
+
+192
+
+168.5
+
+-
+
+
+Kumaraguru College of Technology (Autonomous) Chinnavedampatti Post Coimbatore District 641006(2712)
+INFORMATION TECHNOLOGY
+
+IT
+193.5
+
+191.5
+
+188.5
+
+166.5
+
+186.81
+
+146.5
+
+165
+
+
+Thiagarajar College of Engineering (Autonomous) Tirupparankundram Madurai District 625015(5008)
+Computer Science and Business System (SS)
+
+CW
+193.5
+
+192
+
+188
+
+170.5
+
+190.5
+
+149
+
+-
+
+
+University Departments of Anna University Chennai - CEG Campus Sardar Patel Road Guindy Chennai 600 025(1)
+CIVIL ENGINEERING
+
+CE
+193
+
+190
+
+187
+
+183
+
+192
+
+173.5
+
+177.5
+
+
+Government College of Engineering (Autonomous) Karuppur Salem District 636011(2615)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+193
+
+190
+
+191
+
+175
+
+191
+
+173.5
+
+-
+
+
+University Departments of Anna University Chennai - ACT Campus Sardar Patel Road Guindy Chennai 600 025(2)
+CHEMICAL ENGINEERING
+
+CH
+192.5
+
+190
+
+184.5
+
+177
+
+187
+
+171.29
+
+-
+
+
+Chennai Institute of Technology (Autonomous) Puduper Village Nandambakkam Post Kundrathur Chennai 600069(1399)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+192.5
+
+190.5
+
+188.5
+
+167.5
+
+189
+
+133
+
+153
+
+
+Chennai Institute of Technology (Autonomous) Puduper Village Nandambakkam Post Kundrathur Chennai 600069(1399)
+INFORMATION TECHNOLOGY
+
+IT
+192.5
+
+190
+
+188
+
+172.5
+
+189
+
+156.16
+
+-
+
+
+Government College of Technology (Autonomous) Thadagam Road Coimbatore District 641013(2005)
+ELECTRICAL AND ELECTRONICS ENGINEERING
+
+EE
+192.5
+
+190.5
+
+187
+
+176.5
+
+187.71
+
+184.5
+
+154.5
+
+
+Sri Krishna College of Enginering and Technology (Autonomous) Kuniamuthur Coimbatore District 641008(2718)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+192.5
+
+190
+
+187
+
+157
+
+188.5
+
+152.5
+
+135.5
+
+
+Thiagarajar College of Engineering (Autonomous) Tirupparankundram Madurai District 625015(5008)
+ELECTRICAL AND ELECTRONICS ENGINEERING
+
+EE
+192.5
+
+191
+
+186.5
+
+165.5
+
+189.5
+
+-
+
+151.79
+
+
+Sri Sivasubramaniya Nadar College of Engineering (Autonomous) Kalavakkam Old Mahabalipuram Road (OMR) Chengalpattu District 603110(1315)
+MECHANICAL ENGINEERING
+
+ME
+192
+
+190
+
+187.5
+
+169.5
+
+188
+
+147.5
+
+-
+
+
+Chennai Institute of Technology (Autonomous) Puduper Village Nandambakkam Post Kundrathur Chennai 600069(1399)
+COMPUTER SCIENCE AND ENGINEERING (ARTIFICIAL INTELLIGENCE AND MACHINE LEARNING)
+
+AM
+192
+
+190
+
+185
+
+174.5
+
+190.5
+
+153
+
+127.5
+
+
+PSG College of Technology (Autonomous) Peelamedu Coimbatore District 641004(2006)
+MECHANICAL ENGINEERING
+
+ME
+192
+
+190
+
+189.5
+
+175
+
+189
+
+169.5
+
+-
+
+
+Kumaraguru College of Technology (Autonomous) Chinnavedampatti Post Coimbatore District 641006(2712)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+192
+
+190
+
+187.5
+
+161
+
+186
+
+139.5
+
+170.5
+
+
+Government College of Engineering Tirunelveli District 627007(4974)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+192
+
+187.5
+
+185.5
+
+173.5
+
+190
+
+142.5
+
+108
+
+
+Rajalakshmi Engineering College (Autonomous) Thandalam Sriperumpudur Taluk Kancheepuram District 602105(1211)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+191.5
+
+189
+
+185.5
+
+169.5
+
+187.33
+
+146.5
+
+-
+
+
+Alagappa Chettair Government College of Engineering and Technology (Autonomous) Karaikudi Sivagangai District 630004(5901)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+191.5
+
+187.5
+
+185.5
+
+176.5
+
+185.5
+
+151
+
+162
+
+
+University Departments of Anna University Chennai - CEG Campus Sardar Patel Road Guindy Chennai 600 025(1)
+GEO INFORMATICS
+
+GI
+191
+
+188.5
+
+187.5
+
+179.5
+
+188.5
+
+159.5
+
+155.5
+
+
+Loyola ICAM College of Engineering and Technology Loyola College Campus Nungambakkam Chennai 600034(1450)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+191
+
+185
+
+182
+
+157.5
+
+184.5
+
+132.5
+
+-
+
+
+PSG College of Technology (Autonomous) Peelamedu Coimbatore District 641004(2006)
+CIVIL ENGINEERING
+
+CE
+191
+
+186.06
+
+180.5
+
+177.5
+
+182.5
+
+-
+
+172
+
+
+PSG Institute of Technology and Applied Research Avinashi Road Neelambur Coimbatore 641062(2377)
+ELECTRICAL AND ELECTRONICS ENGINEERING
+
+EE
+191
+
+189.5
+
+189
+
+167.5
+
+190
+
+154
+
+153.5
+
+
+Sri Krishna College of Enginering and Technology (Autonomous) Kuniamuthur Coimbatore District 641008(2718)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+191
+
+188
+
+186
+
+162
+
+188
+
+143.5
+
+132
+
+
+Sri Venkateswara College of Engineering (Autonomous) Post Bag No.1 Chennai-Bengaluru High Road Pennalur Irungattukottai S.O. Sriperumbudur Taluk Kancheepuram District 602105(1219)
+INFORMATION TECHNOLOGY
+
+IT
+190.5
+
+188.5
+
+183
+
+156
+
+185.5
+
+143
+
+-
+
+
+Sri Sivasubramaniya Nadar College of Engineering (Autonomous) Kalavakkam Old Mahabalipuram Road (OMR) Chengalpattu District 603110(1315)
+BIO MEDICAL ENGINEERING
+
+BM
+190.5
+
+189
+
+185
+
+167
+
+190
+
+164
+
+139
+
+
+Rajalakshmi Institute of Technology (Autonomous) Irulapalayam Kuthampakkam Post Kancheepuram District Chennai 600124(1432)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+190.5
+
+181
+
+177
+
+150
+
+186.5
+
+123
+
+119.5
+
+
+PSG College of Technology (Autonomous) Peelamedu Coimbatore District 641004(2006)
+BIO TECHNOLOGY (SS)
+
+BS
+190.5
+
+185.5
+
+183.5
+
+171
+
+184
+
+165
+
+138.5
+
+
+PSG College of Technology (Autonomous) Peelamedu Coimbatore District 641004(2006)
+ELECTRICAL AND ELECTRONICS (SANDWICH) (SS)
+
+ES
+190.5
+
+188
+
+180.5
+
+168.5
+
+188
+
+139
+
+-
+
+
+Coimbatore Institute of Technology (Autonomous) Civil Aerodrome Post Coimbatore District 641014(2007)
+ELECTRICAL AND ELECTRONICS ENGINEERING (SS)
+
+EY
+190.5
+
+190
+
+186
+
+167
+
+190
+
+152
+
+-
+
+
+Government College of Engineering (Autonomous) Karuppur Salem District 636011(2615)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+190.5
+
+188.5
+
+187.5
+
+174
+
+184.5
+
+162.5
+
+185
+
+
+Thiagarajar College of Engineering (Autonomous) Tirupparankundram Madurai District 625015(5008)
+ELECTRICAL AND ELECTRONICS ENGINEERING (SS)
+
+EY
+190.5
+
+189
+
+185
+
+162.5
+
+188
+
+140
+
+-
+
+
+University Departments of Anna University Chennai - ACT Campus Sardar Patel Road Guindy Chennai 600 025(2)
+INDUSTRIAL BIO TECHNOLOGY
+
+IB
+190
+
+187
+
+181.5
+
+185
+
+186
+
+152.5
+
+-
+
+
+University Departments of Anna University Chennai - MIT Campus Chrompet Tambaram Taluk Chengalpattu District 600 044(4)
+AUTOMOBILE ENGINEERING
+
+AU
+190
+
+180.5
+
+183
+
+172
+
+188
+
+163.41
+
+136.5
+
+
+Sri Venkateswara College of Engineering (Autonomous) Post Bag No.1 Chennai-Bengaluru High Road Pennalur Irungattukottai S.O. Sriperumbudur Taluk Kancheepuram District 602105(1219)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+190
+
+187
+
+182
+
+159.5
+
+186
+
+143
+
+-
+
+
+Chennai Institute of Technology (Autonomous) Puduper Village Nandambakkam Post Kundrathur Chennai 600069(1399)
+COMPUTER SCIENCE AND BUSSINESS SYSTEM
+
+CB
+190
+
+189
+
+185.5
+
+171.67
+
+190
+
+160.5
+
+-
+
+
+Chennai Institute of Technology (Autonomous) Puduper Village Nandambakkam Post Kundrathur Chennai 600069(1399)
+Electronics and Communication ( Advanced Communication Technology)
+
+EA
+190
+
+188.5
+
+187.5
+
+162
+
+186.5
+
+131.5
+
+117
+
+
+Chennai Institute of Technology (Autonomous) Puduper Village Nandambakkam Post Kundrathur Chennai 600069(1399)
+Electronics Engineering (VLSI design and Technology)
+
+EV
+190
+
+188
+
+182
+
+161
+
+188.5
+
+143
+
+-
+
+
+Chennai Institute of Technology (Autonomous) Puduper Village Nandambakkam Post Kundrathur Chennai 600069(1399)
+Computer Science and Engineering (Cyber Security)
+
+SC
+190
+
+188.5
+
+187
+
+173.13
+
+189
+
+174.83
+
+-
+
+
+PSG College of Technology (Autonomous) Peelamedu Coimbatore District 641004(2006)
+INSTRUMENTATION AND CONTROL ENGINEERING (SS)
+
+IY
+190
+
+188
+
+183.5
+
+170.5
+
+186
+
+170
+
+-
+
+
+University Departments of Anna University Chennai - ACT Campus Sardar Patel Road Guindy Chennai 600 025(2)
+CHEMICAL ENGINEERING (SS)
+
+CL
+189.5
+
+185.5
+
+182.5
+
+164
+
+185.5
+
+151
+
+140.5
+
+
+Rajalakshmi Engineering College (Autonomous) Thandalam Sriperumpudur Taluk Kancheepuram District 602105(1211)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+189.5
+
+185.5
+
+182
+
+169
+
+184.5
+
+154
+
+147.5
+
+
+Sri Sivasubramaniya Nadar College of Engineering (Autonomous) Kalavakkam Old Mahabalipuram Road (OMR) Chengalpattu District 603110(1315)
+CHEMICAL ENGINEERING
+
+CH
+189.5
+
+185.5
+
+181
+
+169
+
+189.5
+
+138.5
+
+141
+
+
+Rajalakshmi Institute of Technology (Autonomous) Irulapalayam Kuthampakkam Post Kancheepuram District Chennai 600124(1432)
+COMPUTER SCIENCE AND ENGINEERING (ARTIFICIAL INTELLIGENCE AND MACHINE LEARNING)
+
+AM
+189.5
+
+180
+
+175.5
+
+145
+
+189
+
+-
+
+-
+
+
+PSG College of Technology (Autonomous) Peelamedu Coimbatore District 641004(2006)
+MECHANICAL ENGINEERING (SS)
+
+MF
+189.5
+
+188
+
+183
+
+169
+
+186
+
+152
+
+164.5
+
+
+Sri Krishna College of Enginering and Technology (Autonomous) Kuniamuthur Coimbatore District 641008(2718)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+189.5
+
+186.5
+
+182.5
+
+153
+
+183.5
+
+134.5
+
+117
+
+
+Government College of Technology (Autonomous) Thadagam Road Coimbatore District 641013(2005)
+ELECTRONICS AND INSTRUMENTATION ENGINEERING
+
+EI
+189.45
+
+187
+
+186
+
+170
+
+188
+
+163.5
+
+149.5
+
+
+University Departments of Anna University Chennai - CEG Campus Sardar Patel Road Guindy Chennai 600 025(1)
+INDUSTRIAL ENGINEERING
+
+IE
+189
+
+184.5
+
+179.5
+
+169.5
+
+185.5
+
+148
+
+-
+
+
+University Departments of Anna University Chennai - ACT Campus Sardar Patel Road Guindy Chennai 600 025(2)
+FOOD TECHNOLOGY (SS)
+
+FS
+189
+
+177.62
+
+175
+
+167.5
+
+178.5
+
+176.47
+
+-
+
+
+Sri Venkateswara College of Engineering (Autonomous) Post Bag No.1 Chennai-Bengaluru High Road Pennalur Irungattukottai S.O. Sriperumbudur Taluk Kancheepuram District 602105(1219)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+189
+
+185
+
+178
+
+159
+
+179
+
+119.5
+
+-
+
+
+Rajalakshmi Institute of Technology (Autonomous) Irulapalayam Kuthampakkam Post Kancheepuram District Chennai 600124(1432)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+189
+
+183
+
+176.5
+
+153
+
+182
+
+130.5
+
+-
+
+
+Bannari Amman Institute of Technology (Autonomous) Sathyamanagalam Erode District 638401(2702)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+189
+
+184.5
+
+181
+
+144.5
+
+170
+
+152.5
+
+104
+
+
+Sri Krishna College of Enginering and Technology (Autonomous) Kuniamuthur Coimbatore District 641008(2718)
+INFORMATION TECHNOLOGY
+
+IT
+189
+
+187
+
+184.21
+
+144.5
+
+182
+
+133.5
+
+141
+
+
+R M K Engineering College (Autonomous) Kavaraipettai Gummidipoondi Thiruvallur District 601206(1113)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+188.5
+
+183
+
+180
+
+160.5
+
+185.5
+
+124
+
+-
+
+
+Rajalakshmi Engineering College (Autonomous) Thandalam Sriperumpudur Taluk Kancheepuram District 602105(1211)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+188.5
+
+184
+
+178.5
+
+164
+
+184.5
+
+153
+
+161.5
+
+
+Rajalakshmi Engineering College (Autonomous) Thandalam Sriperumpudur Taluk Kancheepuram District 602105(1211)
+INFORMATION TECHNOLOGY
+
+IT
+188.5
+
+185
+
+184.5
+
+158.5
+
+186
+
+135
+
+153.5
+
+
+Sri Sivasubramaniya Nadar College of Engineering (Autonomous) Kalavakkam Old Mahabalipuram Road (OMR) Chengalpattu District 603110(1315)
+CIVIL ENGINEERING
+
+CE
+188.5
+
+184
+
+177
+
+169
+
+173.5
+
+155.5
+
+-
+
+
+Kumaraguru College of Technology (Autonomous) Chinnavedampatti Post Coimbatore District 641006(2712)
+ELECTRICAL AND ELECTRONICS ENGINEERING
+
+EE
+188.5
+
+186
+
+180.5
+
+159
+
+185.5
+
+141.5
+
+129
+
+
+Thiagarajar College of Engineering (Autonomous) Tirupparankundram Madurai District 625015(5008)
+MECHATRONICS (SS)
+
+MG
+188.5
+
+186.5
+
+181
+
+155
+
+183
+
+146
+
+-
+
+
+Chennai Institute of Technology (Autonomous) Puduper Village Nandambakkam Post Kundrathur Chennai 600069(1399)
+ELECTRICAL AND ELECTRONICS ENGINEERING
+
+EE
+188
+
+187.5
+
+180.5
+
+156.5
+
+185.5
+
+130
+
+-
+
+
+Government College of Engineering (Formerly Institute of Road and Transport Technology) Vasavi College Post Erode District 638316(2709)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+188
+
+179.5
+
+180.61
+
+163
+
+181.21
+
+161.62
+
+-
+
+
+K P R Institute of Engineering and Technology (Autonomous) Kollupalayam Village Arasur Panchayat Coimbatore District 641407(2764)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+188
+
+182.5
+
+177.07
+
+149.5
+
+175
+
+158
+
+156.5
+
+
+PSG College of Technology (Autonomous) Peelamedu Coimbatore District 641004(2006)
+BIO MEDICAL ENGINEERING (SS)
+
+BY
+187.51
+
+185
+
+180.5
+
+155
+
+187.5
+
+160
+
+141
+
+
+University Departments of Anna University Chennai - CEG Campus Sardar Patel Road Guindy Chennai 600 025(1)
+MATERIAL SCIENCE AND ENGINEERING (SS)
+
+MA
+187.5
+
+182
+
+176.5
+
+171.5
+
+184
+
+173
+
+-
+
+
+Chennai Institute of Technology and Applied Research Sarathy Nagar Puthuper Village Kundrathur  Chennai 600069(1398)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+187.5
+
+182
+
+183.47
+
+163.5
+
+180.5
+
+152.5
+
+-
+
+
+Rajalakshmi Institute of Technology (Autonomous) Irulapalayam Kuthampakkam Post Kancheepuram District Chennai 600124(1432)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+187.5
+
+184
+
+175.5
+
+152
+
+185
+
+-
+
+148
+
+
+Loyola ICAM College of Engineering and Technology Loyola College Campus Nungambakkam Chennai 600034(1450)
+INFORMATION TECHNOLOGY
+
+IT
+187.5
+
+183
+
+177.5
+
+163
+
+182.5
+
+164.5
+
+-
+
+
+Kumaraguru College of Technology (Autonomous) Chinnavedampatti Post Coimbatore District 641006(2712)
+ELECTRONICS AND INSTRUMENTATION ENGINEERING
+
+EI
+187.5
+
+182.5
+
+172
+
+141
+
+175.5
+
+-
+
+119
+
+
+Sri Krishna College of Enginering and Technology (Autonomous) Kuniamuthur Coimbatore District 641008(2718)
+Computer Science and Engineering (Cyber Security)
+
+SC
+187.5
+
+186
+
+181.5
+
+146.5
+
+183.5
+
+137.5
+
+121
+
+
+Thiagarajar College of Engineering (Autonomous) Tirupparankundram Madurai District 625015(5008)
+CIVIL ENGINEERING
+
+CE
+187.5
+
+183.5
+
+179.5
+
+167
+
+186.5
+
+135.5
+
+-
+
+
+Thiagarajar College of Engineering (Autonomous) Tirupparankundram Madurai District 625015(5008)
+MECHANICAL ENGINEERING
+
+ME
+187.5
+
+182
+
+182.5
+
+160.5
+
+185.5
+
+146
+
+122
+
+
+University Departments of Anna University Chennai - CEG Campus Sardar Patel Road Guindy Chennai 600 025(1)
+MINING ENGINEERING
+
+MI
+187
+
+181.5
+
+175
+
+170.5
+
+174
+
+163
+
+-
+
+
+Rajalakshmi Engineering College (Autonomous) Thandalam Sriperumpudur Taluk Kancheepuram District 602105(1211)
+COMPUTER SCIENCE AND BUSSINESS SYSTEM
+
+CB
+187
+
+181
+
+178
+
+159.5
+
+185
+
+114
+
+-
+
+
+Rajalakshmi Engineering College (Autonomous) Thandalam Sriperumpudur Taluk Kancheepuram District 602105(1211)
+Computer Science and Engineering (Cyber Security)
+
+SC
+187
+
+184.5
+
+180.5
+
+155
+
+185.5
+
+133
+
+-
+
+
+Government College of Engineering (Formerly Institute of Road and Transport Technology) Vasavi College Post Erode District 638316(2709)
+INFORMATION TECHNOLOGY
+
+IT
+187
+
+179
+
+180
+
+164.5
+
+177
+
+169
+
+157
+
+
+Karpagam College of Engineering (Autonomous) Othakkalmandapam Coimbatore District 641032(2710)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+187
+
+184
+
+176.5
+
+141.5
+
+176
+
+144.5
+
+134
+
+
+Kongu Engineering College (Autonomous) Perundurai Erode District 638052(2711)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+187
+
+179.5
+
+176
+
+134
+
+173
+
+141
+
+-
+
+
+Sri Krishna College of Enginering and Technology (Autonomous) Kuniamuthur Coimbatore District 641008(2718)
+COMPUTER SCIENCE AND BUSSINESS SYSTEM
+
+CB
+187
+
+185.5
+
+182.5
+
+142.5
+
+183.5
+
+125
+
+-
+
+
+Alagappa Chettair Government College of Engineering and Technology (Autonomous) Karaikudi Sivagangai District 630004(5901)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+187
+
+184.5
+
+181.5
+
+169.5
+
+181
+
+160.5
+
+-
+
+
+St. Joseph's College of Engineering (Autonomous) Old Mahabalipuram Road (OMR) Chennai 600 119(1317)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+186.5
+
+179
+
+175
+
+141.5
+
+178
+
+102.5
+
+148.5
+
+
+Chennai Institute of Technology and Applied Research Sarathy Nagar Puthuper Village Kundrathur  Chennai 600069(1398)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+186.5
+
+182
+
+179
+
+158
+
+181
+
+129.5
+
+123
+
+
+Chennai Institute of Technology (Autonomous) Puduper Village Nandambakkam Post Kundrathur Chennai 600069(1399)
+BIO MEDICAL ENGINEERING
+
+BM
+186.5
+
+180.5
+
+175
+
+168.5
+
+181
+
+-
+
+114
+
+
+Coimbatore Institute of Technology (Autonomous) Civil Aerodrome Post Coimbatore District 641014(2007)
+MECHANICAL ENGINEERING
+
+ME
+186.5
+
+180.5
+
+177.5
+
+158.5
+
+181
+
+150.5
+
+139.5
+
+
+Government College of Engineering (Autonomous) Karuppur Salem District 636011(2615)
+ELECTRICAL AND ELECTRONICS ENGINEERING
+
+EE
+186.5
+
+183
+
+180.5
+
+167.5
+
+167.5
+
+147.5
+
+166
+
+
+Karpagam College of Engineering (Autonomous) Othakkalmandapam Coimbatore District 641032(2710)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+186.5
+
+183
+
+176.5
+
+151
+
+174
+
+154.5
+
+-
+
+
+University Departments of Anna University Chennai - CEG Campus Sardar Patel Road Guindy Chennai 600 025(1)
+MANUFACTURING ENGINEERING
+
+MN
+186
+
+179
+
+179.89
+
+165
+
+182
+
+136.5
+
+135
+
+
+University Departments of Anna University Chennai - ACT Campus Sardar Patel Road Guindy Chennai 600 025(2)
+INDUSTRIAL BIO TECHNOLOGY (SS)
+
+IS
+186
+
+184.5
+
+177
+
+179.5
+
+182.5
+
+-
+
+144
+
+
+Rajalakshmi Engineering College (Autonomous) Thandalam Sriperumpudur Taluk Kancheepuram District 602105(1211)
+Artificial Intelligence and Machine Learning
+
+AL
+186
+
+182.5
+
+180
+
+155
+
+181
+
+148.5
+
+147.5
+
+
+Chennai Institute of Technology and Applied Research Sarathy Nagar Puthuper Village Kundrathur  Chennai 600069(1398)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+186
+
+181
+
+178
+
+156.5
+
+-
+
+150
+
+-
+
+
+Rajalakshmi Institute of Technology (Autonomous) Irulapalayam Kuthampakkam Post Kancheepuram District Chennai 600124(1432)
+COMPUTER SCIENCE AND BUSSINESS SYSTEM
+
+CB
+186
+
+179
+
+174
+
+148.5
+
+180.5
+
+-
+
+-
+
+
+PSG College of Technology (Autonomous) Peelamedu Coimbatore District 641004(2006)
+PRODUCTION ENGINEERING
+
+PR
+186
+
+180
+
+180.1
+
+160.5
+
+182.5
+
+151
+
+110
+
+
+Anna University Regional Campus - Coimbatore Maruthamalai Main Road Navavoor Bharathiyar University Post Somayampalayam Coimbatore District 641046(2025)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+186
+
+180
+
+178
+
+164.5
+
+175.5
+
+161
+
+155
+
+
+Sri Eshwar College of Engineering (Autonomous) Kondampatti Post Vadasithur (Via) Kinathukadavu Coimbatore District 641202(2739)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+186
+
+179.5
+
+178
+
+150.5
+
+178.5
+
+127.5
+
+169
+
+
+K P R Institute of Engineering and Technology (Autonomous) Kollupalayam Village Arasur Panchayat Coimbatore District 641407(2764)
+INFORMATION TECHNOLOGY
+
+IT
+186
+
+181
+
+176.5
+
+146
+
+171.5
+
+136.5
+
+-
+
+
+University Departments of Anna University Chennai - MIT Campus Chrompet Tambaram Taluk Chengalpattu District 600 044(4)
+PRODUCTION ENGINEERING
+
+PR
+185.5
+
+180
+
+177
+
+167.5
+
+177.5
+
+149
+
+-
+
+
+Easwari Engineering College (Autonomous) Ramapuram Chennai 600089(1304)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+185.5
+
+181.5
+
+177
+
+157
+
+184
+
+154
+
+-
+
+
+Loyola ICAM College of Engineering and Technology Loyola College Campus Nungambakkam Chennai 600034(1450)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+185.5
+
+180
+
+177.5
+
+150.5
+
+182.5
+
+170.5
+
+104
+
+
+Sri Krishna College of Enginering and Technology (Autonomous) Kuniamuthur Coimbatore District 641008(2718)
+COMPUTER SCIENCE AND DESIGN
+
+CD
+185.5
+
+183.5
+
+180
+
+140.5
+
+181.5
+
+131.5
+
+-
+
+
+Government College of Engineering Tirunelveli District 627007(4974)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+185.5
+
+179.5
+
+176
+
+159.5
+
+181.5
+
+131.5
+
+122.5
+
+
+R M K Engineering College (Autonomous) Kavaraipettai Gummidipoondi Thiruvallur District 601206(1113)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+185
+
+180
+
+174.5
+
+145.5
+
+175
+
+144.5
+
+-
+
+
+Rajalakshmi Engineering College (Autonomous) Thandalam Sriperumpudur Taluk Kancheepuram District 602105(1211)
+COMPUTER SCIENCE AND DESIGN
+
+CD
+185
+
+180
+
+178
+
+147
+
+180.5
+
+127.5
+
+109.5
+
+
+Easwari Engineering College (Autonomous) Ramapuram Chennai 600089(1304)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+185
+
+178
+
+176
+
+154
+
+179.5
+
+131
+
+142.5
+
+
+Sri Sai Ram Enginering College (Autonomous) West Tambaram Chennai 600044(1419)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+185
+
+179
+
+176.5
+
+149.5
+
+177
+
+128
+
+141.5
+
+
+Rajalakshmi Institute of Technology (Autonomous) Irulapalayam Kuthampakkam Post Kancheepuram District Chennai 600124(1432)
+COMPUTER AND COMMUNICATION ENGINEERING
+
+CO
+185
+
+178.5
+
+174.5
+
+147.5
+
+180
+
+119.5
+
+-
+
+
+PSG College of Technology (Autonomous) Peelamedu Coimbatore District 641004(2006)
+CIVIL ENGINEERING (SS)
+
+CN
+185
+
+183
+
+176.5
+
+174.5
+
+-
+
+-
+
+128
+
+
+Coimbatore Institute of Technology (Autonomous) Civil Aerodrome Post Coimbatore District 641014(2007)
+CHEMICAL ENGINEERING
+
+CH
+185
+
+180.5
+
+178.5
+
+154.5
+
+177.5
+
+163.5
+
+-
+
+
+Anna University Regional Campus - Coimbatore Maruthamalai Main Road Navavoor Bharathiyar University Post Somayampalayam Coimbatore District 641046(2025)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+185
+
+179.5
+
+177
+
+161
+
+168
+
+170
+
+166.5
+
+
+PSG Institute of Technology and Applied Research Avinashi Road Neelambur Coimbatore 641062(2377)
+MECHANICAL ENGINEERING
+
+ME
+185
+
+178.5
+
+170
+
+159.5
+
+178
+
+-
+
+-
+
+
+Sri Krishna College of Technology (Autonomous) Kovaipudur Post Coimbatore District 641042(2722)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+185
+
+177.5
+
+176
+
+145.5
+
+171
+
+135.5
+
+119.5
+
+
+Mepco Schlenk Engineering College (Autonomous) Sivakasi Virudhunagar District 626005(4960)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+185
+
+178
+
+163.5
+
+143
+
+178
+
+123.5
+
+-
+
+
+Meenakshi Sundararajan Engineering College Kodambakkam Chennai 600024(1309)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+184.5
+
+179.5
+
+171.5
+
+160
+
+183
+
+134.5
+
+-
+
+
+Chennai Institute of Technology (Autonomous) Puduper Village Nandambakkam Post Kundrathur Chennai 600069(1399)
+Mechatronics Engineering
+
+MZ
+184.5
+
+179.5
+
+174.5
+
+157.5
+
+176
+
+-
+
+-
+
+
+Bannari Amman Institute of Technology (Autonomous) Sathyamanagalam Erode District 638401(2702)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+184.5
+
+178
+
+176
+
+143
+
+177
+
+151.5
+
+118
+
+
+Bannari Amman Institute of Technology (Autonomous) Sathyamanagalam Erode District 638401(2702)
+INFORMATION TECHNOLOGY
+
+IT
+184.5
+
+179.5
+
+175
+
+133
+
+169
+
+136.5
+
+104.5
+
+
+Sri Krishna College of Enginering and Technology (Autonomous) Kuniamuthur Coimbatore District 641008(2718)
+M.Tech. Computer Science and Engineering (Integrated 5 years)
+
+CJ
+184.5
+
+181.5
+
+176
+
+149.5
+
+-
+
+136
+
+-
+
+
+Sri Krishna College of Enginering and Technology (Autonomous) Kuniamuthur Coimbatore District 641008(2718)
+ELECTRICAL AND ELECTRONICS ENGINEERING
+
+EE
+184.5
+
+180.5
+
+173
+
+136
+
+179
+
+131
+
+-
+
+
+Sri Krishna College of Technology (Autonomous) Kovaipudur Post Coimbatore District 641042(2722)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+184.5
+
+179.5
+
+173.5
+
+141
+
+176
+
+131.5
+
+148.76
+
+
+R M K Engineering College (Autonomous) Kavaraipettai Gummidipoondi Thiruvallur District 601206(1113)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+184
+
+178
+
+174
+
+130
+
+171
+
+-
+
+114
+
+
+R M K Engineering College (Autonomous) Kavaraipettai Gummidipoondi Thiruvallur District 601206(1113)
+INFORMATION TECHNOLOGY
+
+IT
+184
+
+180.5
+
+173.5
+
+144
+
+180
+
+103
+
+107.5
+
+
+Chennai Institute of Technology (Autonomous) Puduper Village Nandambakkam Post Kundrathur Chennai 600069(1399)
+MECHANICAL ENGINEERING
+
+ME
+184
+
+175
+
+175.5
+
+157.5
+
+182.5
+
+111
+
+-
+
+
+Prince Shri Venkateshwara Padmavathy Engineering College (Autonomous) Ponmar Chennai 600048(1414)
+INFORMATION TECHNOLOGY
+
+IT
+184
+
+179.5
+
+174.56
+
+169.1
+
+178.6
+
+-
+
+99
+
+
+PSG College of Technology (Autonomous) Peelamedu Coimbatore District 641004(2006)
+METALLURGICAL ENGINEERING
+
+MT
+184
+
+177
+
+174
+
+145
+
+173
+
+157.5
+
+121.5
+
+
+Coimbatore Institute of Technology (Autonomous) Civil Aerodrome Post Coimbatore District 641014(2007)
+CHEMICAL ENGINEERING (SS)
+
+CL
+184
+
+175
+
+179
+
+145.5
+
+-
+
+144
+
+-
+
+
+Government College of Engineering (Autonomous) Bargur Krishnagiri District 635104(2603)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+184
+
+177
+
+181.5
+
+161.5
+
+178
+
+169.5
+
+144
+
+
+K P R Institute of Engineering and Technology (Autonomous) Kollupalayam Village Arasur Panchayat Coimbatore District 641407(2764)
+COMPUTER SCIENCE AND ENGINEERING (ARTIFICIAL INTELLIGENCE AND MACHINE LEARNING)
+
+AM
+184
+
+180.5
+
+171
+
+148
+
+176
+
+-
+
+123
+
+
+K P R Institute of Engineering and Technology (Autonomous) Kollupalayam Village Arasur Panchayat Coimbatore District 641407(2764)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+184
+
+179
+
+171
+
+147.5
+
+172.5
+
+134.5
+
+-
+
+
+Thanthai Periyar Government Institute of Technology Bagayam Vellore District 632002(1516)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+183.5
+
+171
+
+175.87
+
+152
+
+175
+
+171
+
+-
+
+
+Karpagam College of Engineering (Autonomous) Othakkalmandapam Coimbatore District 641032(2710)
+INFORMATION TECHNOLOGY
+
+IT
+183.5
+
+177.5
+
+176
+
+142
+
+174.5
+
+123.5
+
+-
+
+
+Kumaraguru College of Technology (Autonomous) Chinnavedampatti Post Coimbatore District 641006(2712)
+AERONAUTICAL ENGINEERING
+
+AE
+183.5
+
+172
+
+165.5
+
+152.5
+
+183.5
+
+146.5
+
+-
+
+
+Sri Krishna College of Technology (Autonomous) Kovaipudur Post Coimbatore District 641042(2722)
+COMPUTER SCIENCE AND ENGINEERING (ARTIFICIAL INTELLIGENCE AND MACHINE LEARNING)
+
+AM
+183.5
+
+177
+
+172.5
+
+140
+
+174.5
+
+130.5
+
+-
+
+
+National Engineering College (Autonomous) Kovilpatti Thoothukudi District 628503(4962)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+183.5
+
+175
+
+165.5
+
+135.5
+
+182
+
+108.5
+
+-
+
+
+School of Architecture and Planning Anna University Chennai 600025(3)
+B.Plan
+
+BP
+183
+
+177.5
+
+167.5
+
+163.5
+
+176
+
+-
+
+157.5
+
+
+Bannari Amman Institute of Technology (Autonomous) Sathyamanagalam Erode District 638401(2702)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+183
+
+177
+
+173.5
+
+128
+
+171.5
+
+128.5
+
+120
+
+
+Kumaraguru College of Technology (Autonomous) Chinnavedampatti Post Coimbatore District 641006(2712)
+BIO TECHNOLOGY
+
+BT
+183
+
+177
+
+172.9
+
+151.5
+
+179.5
+
+106
+
+-
+
+
+Sri Ramakrishna Engineering College (Autonomous) Vattamalaipalayam Coimbatore District 641022(2719)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+183
+
+175
+
+172.5
+
+142
+
+175.5
+
+119
+
+144.5
+
+
+K P R Institute of Engineering and Technology (Autonomous) Kollupalayam Village Arasur Panchayat Coimbatore District 641407(2764)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+183
+
+179
+
+174
+
+161
+
+179
+
+163.5
+
+-
+
+
+Government College of Engineering Srirangam Sethurappatti Tiruchirappalli District 620012(3465)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+183
+
+170.5
+
+174
+
+163
+
+180
+
+119.5
+
+156.5
+
+
+Velammal College of Engineering and Technology (Autonomous) Madurai District 625009(5986)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+183
+
+175
+
+159
+
+122
+
+176.5
+
+109.5
+
+-
+
+
+Karpagam College of Engineering (Autonomous) Othakkalmandapam Coimbatore District 641032(2710)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+182.5
+
+174.1
+
+167.5
+
+126.5
+
+156.5
+
+141.5
+
+159
+
+
+Sri Eshwar College of Engineering (Autonomous) Kondampatti Post Vadasithur (Via) Kinathukadavu Coimbatore District 641202(2739)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+182.5
+
+177
+
+174
+
+138.5
+
+176
+
+140.5
+
+-
+
+
+Sri Eshwar College of Engineering (Autonomous) Kondampatti Post Vadasithur (Via) Kinathukadavu Coimbatore District 641202(2739)
+INFORMATION TECHNOLOGY
+
+IT
+182.5
+
+177.5
+
+175
+
+150
+
+181
+
+137.5
+
+-
+
+
+Easwari Engineering College (Autonomous) Ramapuram Chennai 600089(1304)
+INFORMATION TECHNOLOGY
+
+IT
+182
+
+175.5
+
+173.5
+
+144
+
+177.5
+
+118.5
+
+-
+
+
+Government College of Technology (Autonomous) Thadagam Road Coimbatore District 641013(2005)
+MECHANICAL ENGINEERING
+
+ME
+182
+
+173.5
+
+173
+
+155.5
+
+177
+
+151
+
+141.47
+
+
+Kongu Engineering College (Autonomous) Perundurai Erode District 638052(2711)
+INFORMATION TECHNOLOGY
+
+IT
+182
+
+177
+
+171.5
+
+121
+
+166
+
+122
+
+134.5
+
+
+University Departments of Anna University Chennai - CEG Campus Sardar Patel Road Guindy Chennai 600 025(1)
+PRINTING AND PACKING TECHNOLOGY
+
+PT
+181.96
+
+170.5
+
+171.5
+
+162
+
+173
+
+131
+
+-
+
+
+R M D Engineering College (Autonomous) Kavaraipettai Gummidipoondi Thiruvallur District 601206(1112)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+181.5
+
+174.5
+
+170.5
+
+140
+
+165
+
+120.5
+
+118.5
+
+
+PSG College of Technology (Autonomous) Peelamedu Coimbatore District 641004(2006)
+TEXTILE TECHNOLOGY
+
+TX
+181.5
+
+169
+
+160.5
+
+147.5
+
+179
+
+157.54
+
+-
+
+
+Bannari Amman Institute of Technology (Autonomous) Sathyamanagalam Erode District 638401(2702)
+COMPUTER SCIENCE AND BUSSINESS SYSTEM
+
+CB
+181.5
+
+174.5
+
+174.5
+
+128
+
+169.5
+
+121.5
+
+91
+
+
+Karpagam College of Engineering (Autonomous) Othakkalmandapam Coimbatore District 641032(2710)
+Computer Science and Engineering (Cyber Security)
+
+SC
+181.5
+
+172.5
+
+171.5
+
+145
+
+163.5
+
+158.5
+
+123.5
+
+
+P S N A Colllege of Engineering and Technology (Autonomous), Dindigul District 624622(5910)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+181.5
+
+170
+
+159.5
+
+141
+
+175
+
+117.5
+
+-
+
+
+University Departments of Anna University Chennai - ACT Campus Sardar Patel Road Guindy Chennai 600 025(2)
+PHARMACEUTICAL TECHNOLOGY (SS)
+
+PM
+181
+
+171
+
+169
+
+167
+
+166.5
+
+125.5
+
+-
+
+
+Rajalakshmi Engineering College (Autonomous) Thandalam Sriperumpudur Taluk Kancheepuram District 602105(1211)
+ELECTRICAL AND ELECTRONICS ENGINEERING
+
+EE
+181
+
+177
+
+168.5
+
+151.5
+
+178
+
+122
+
+-
+
+
+Sri Venkateswara College of Engineering (Autonomous) Post Bag No.1 Chennai-Bengaluru High Road Pennalur Irungattukottai S.O. Sriperumbudur Taluk Kancheepuram District 602105(1219)
+ELECTRICAL AND ELECTRONICS ENGINEERING
+
+EE
+181
+
+177.5
+
+168.5
+
+125.5
+
+169
+
+111.5
+
+-
+
+
+Bannari Amman Institute of Technology (Autonomous) Sathyamanagalam Erode District 638401(2702)
+Artificial Intelligence and Machine Learning
+
+AL
+181
+
+175
+
+170
+
+134.5
+
+171.5
+
+111
+
+114
+
+
+Sri Ramakrishna Engineering College (Autonomous) Vattamalaipalayam Coimbatore District 641022(2719)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+181
+
+176
+
+172
+
+143
+
+173
+
+151
+
+-
+
+
+Sri Krishna College of Technology (Autonomous) Kovaipudur Post Coimbatore District 641042(2722)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+181
+
+175
+
+172
+
+140
+
+173
+
+130
+
+125
+
+
+Sri Krishna College of Technology (Autonomous) Kovaipudur Post Coimbatore District 641042(2722)
+INFORMATION TECHNOLOGY
+
+IT
+181
+
+177
+
+172.5
+
+142.5
+
+175
+
+126
+
+-
+
+
+St. Xavier's Catholic College of Engineering (Autonomous) Chunkankadai Nagercoil Kanyakumari District 629807(4971)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+181
+
+170
+
+140
+
+120.5
+
+175.5
+
+-
+
+-
+
+
+Thiagarajar College of Engineering (Autonomous) Tirupparankundram Madurai District 625015(5008)
+MECHANICAL ENGINEERING (SS)
+
+MF
+181
+
+174.5
+
+172.5
+
+151
+
+175
+
+121
+
+-
+
+
+University Departments of Anna University Chennai - CEG Campus Sardar Patel Road Guindy Chennai 600 025(1)
+CIVIL ENGINEERING (TAMIL MEDIUM)
+
+XC
+180.5
+
+174
+
+165.5
+
+166
+
+161
+
+157.5
+
+-
+
+
+Saveetha Engineering College (Autonomous) Thandalam Sriperumpudur Taluk Kancheepuram District 602105(1216)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+180.5
+
+172.5
+
+167
+
+142
+
+164
+
+104
+
+127.5
+
+
+Easwari Engineering College (Autonomous) Ramapuram Chennai 600089(1304)
+COMPUTER SCIENCE AND ENGINEERING (ARTIFICIAL INTELLIGENCE AND MACHINE LEARNING)
+
+AM
+180.5
+
+174.5
+
+176.5
+
+143
+
+179
+
+136.5
+
+-
+
+
+Sri Sai Ram Enginering College (Autonomous) West Tambaram Chennai 600044(1419)
+INFORMATION TECHNOLOGY
+
+IT
+180.5
+
+174
+
+171.5
+
+142
+
+174
+
+110.5
+
+-
+
+
+SRM Valliammai Engineering College (Autonomous) Kattankulathur Chennai 603203(1422)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+180.5
+
+171.5
+
+170.5
+
+145.5
+
+168.5
+
+132.5
+
+114.5
+
+
+PSG College of Technology (Autonomous) Peelamedu Coimbatore District 641004(2006)
+PRODUCTION ENGINEERING (SS)
+
+PN
+180.5
+
+177
+
+170.5
+
+153.5
+
+172
+
+130.5
+
+-
+
+
+Coimbatore Institute of Technology (Autonomous) Civil Aerodrome Post Coimbatore District 641014(2007)
+CIVIL ENGINEERING
+
+CE
+180.5
+
+172.5
+
+171
+
+157
+
+179
+
+158
+
+-
+
+
+Kongu Engineering College (Autonomous) Perundurai Erode District 638052(2711)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+180.5
+
+174.5
+
+168.5
+
+129.5
+
+170
+
+128.5
+
+-
+
+
+Kongu Engineering College (Autonomous) Perundurai Erode District 638052(2711)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+180.5
+
+174.5
+
+168.5
+
+118.5
+
+166
+
+117.5
+
+-
+
+
+Kumaraguru College of Technology (Autonomous) Chinnavedampatti Post Coimbatore District 641006(2712)
+Mechatronics Engineering
+
+MZ
+180.5
+
+174
+
+169.5
+
+141.5
+
+180.5
+
+104.5
+
+-
+
+
+Sri Krishna College of Technology (Autonomous) Kovaipudur Post Coimbatore District 641042(2722)
+Computer Science and Engineering (Cyber Security)
+
+SC
+180.5
+
+175
+
+171.5
+
+140
+
+173.5
+
+129.5
+
+-
+
+
+R V S College of Engineering and Technology Kannampalayam Sulur Coimbatore District 641402(2731)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+180.5
+
+148.5
+
+136.5
+
+94
+
+126.5
+
+115
+
+144.5
+
+
+Sri Eshwar College of Engineering (Autonomous) Kondampatti Post Vadasithur (Via) Kinathukadavu Coimbatore District 641202(2739)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+180.5
+
+175
+
+169.5
+
+135
+
+170.5
+
+151
+
+-
+
+
+Alagappa Chettair Government College of Engineering and Technology (Autonomous) Karaikudi Sivagangai District 630004(5901)
+ELECTRICAL AND ELECTRONICS ENGINEERING
+
+EE
+180.5
+
+174
+
+164.5
+
+153.5
+
+173.57
+
+139
+
+-
+
+
+University Departments of Anna University Chennai - CEG Campus Sardar Patel Road Guindy Chennai 600 025(1)
+MECHANICAL ENGINEERING (TAMIL MEDIUM)
+
+XM
+180
+
+175.5
+
+168
+
+166
+
+175.5
+
+-
+
+134.5
+
+
+R M K Engineering College (Autonomous) Kavaraipettai Gummidipoondi Thiruvallur District 601206(1113)
+COMPUTER SCIENCE AND BUSSINESS SYSTEM
+
+CB
+180
+
+177
+
+174.5
+
+143.5
+
+174
+
+121
+
+-
+
+
+St. Joseph's College of Engineering (Autonomous) Old Mahabalipuram Road (OMR) Chennai 600 119(1317)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+180
+
+171
+
+171
+
+140.5
+
+165.5
+
+95
+
+120.5
+
+
+Chennai Institute of Technology and Applied Research Sarathy Nagar Puthuper Village Kundrathur  Chennai 600069(1398)
+ELECTRICAL AND ELECTRONICS ENGINEERING
+
+EE
+180
+
+178
+
+172
+
+150
+
+169.5
+
+-
+
+-
+
+
+Sri Sai Ram Enginering College (Autonomous) West Tambaram Chennai 600044(1419)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+180
+
+173.5
+
+168.5
+
+143.5
+
+172.5
+
+97
+
+-
+
+
+PSG College of Technology (Autonomous) Peelamedu Coimbatore District 641004(2006)
+MECHANICAL ENGINEERING (SANDWICH) (SS)
+
+MS
+180
+
+174.5
+
+171
+
+156
+
+176
+
+140
+
+-
+
+
+Sri Eshwar College of Engineering (Autonomous) Kondampatti Post Vadasithur (Via) Kinathukadavu Coimbatore District 641202(2739)
+COMPUTER SCIENCE AND BUSSINESS SYSTEM
+
+CB
+180
+
+176
+
+168.5
+
+136
+
+171
+
+121.5
+
+130.5
+
+
+Sri Eshwar College of Engineering (Autonomous) Kondampatti Post Vadasithur (Via) Kinathukadavu Coimbatore District 641202(2739)
+COMPUTER AND COMMUNICATION ENGINEERING
+
+CO
+180
+
+175.5
+
+168
+
+130.5
+
+173.5
+
+135.5
+
+122
+
+
+Anna University Regional Campus - Tirunelveli Trivandrum Road Palayamkottai Tirunelveli District 627007(4020)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+180
+
+169.5
+
+167
+
+155.5
+
+166
+
+92
+
+-
+
+
+R M K Engineering College (Autonomous) Kavaraipettai Gummidipoondi Thiruvallur District 601206(1113)
+Electronics and Communication ( Advanced Communication Technology)
+
+EA
+179.5
+
+175.5
+
+168
+
+137
+
+172
+
+-
+
+-
+
+
+Easwari Engineering College (Autonomous) Ramapuram Chennai 600089(1304)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+179.5
+
+174.5
+
+168.5
+
+141
+
+172
+
+124
+
+-
+
+
+Easwari Engineering College (Autonomous) Ramapuram Chennai 600089(1304)
+Computer Science and Engineering (Cyber Security)
+
+SC
+179.5
+
+175.5
+
+172
+
+147
+
+174.5
+
+128.5
+
+-
+
+
+St. Joseph's College of Engineering (Autonomous) Old Mahabalipuram Road (OMR) Chennai 600 119(1317)
+INFORMATION TECHNOLOGY
+
+IT
+179.5
+
+172.5
+
+169.5
+
+138.5
+
+174
+
+-
+
+142.5
+
+
+SRM Valliammai Engineering College (Autonomous) Kattankulathur Chennai 603203(1422)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+179.5
+
+174
+
+176
+
+157
+
+176
+
+139.5
+
+-
+
+
+PSG College of Technology (Autonomous) Peelamedu Coimbatore District 641004(2006)
+AUTOMOBILE ENGINEERING (SS)
+
+AS
+179.5
+
+173
+
+167
+
+155
+
+170
+
+164.5
+
+-
+
+
+Sri Ramakrishna Engineering College (Autonomous) Vattamalaipalayam Coimbatore District 641022(2719)
+INFORMATION TECHNOLOGY
+
+IT
+179.5
+
+174
+
+168.5
+
+130.5
+
+173.5
+
+118
+
+-
+
+
+Sri Eshwar College of Engineering (Autonomous) Kondampatti Post Vadasithur (Via) Kinathukadavu Coimbatore District 641202(2739)
+COMPUTER SCIENCE AND ENGINEERING (ARTIFICIAL INTELLIGENCE AND MACHINE LEARNING)
+
+AM
+179.5
+
+176
+
+169
+
+140.5
+
+177
+
+117.5
+
+-
+
+
+Hindusthan Institute of Technology (Autonomous) Othakkalmandapam Coimbatore District 641032(2740)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+179.5
+
+163
+
+156
+
+139
+
+166
+
+143
+
+-
+
+
+K P R Institute of Engineering and Technology (Autonomous) Kollupalayam Village Arasur Panchayat Coimbatore District 641407(2764)
+COMPUTER SCIENCE AND BUSSINESS SYSTEM
+
+CB
+179.5
+
+177.5
+
+170.5
+
+141.5
+
+169.5
+
+150.5
+
+153
+
+
+National Engineering College (Autonomous) Kovilpatti Thoothukudi District 628503(4962)
+INFORMATION TECHNOLOGY
+
+IT
+179.5
+
+173.78
+
+163
+
+135.5
+
+178
+
+-
+
+-
+
+
+Sri Venkateswara College of Engineering (Autonomous) Post Bag No.1 Chennai-Bengaluru High Road Pennalur Irungattukottai S.O. Sriperumbudur Taluk Kancheepuram District 602105(1219)
+BIO TECHNOLOGY
+
+BT
+179
+
+165
+
+158
+
+146
+
+169.5
+
+-
+
+-
+
+
+Sri Sai Ram Enginering College (Autonomous) West Tambaram Chennai 600044(1419)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+179
+
+172.5
+
+170
+
+146
+
+164.5
+
+139
+
+139.5
+
+
+Government College of Technology (Autonomous) Thadagam Road Coimbatore District 641013(2005)
+INDUSTRIAL BIO TECHNOLOGY
+
+IB
+179
+
+170
+
+163.5
+
+145.5
+
+169.5
+
+136.5
+
+-
+
+
+Government College of Engineering (Formerly Institute of Road and Transport Technology) Vasavi College Post Erode District 638316(2709)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+179
+
+173
+
+174
+
+152.5
+
+179
+
+-
+
+138.5
+
+
+University College of Engineering Tiruchirappalli (Bharathidasan Institute of Technology) Tiruchirappalli District 620024(3011)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+179
+
+169.5
+
+165.5
+
+152.5
+
+173
+
+130
+
+115.5
+
+
+Velammal College of Engineering and Technology (Autonomous) Madurai District 625009(5986)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+179
+
+171
+
+151
+
+107.5
+
+185.5
+
+129
+
+-
+
+
+Government College of Technology (Autonomous) Thadagam Road Coimbatore District 641013(2005)
+CIVIL ENGINEERING
+
+CE
+178.55
+
+171
+
+164
+
+158
+
+164
+
+142
+
+133
+
+
+R M D Engineering College (Autonomous) Kavaraipettai Gummidipoondi Thiruvallur District 601206(1112)
+INFORMATION TECHNOLOGY
+
+IT
+178.5
+
+171.5
+
+169
+
+129.5
+
+173
+
+107.5
+
+-
+
+
+St. Joseph's College of Engineering (Autonomous) Old Mahabalipuram Road (OMR) Chennai 600 119(1317)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+178.5
+
+172
+
+162.5
+
+129.5
+
+167
+
+107
+
+120.5
+
+
+Prince Dr. K Vasudevan College of Engineering and Technology Medavakkam-Mambakkam Road Ponmar Chennai 600127(1442)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+178.5
+
+173
+
+164
+
+160
+
+168.85
+
+115.5
+
+-
+
+
+Coimbatore Institute of Technology (Autonomous) Civil Aerodrome Post Coimbatore District 641014(2007)
+MECHANICAL ENGINEERING (SS)
+
+MF
+178.5
+
+175.5
+
+170
+
+156.5
+
+175.5
+
+-
+
+99
+
+
+Bannari Amman Institute of Technology (Autonomous) Sathyamanagalam Erode District 638401(2702)
+COMPUTER TECHNOLOGY
+
+CT
+178.5
+
+173
+
+166
+
+124
+
+165.5
+
+137.5
+
+-
+
+
+Dr. Mahalingam College of Engineering and Technology (Autonomous) Mackinaickenpatti Post Pollachi Taluk Coimbatore District 642003(2706)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+178.5
+
+174
+
+162
+
+122
+
+163
+
+103
+
+123.5
+
+
+Sri Krishna College of Technology (Autonomous) Kovaipudur Post Coimbatore District 641042(2722)
+Computer Science and Engineering (Internet of Things)
+
+CI
+178.5
+
+175
+
+169
+
+139
+
+170
+
+122.5
+
+-
+
+
+R V S College of Engineering and Technology Kannampalayam Sulur Coimbatore District 641402(2731)
+INFORMATION TECHNOLOGY
+
+IT
+178.5
+
+167.5
+
+137.5
+
+126.5
+
+136.5
+
+-
+
+-
+
+
+Thiagarajar College of Engineering (Autonomous) Tirupparankundram Madurai District 625015(5008)
+CIVIL ENGINEERING (SS)
+
+CN
+178.5
+
+171.5
+
+169
+
+145
+
+167
+
+109
+
+-
+
+
+P S N A Colllege of Engineering and Technology (Autonomous), Dindigul District 624622(5910)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+178.5
+
+171
+
+155.5
+
+119.5
+
+167
+
+110
+
+-
+
+
+Madha Engineering College Kundrathur Chennai 600069(1411)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+178.25
+
+138
+
+114.5
+
+96
+
+-
+
+-
+
+-
+
+
+Rajalakshmi Engineering College (Autonomous) Thandalam Sriperumpudur Taluk Kancheepuram District 602105(1211)
+AERONAUTICAL ENGINEERING
+
+AE
+178
+
+168
+
+159.5
+
+140
+
+173.5
+
+103.5
+
+-
+
+
+Rajalakshmi Engineering College (Autonomous) Thandalam Sriperumpudur Taluk Kancheepuram District 602105(1211)
+ROBOTICS AND AUTOMATION
+
+RM
+178
+
+167
+
+168.5
+
+149.5
+
+174.5
+
+-
+
+108.5
+
+
+K C G College of Technology (Autonomous) Karappakkam Chennai 600096(1311)
+AEROSPACE ENGINEERING
+
+AO
+178
+
+166
+
+123
+
+141
+
+164.5
+
+137
+
+-
+
+
+Sri Sai Ram Enginering College (Autonomous) West Tambaram Chennai 600044(1419)
+COMPUTER SCIENCE AND ENGINEERING (ARTIFICIAL INTELLIGENCE AND MACHINE LEARNING)
+
+AM
+178
+
+171
+
+167.5
+
+138.5
+
+172
+
+111.5
+
+140
+
+
+Anna University Regional Campus - Coimbatore Maruthamalai Main Road Navavoor Bharathiyar University Post Somayampalayam Coimbatore District 641046(2025)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+178
+
+174
+
+171
+
+155.5
+
+166
+
+153.5
+
+-
+
+
+Government College of Engineering (Autonomous) Bargur Krishnagiri District 635104(2603)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+178
+
+169.5
+
+174.5
+
+150
+
+173.5
+
+150.5
+
+-
+
+
+Sona College of Technology (Autonomous) Suramangalam Post Salem District 636005(2618)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+178
+
+171.5
+
+169
+
+131
+
+167.5
+
+141
+
+148.5
+
+
+Government College of Engineering Tirunelveli District 627007(4974)
+ELECTRICAL AND ELECTRONICS ENGINEERING
+
+EE
+178
+
+170.5
+
+169
+
+155.5
+
+174
+
+-
+
+105.5
+
+
+Velammal College of Engineering and Technology (Autonomous) Madurai District 625009(5986)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+178
+
+172
+
+151
+
+97.5
+
+165.5
+
+-
+
+-
+
+
+University Departments of Anna University Chennai - MIT Campus Chrompet Tambaram Taluk Chengalpattu District 600 044(4)
+RUBBER AND PLASTIC TECHNOLOGY
+
+RP
+177.5
+
+172.5
+
+165
+
+152.5
+
+167.5
+
+140.5
+
+-
+
+
+University College of Engineering Villupuram Kakuppam Villupuram District 605103(1013)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+177.5
+
+154
+
+162.5
+
+138.5
+
+158
+
+111.5
+
+-
+
+
+R M K Engineering College (Autonomous) Kavaraipettai Gummidipoondi Thiruvallur District 601206(1113)
+COMPUTER SCIENCE AND DESIGN
+
+CD
+177.5
+
+173.5
+
+173
+
+136
+
+173
+
+-
+
+-
+
+
+R M K Engineering College (Autonomous) Kavaraipettai Gummidipoondi Thiruvallur District 601206(1113)
+Electronics Engineering (VLSI design and Technology)
+
+EV
+177.5
+
+169
+
+171.5
+
+128.5
+
+170
+
+-
+
+-
+
+
+Government College of Technology (Autonomous) Thadagam Road Coimbatore District 641013(2005)
+PRODUCTION ENGINEERING
+
+PR
+177.5
+
+173.5
+
+164.5
+
+157
+
+168
+
+152
+
+136.5
+
+
+PSG Institute of Technology and Applied Research Avinashi Road Neelambur Coimbatore 641062(2377)
+CIVIL ENGINEERING
+
+CE
+177.5
+
+170.5
+
+165.5
+
+152.5
+
+170
+
+149
+
+-
+
+
+Builders Engineering college Nathakadaiyur Erode Road Palayakottai Village Kangeyam Tiruppur District 638108(2656)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+177.5
+
+119.5
+
+142
+
+128
+
+129
+
+-
+
+-
+
+
+Mepco Schlenk Engineering College (Autonomous) Sivakasi Virudhunagar District 626005(4960)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+177.5
+
+168.5
+
+164.5
+
+122.5
+
+163.5
+
+139
+
+-
+
+
+Mepco Schlenk Engineering College (Autonomous) Sivakasi Virudhunagar District 626005(4960)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+177.5
+
+169.5
+
+156.5
+
+118.5
+
+171
+
+-
+
+-
+
+
+St. Xavier's Catholic College of Engineering (Autonomous) Chunkankadai Nagercoil Kanyakumari District 629807(4971)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+177.5
+
+173.5
+
+146.5
+
+-
+
+143.5
+
+90
+
+-
+
+
+Velammal College of Engineering and Technology (Autonomous) Madurai District 625009(5986)
+INFORMATION TECHNOLOGY
+
+IT
+177.5
+
+173
+
+155
+
+114
+
+170
+
+124.5
+
+-
+
+
+PSG College of Technology (Autonomous) Peelamedu Coimbatore District 641004(2006)
+FASHION TECHNOLOGY (SS)
+
+FY
+177.25
+
+165.5
+
+158.98
+
+124.5
+
+152.5
+
+130.5
+
+-
+
+
+Meenakshi Sundararajan Engineering College Kodambakkam Chennai 600024(1309)
+INFORMATION TECHNOLOGY
+
+IT
+177
+
+170
+
+168
+
+151.5
+
+172
+
+116.5
+
+-
+
+
+Sri Sai Ram Institute of Technology (Autonomous) West Tambaram Chennai 600044(1324)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+177
+
+169
+
+165
+
+140.5
+
+163.5
+
+119.5
+
+125
+
+
+Saranathan College of Engineering Panjappur Tiruchirappalli District 620012(3819)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+177
+
+167.5
+
+156
+
+144.5
+
+174
+
+134.5
+
+-
+
+
+National Engineering College (Autonomous) Kovilpatti Thoothukudi District 628503(4962)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+177
+
+170.5
+
+159
+
+127.5
+
+169.5
+
+-
+
+-
+
+
+Anna University Regional Campus - Madurai Kanyakumari National Highway Keelakuilkudi Madurai District 625019(5010)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+177
+
+166.5
+
+168.5
+
+150
+
+165.5
+
+152.5
+
+-
+
+
+University Departments of Anna University Chennai - ACT Campus Sardar Patel Road Guindy Chennai 600 025(2)
+PETROLEUM ENGINEERING AND TECHNOLOGY (SS)
+
+PP
+176.5
+
+168.5
+
+163
+
+150.5
+
+173.5
+
+137.5
+
+-
+
+
+Meenakshi Sundararajan Engineering College Kodambakkam Chennai 600024(1309)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+176.5
+
+166.5
+
+164
+
+148
+
+-
+
+110
+
+-
+
+
+Sri Sai Ram Enginering College (Autonomous) West Tambaram Chennai 600044(1419)
+COMPUTER SCIENCE AND BUSSINESS SYSTEM
+
+CB
+176.5
+
+169
+
+166
+
+137
+
+159.5
+
+-
+
+-
+
+
+Loyola ICAM College of Engineering and Technology Loyola College Campus Nungambakkam Chennai 600034(1450)
+ELECTRICAL AND ELECTRONICS ENGINEERING
+
+EE
+176.5
+
+168
+
+162
+
+142
+
+172.5
+
+119
+
+-
+
+
+PSG College of Technology (Autonomous) Peelamedu Coimbatore District 641004(2006)
+METALLURGICAL ENGINEERING (SS)
+
+MY
+176.5
+
+174.5
+
+161
+
+139.5
+
+-
+
+131.5
+
+-
+
+
+Bannari Amman Institute of Technology (Autonomous) Sathyamanagalam Erode District 638401(2702)
+COMPUTER SCIENCE AND DESIGN
+
+CD
+176.5
+
+173.5
+
+167
+
+133.5
+
+164
+
+125.5
+
+-
+
+
+R V S College of Engineering and Technology Kannampalayam Sulur Coimbatore District 641402(2731)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+176.5
+
+146
+
+145.5
+
+122.5
+
+128.5
+
+107
+
+-
+
+
+Rajalakshmi Engineering College (Autonomous) Thandalam Sriperumpudur Taluk Kancheepuram District 602105(1211)
+Mechatronics Engineering
+
+MZ
+176
+
+172
+
+166
+
+127
+
+170.5
+
+115.5
+
+-
+
+
+Sri Sai Ram Institute of Technology (Autonomous) West Tambaram Chennai 600044(1324)
+Computer Science and Engineering (Cyber Security)
+
+SC
+176
+
+166
+
+163
+
+133.5
+
+167.5
+
+-
+
+-
+
+
+SRM Valliammai Engineering College (Autonomous) Kattankulathur Chennai 603203(1422)
+INFORMATION TECHNOLOGY
+
+IT
+176
+
+171
+
+168.5
+
+142.5
+
+174
+
+139.5
+
+118
+
+
+Bannari Amman Institute of Technology (Autonomous) Sathyamanagalam Erode District 638401(2702)
+ELECTRICAL AND ELECTRONICS ENGINEERING
+
+EE
+176
+
+173
+
+166
+
+127.5
+
+169
+
+134
+
+-
+
+
+Karpagam Institute of Technology Seerapalayam Village L&T By pass Road Coimbatore District 641021(2735)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+176
+
+169.5
+
+172.5
+
+145
+
+166.5
+
+155
+
+-
+
+
+KGISL Institute of Technology KGISL Campus Thudiyalur Road Saravanampatti Coimbatore District 641035(2751)
+INFORMATION TECHNOLOGY
+
+IT
+176
+
+161.5
+
+153
+
+134
+
+168.5
+
+163.5
+
+119.5
+
+
+Alagappa Chettair Government College of Engineering and Technology (Autonomous) Karaikudi Sivagangai District 630004(5901)
+CIVIL ENGINEERING
+
+CE
+176
+
+168
+
+157
+
+151
+
+170
+
+140.5
+
+146
+
+
+R M D Engineering College (Autonomous) Kavaraipettai Gummidipoondi Thiruvallur District 601206(1112)
+Artificial Intelligence and Machine Learning
+
+AL
+175.5
+
+170.5
+
+164.5
+
+138.5
+
+159
+
+-
+
+-
+
+
+Saveetha Engineering College (Autonomous) Thandalam Sriperumpudur Taluk Kancheepuram District 602105(1216)
+Computer Science and Engineering (Cyber Security)
+
+SC
+175.5
+
+170.5
+
+164
+
+140
+
+159
+
+129
+
+-
+
+
+St. Joseph's College of Engineering (Autonomous) Old Mahabalipuram Road (OMR) Chennai 600 119(1317)
+Artificial Intelligence and Machine Learning
+
+AL
+175.5
+
+170.5
+
+163.5
+
+131
+
+172.5
+
+-
+
+-
+
+
+Chennai Institute of Technology (Autonomous) Puduper Village Nandambakkam Post Kundrathur Chennai 600069(1399)
+CIVIL ENGINEERING
+
+CE
+175.5
+
+170
+
+161.5
+
+169
+
+169
+
+-
+
+-
+
+
+Government College of Engineering (Formerly Institute of Road and Transport Technology) Vasavi College Post Erode District 638316(2709)
+ELECTRICAL AND ELECTRONICS ENGINEERING
+
+EE
+175.5
+
+167
+
+166
+
+147
+
+173
+
+161.07
+
+154.5
+
+
+Karpagam College of Engineering (Autonomous) Othakkalmandapam Coimbatore District 641032(2710)
+Computer Science and Technology
+
+TS
+175.5
+
+172.5
+
+166
+
+135
+
+163.5
+
+130.5
+
+123
+
+
+Kongu Engineering College (Autonomous) Perundurai Erode District 638052(2711)
+Artificial Intelligence and Machine Learning
+
+AL
+175.5
+
+173.5
+
+164.5
+
+120.5
+
+163.5
+
+124
+
+-
+
+
+Sri Ramakrishna Engineering College (Autonomous) Vattamalaipalayam Coimbatore District 641022(2719)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+175.5
+
+171.5
+
+164
+
+130.5
+
+167
+
+126.5
+
+-
+
+
+K P R Institute of Engineering and Technology (Autonomous) Kollupalayam Village Arasur Panchayat Coimbatore District 641407(2764)
+ELECTRICAL AND ELECTRONICS ENGINEERING
+
+EE
+175.5
+
+173
+
+169
+
+136
+
+165
+
+133.5
+
+123
+
+
+Government College of Engineering Srirangam Sethurappatti Tiruchirappalli District 620012(3465)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+175.5
+
+163.5
+
+160.5
+
+148
+
+153
+
+109.5
+
+-
+
+
+Saveetha Engineering College (Autonomous) Thandalam Sriperumpudur Taluk Kancheepuram District 602105(1216)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+175
+
+168
+
+164.5
+
+142
+
+164.5
+
+124
+
+101
+
+
+Saveetha Engineering College (Autonomous) Thandalam Sriperumpudur Taluk Kancheepuram District 602105(1216)
+INFORMATION TECHNOLOGY
+
+IT
+175
+
+167.5
+
+163
+
+137.5
+
+159.5
+
+125.5
+
+-
+
+
+Sri Sai Ram Enginering College (Autonomous) West Tambaram Chennai 600044(1419)
+M.Tech. Computer Science and Engineering (Integrated 5 years)
+
+CJ
+175
+
+164.5
+
+156.5
+
+140
+
+167
+
+-
+
+-
+
+
+Coimbatore Institute of Engineering and Technolgoy (Autonomous) Narasipuram Post Coimbatore District 641109(2704)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+175
+
+162
+
+158
+
+153
+
+169
+
+107.5
+
+-
+
+
+Karpagam College of Engineering (Autonomous) Othakkalmandapam Coimbatore District 641032(2710)
+COMPUTER SCIENCE AND DESIGN
+
+CD
+175
+
+171
+
+164
+
+126.5
+
+157.5
+
+131
+
+-
+
+
+Kumaraguru College of Technology (Autonomous) Chinnavedampatti Post Coimbatore District 641006(2712)
+MECHANICAL ENGINEERING
+
+ME
+175
+
+170.5
+
+163
+
+141
+
+156.5
+
+147.5
+
+123.5
+
+
+Sri Eshwar College of Engineering (Autonomous) Kondampatti Post Vadasithur (Via) Kinathukadavu Coimbatore District 641202(2739)
+ELECTRICAL AND ELECTRONICS ENGINEERING
+
+EE
+175
+
+174.5
+
+163
+
+127.5
+
+174.5
+
+143.5
+
+140
+
+
+Government College of Engineering Gandarvakottai Road Sengipatti Thanjavur District 613402(3464)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+175
+
+170
+
+162.5
+
+153
+
+170
+
+140.5
+
+-
+
+
+K Ramakrishnan College of Engineering (Autonomous) Kariyamanickam Road Samayapuram Manachanallur Taluk Tiruchirappalli District 621112(3830)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+175
+
+165
+
+158
+
+144.5
+
+164
+
+-
+
+163.5
+
+
+Mepco Schlenk Engineering College (Autonomous) Sivakasi Virudhunagar District 626005(4960)
+INFORMATION TECHNOLOGY
+
+IT
+175
+
+170
+
+161.5
+
+131.5
+
+163
+
+130
+
+-
+
+
+Rajalakshmi Institute of Technology (Autonomous) Irulapalayam Kuthampakkam Post Kancheepuram District Chennai 600124(1432)
+MECHANICAL ENGINEERING
+
+ME
+174.85
+
+163
+
+147
+
+133.5
+
+144.5
+
+-
+
+-
+
+
+R M D Engineering College (Autonomous) Kavaraipettai Gummidipoondi Thiruvallur District 601206(1112)
+COMPUTER SCIENCE AND BUSSINESS SYSTEM
+
+CB
+174.5
+
+169.5
+
+166.5
+
+124
+
+163
+
+-
+
+-
+
+
+R M D Engineering College (Autonomous) Kavaraipettai Gummidipoondi Thiruvallur District 601206(1112)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+174.5
+
+171
+
+162.5
+
+124
+
+168.5
+
+-
+
+-
+
+
+Rajalakshmi Engineering College (Autonomous) Thandalam Sriperumpudur Taluk Kancheepuram District 602105(1211)
+BIO MEDICAL ENGINEERING
+
+BM
+174.5
+
+155.5
+
+156
+
+134.5
+
+172.5
+
+-
+
+-
+
+
+Government College of Engineering Chettikkarai Post Dharmapuri District 635704(2369)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+174.5
+
+166
+
+171.5
+
+150
+
+163
+
+128
+
+166.87
+
+
+M Kumarasamy College of Engineering (Autonomous) Thalavapalayam Karur District 639113(2608)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+174.5
+
+168.5
+
+153
+
+111.5
+
+145
+
+132
+
+-
+
+
+Bannari Amman Institute of Technology (Autonomous) Sathyamanagalam Erode District 638401(2702)
+Information Science and Engineering
+
+SE
+174.5
+
+171.5
+
+163.5
+
+116
+
+-
+
+106.5
+
+-
+
+
+R V S College of Engineering and Technology Kannampalayam Sulur Coimbatore District 641402(2731)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+174.5
+
+139.5
+
+143.5
+
+115.5
+
+155
+
+122
+
+-
+
+
+KGISL Institute of Technology KGISL Campus Thudiyalur Road Saravanampatti Coimbatore District 641035(2751)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+174.5
+
+165.5
+
+151.5
+
+113.5
+
+166
+
+103.5
+
+-
+
+
+National Engineering College (Autonomous) Kovilpatti Thoothukudi District 628503(4962)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+174.5
+
+169
+
+158.5
+
+132.5
+
+171.5
+
+-
+
+-
+
+
+R M K College of Engineering and Technology (Autonomous) Puduvoyal Gummidipoondi Taluk Thiruvallur District 601206(1128)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+174
+
+167.5
+
+159.5
+
+150.5
+
+164
+
+-
+
+-
+
+
+St. Joseph's Institute of Technology (Autonomous) Jeppiaar Nagar Old Mahabalipuram Road (OMR) Chennai 600119(1149)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+174
+
+166.5
+
+162.5
+
+131.5
+
+150.5
+
+-
+
+-
+
+
+Sri Sai Ram Enginering College (Autonomous) West Tambaram Chennai 600044(1419)
+Computer Science and Engineering (Internet of Things)
+
+CI
+174
+
+169
+
+165.5
+
+140.5
+
+165.5
+
+-
+
+-
+
+
+Kongu Engineering College (Autonomous) Perundurai Erode District 638052(2711)
+COMPUTER SCIENCE AND DESIGN
+
+CD
+174
+
+170
+
+162
+
+102.5
+
+161.5
+
+-
+
+96.5
+
+
+KGISL Institute of Technology KGISL Campus Thudiyalur Road Saravanampatti Coimbatore District 641035(2751)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+174
+
+161
+
+149.5
+
+116.5
+
+151.5
+
+125.5
+
+-
+
+
+Government College of Engineering Melachokkanathapuram Bodinayakkanur Theni District 625582(5009)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+174
+
+163
+
+162
+
+150
+
+165.5
+
+120.5
+
+-
+
+
+R M K Engineering College (Autonomous) Kavaraipettai Gummidipoondi Thiruvallur District 601206(1113)
+ELECTRICAL AND ELECTRONICS ENGINEERING
+
+EE
+173.5
+
+168.5
+
+163.5
+
+134.5
+
+150
+
+-
+
+-
+
+
+Rajalakshmi Engineering College (Autonomous) Thandalam Sriperumpudur Taluk Kancheepuram District 602105(1211)
+FOOD TECHNOLOGY
+
+FD
+173.5
+
+167
+
+150
+
+139.5
+
+159
+
+-
+
+-
+
+
+SRM Valliammai Engineering College (Autonomous) Kattankulathur Chennai 603203(1422)
+Cyber Security
+
+CY
+173.5
+
+167.5
+
+166
+
+148
+
+172.46
+
+107.5
+
+-
+
+
+Dr. Mahalingam College of Engineering and Technology (Autonomous) Mackinaickenpatti Post Pollachi Taluk Coimbatore District 642003(2706)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+173.5
+
+169.5
+
+160
+
+114
+
+167.5
+
+138
+
+-
+
+
+Sri Krishna College of Technology (Autonomous) Kovaipudur Post Coimbatore District 641042(2722)
+ELECTRICAL AND ELECTRONICS ENGINEERING
+
+EE
+173.5
+
+168.78
+
+162.5
+
+120.5
+
+156.5
+
+97.5
+
+-
+
+
+University College of Engineering Nagercoil Nagercoil Industrial Estate Konam Kanyakumari District 629004(4023)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+173.5
+
+164.5
+
+146
+
+124
+
+155.5
+
+-
+
+-
+
+
+R M K College of Engineering and Technology (Autonomous) Puduvoyal Gummidipoondi Taluk Thiruvallur District 601206(1128)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+173
+
+166.5
+
+161
+
+131
+
+157.5
+
+-
+
+109.5
+
+
+Panimalar Engineering College (Autonomous) Nazarethpet Poonamallee Chennai 602123(1210)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+173
+
+163
+
+158
+
+133.5
+
+158.5
+
+109
+
+118
+
+
+Thanthai Periyar Government Institute of Technology Bagayam Vellore District 632002(1516)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+173
+
+162.5
+
+162
+
+138
+
+163.5
+
+117.5
+
+119
+
+
+Anna University Regional Campus - Coimbatore Maruthamalai Main Road Navavoor Bharathiyar University Post Somayampalayam Coimbatore District 641046(2025)
+ELECTRICAL AND ELECTRONICS ENGINEERING
+
+EE
+173
+
+164
+
+161.5
+
+145.5
+
+155.5
+
+151
+
+-
+
+
+Dr. Mahalingam College of Engineering and Technology (Autonomous) Mackinaickenpatti Post Pollachi Taluk Coimbatore District 642003(2706)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+173
+
+169
+
+158
+
+116.5
+
+159.5
+
+116.5
+
+120.5
+
+
+University College of Engineering Tiruchirappalli (Bharathidasan Institute of Technology) Tiruchirappalli District 620024(3011)
+INFORMATION TECHNOLOGY
+
+IT
+173
+
+165
+
+163
+
+145.5
+
+168.5
+
+99.5
+
+-
+
+
+University College of Engineering Kancheepuram Ponnerikarai Campus NH4 Chennai-Bangalore Highway Karaipettai Village & Post Kancheepuram District 631552(1026)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+172.5
+
+154.5
+
+159
+
+149.5
+
+165.5
+
+129
+
+-
+
+
+Sri Sai Ram Institute of Technology (Autonomous) West Tambaram Chennai 600044(1324)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+172.5
+
+166.5
+
+163
+
+141.5
+
+159.5
+
+-
+
+-
+
+
+Bannari Amman Institute of Technology (Autonomous) Sathyamanagalam Erode District 638401(2702)
+ELECTRONICS AND INSTRUMENTATION ENGINEERING
+
+EI
+172.5
+
+167
+
+159.5
+
+128.5
+
+166.5
+
+107.5
+
+-
+
+
+Dr. Mahalingam College of Engineering and Technology (Autonomous) Mackinaickenpatti Post Pollachi Taluk Coimbatore District 642003(2706)
+INFORMATION TECHNOLOGY
+
+IT
+172.5
+
+169
+
+158
+
+115
+
+165.5
+
+122
+
+109
+
+
+Kongu Engineering College (Autonomous) Perundurai Erode District 638052(2711)
+ELECTRICAL AND ELECTRONICS ENGINEERING
+
+EE
+172.5
+
+167
+
+159
+
+110
+
+163
+
+103
+
+-
+
+
+Sri Muthukumaran Institute of Technology Near Mangadu Chennai 600069(1218)
+CIVIL ENGINEERING
+
+CE
+172
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+
+K C G College of Technology (Autonomous) Karappakkam Chennai 600096(1311)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+172
+
+159.5
+
+157.5
+
+138
+
+171
+
+-
+
+-
+
+
+PSG College of Technology (Autonomous) Peelamedu Coimbatore District 641004(2006)
+PRODUCTION ENGINEERING (SANDWICH) (SS)
+
+PS
+172
+
+166
+
+161.5
+
+132.5
+
+162.5
+
+129
+
+-
+
+
+PSG College of Technology (Autonomous) Peelamedu Coimbatore District 641004(2006)
+TEXTILE TECHNOLOGY (SS)
+
+TT
+172
+
+164
+
+154.5
+
+128.5
+
+165.5
+
+-
+
+-
+
+
+Government College of Engineering (Autonomous) Karuppur Salem District 636011(2615)
+MECHANICAL ENGINEERING
+
+ME
+172
+
+161.5
+
+155.5
+
+140
+
+144.5
+
+138.5
+
+144.5
+
+
+Dr. Mahalingam College of Engineering and Technology (Autonomous) Mackinaickenpatti Post Pollachi Taluk Coimbatore District 642003(2706)
+COMPUTER SCIENCE AND ENGINEERING (ARTIFICIAL INTELLIGENCE AND MACHINE LEARNING)
+
+AM
+172
+
+169
+
+162.5
+
+112.5
+
+159.5
+
+116
+
+-
+
+
+Sri Krishna College of Enginering and Technology (Autonomous) Kuniamuthur Coimbatore District 641008(2718)
+Mechatronics Engineering
+
+MZ
+172
+
+166.5
+
+159
+
+121.5
+
+161
+
+115
+
+-
+
+
+Sri Ramakrishna Engineering College (Autonomous) Vattamalaipalayam Coimbatore District 641022(2719)
+M.Tech. Computer Science and Engineering (Integrated 5 years)
+
+CJ
+172
+
+164
+
+161.5
+
+112
+
+160
+
+-
+
+-
+
+
+Karpagam Institute of Technology Seerapalayam Village L&T By pass Road Coimbatore District 641021(2735)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+172
+
+166
+
+157
+
+130
+
+170.5
+
+130
+
+154
+
+
+Karpagam Institute of Technology Seerapalayam Village L&T By pass Road Coimbatore District 641021(2735)
+INFORMATION TECHNOLOGY
+
+IT
+172
+
+166.5
+
+166.5
+
+138.5
+
+170.5
+
+146.5
+
+-
+
+
+Dr. N G P Institute of Technology (Autonomous) Kalapatti Road Coimbatore District 641035(2736)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+172
+
+165.5
+
+154.5
+
+103.5
+
+145.5
+
+106
+
+117.5
+
+
+Ramco Institute of Technology North venganallur Village Krishnapuram Panchayat Rajapalayam Virudhunagar District 626117(4678)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+172
+
+161
+
+142
+
+136
+
+161.5
+
+141.5
+
+-
+
+
+Sona College of Technology (Autonomous) Suramangalam Post Salem District 636005(2618)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+171.75
+
+166.5
+
+162
+
+122
+
+164.5
+
+118.5
+
+-
+
+
+J N N Institute of Engineering Ushaa Garden Kannigaipair Village (Autonomous) Uthukottai Taluk Thiruvallur District 601102(1126)
+AGRICULTURAL ENGINEERING
+
+AG
+171.61
+
+94.5
+
+100
+
+98
+
+-
+
+-
+
+-
+
+
+Rajalakshmi Engineering College (Autonomous) Thandalam Sriperumpudur Taluk Kancheepuram District 602105(1211)
+BIO TECHNOLOGY
+
+BT
+171.5
+
+158
+
+155
+
+126
+
+166.5
+
+-
+
+99
+
+
+Rajalakshmi Engineering College (Autonomous) Thandalam Sriperumpudur Taluk Kancheepuram District 602105(1211)
+MECHANICAL ENGINEERING
+
+ME
+171.5
+
+162
+
+155.5
+
+145
+
+153.5
+
+-
+
+-
+
+
+Sri Sai Ram Institute of Technology (Autonomous) West Tambaram Chennai 600044(1324)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+171.5
+
+165
+
+163
+
+130
+
+160
+
+-
+
+-
+
+
+Sri Sai Ram Institute of Technology (Autonomous) West Tambaram Chennai 600044(1324)
+INFORMATION TECHNOLOGY
+
+IT
+171.5
+
+164.5
+
+163.5
+
+140.5
+
+165.5
+
+-
+
+128
+
+
+Coimbatore Institute of Technology (Autonomous) Civil Aerodrome Post Coimbatore District 641014(2007)
+CIVIL ENGINEERING (SS)
+
+CN
+171.5
+
+171
+
+163
+
+151
+
+163
+
+-
+
+-
+
+
+Saranathan College of Engineering Panjappur Tiruchirappalli District 620012(3819)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+171.5
+
+162
+
+158.5
+
+134.5
+
+166.5
+
+122
+
+-
+
+
+Anna University Regional Campus - Tirunelveli Trivandrum Road Palayamkottai Tirunelveli District 627007(4020)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+171.5
+
+163.5
+
+153
+
+142
+
+170
+
+129
+
+-
+
+
+Sri Muthukumaran Institute of Technology Near Mangadu Chennai 600069(1218)
+Mechatronics Engineering
+
+MZ
+171
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+
+Sona College of Technology (Autonomous) Suramangalam Post Salem District 636005(2618)
+INFORMATION TECHNOLOGY
+
+IT
+171
+
+165.5
+
+164
+
+131
+
+158
+
+129
+
+-
+
+
+Dr. Mahalingam College of Engineering and Technology (Autonomous) Mackinaickenpatti Post Pollachi Taluk Coimbatore District 642003(2706)
+Computer Science and Engineering (Cyber Security)
+
+SC
+171
+
+167
+
+156
+
+126
+
+162
+
+106.5
+
+-
+
+
+K P R Institute of Engineering and Technology (Autonomous) Kollupalayam Village Arasur Panchayat Coimbatore District 641407(2764)
+Mechatronics Engineering
+
+MZ
+171
+
+164.5
+
+156
+
+131
+
+159
+
+128
+
+-
+
+
+P S N A Colllege of Engineering and Technology (Autonomous), Dindigul District 624622(5910)
+INFORMATION TECHNOLOGY
+
+IT
+170.67
+
+167
+
+154
+
+117
+
+165
+
+91
+
+-
+
+
+University Departments of Anna University Chennai - ACT Campus Sardar Patel Road Guindy Chennai 600 025(2)
+CERAMIC TECHNOLOGY (SS)
+
+CR
+170.5
+
+157.5
+
+155.5
+
+146.5
+
+152
+
+140
+
+-
+
+
+Sri Venkateswara College of Engineering (Autonomous) Post Bag No.1 Chennai-Bengaluru High Road Pennalur Irungattukottai S.O. Sriperumbudur Taluk Kancheepuram District 602105(1219)
+MECHANICAL ENGINEERING
+
+ME
+170.5
+
+161
+
+151.5
+
+145.5
+
+164
+
+-
+
+-
+
+
+Meenakshi Sundararajan Engineering College Kodambakkam Chennai 600024(1309)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+170.5
+
+160
+
+159.5
+
+128
+
+164.5
+
+142
+
+-
+
+
+SRM Valliammai Engineering College (Autonomous) Kattankulathur Chennai 603203(1422)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+170.5
+
+164
+
+162.5
+
+136
+
+168
+
+82
+
+110.5
+
+
+Sona College of Technology (Autonomous) Suramangalam Post Salem District 636005(2618)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+170.5
+
+164
+
+161
+
+121.5
+
+157.5
+
+116.5
+
+146
+
+
+Knowledge Institute of Technology (Autonomous) KIOT Campus Kakapalayam Post Salem District 637504(2653)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+170.5
+
+157
+
+150
+
+109
+
+142.5
+
+113
+
+117.5
+
+
+Karpagam College of Engineering (Autonomous) Othakkalmandapam Coimbatore District 641032(2710)
+ELECTRONICS AND TELECOMMUNICATION ENGINEERING
+
+ET
+170.5
+
+163
+
+157.5
+
+132.5
+
+154
+
+149
+
+-
+
+
+K Ramakrishnan College of Engineering (Autonomous) Kariyamanickam Road Samayapuram Manachanallur Taluk Tiruchirappalli District 621112(3830)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+170.5
+
+160.5
+
+142
+
+133.5
+
+164
+
+152.5
+
+-
+
+
+SRM Madurai College for Engineering and Technology (Formely Madurai Institute of Engineering and Technology), Pottapalayam Village Manamadurai Taluk Sivagangai District 630611(5842)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+170.5
+
+163
+
+143
+
+117.5
+
+167.5
+
+-
+
+-
+
+
+K L N College of Engineering (Autonomous) Pottapalayam Sivagangai District 630611(5904)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+170.5
+
+161
+
+128
+
+131
+
+161.5
+
+-
+
+-
+
+
+R M K College of Engineering and Technology (Autonomous) Puduvoyal Gummidipoondi Taluk Thiruvallur District 601206(1128)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+170
+
+164
+
+159.5
+
+126
+
+159
+
+-
+
+-
+
+
+Rajalakshmi Engineering College (Autonomous) Thandalam Sriperumpudur Taluk Kancheepuram District 602105(1211)
+CHEMICAL ENGINEERING
+
+CH
+170
+
+154
+
+153.5
+
+154
+
+157
+
+127.5
+
+-
+
+
+Easwari Engineering College (Autonomous) Ramapuram Chennai 600089(1304)
+ELECTRICAL AND ELECTRONICS ENGINEERING
+
+EE
+170
+
+165
+
+156.5
+
+136.5
+
+167.42
+
+-
+
+-
+
+
+Rathinam Technical Campus (Autonomous) Pollachi Road Eachanari Coimbatore District 641021(2329)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+170
+
+158.5
+
+152
+
+118.5
+
+162.5
+
+126
+
+-
+
+
+Sri Ramakrishna Engineering College (Autonomous) Vattamalaipalayam Coimbatore District 641022(2719)
+ELECTRICAL AND ELECTRONICS ENGINEERING
+
+EE
+170
+
+163
+
+159
+
+118
+
+152
+
+90.5
+
+-
+
+
+Saranathan College of Engineering Panjappur Tiruchirappalli District 620012(3819)
+INFORMATION TECHNOLOGY
+
+IT
+170
+
+164.5
+
+154.5
+
+140
+
+168.5
+
+-
+
+150
+
+
+Anna University Regional Campus - Madurai Kanyakumari National Highway Keelakuilkudi Madurai District 625019(5010)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+170
+
+159.5
+
+154.5
+
+141.5
+
+151.5
+
+133.5
+
+-
+
+
+Prince Dr. K Vasudevan College of Engineering and Technology Medavakkam-Mambakkam Road Ponmar Chennai 600127(1442)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+169.98
+
+134.5
+
+140.5
+
+121
+
+121.5
+
+-
+
+-
+
+
+University Departments of Anna University Chennai - ACT Campus Sardar Patel Road Guindy Chennai 600 025(2)
+TEXTILE TECHNOLOGY
+
+TX
+169.5
+
+160.5
+
+162.5
+
+142
+
+153
+
+144
+
+-
+
+
+Jeppiaar Engineering College Old Mahabalipuram Road (OMR) Chennai 600119(1306)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+169.5
+
+162
+
+155
+
+139.5
+
+153.5
+
+-
+
+-
+
+
+Government College of Engineering (Autonomous) Bargur Krishnagiri District 635104(2603)
+ELECTRICAL AND ELECTRONICS ENGINEERING
+
+EE
+169.5
+
+163.5
+
+158.5
+
+142
+
+163
+
+115.5
+
+-
+
+
+Sona College of Technology (Autonomous) Suramangalam Post Salem District 636005(2618)
+COMPUTER SCIENCE AND ENGINEERING (ARTIFICIAL INTELLIGENCE AND MACHINE LEARNING)
+
+AM
+169.5
+
+165
+
+160
+
+120
+
+160.5
+
+119.5
+
+113.5
+
+
+Sri Eshwar College of Engineering (Autonomous) Kondampatti Post Vadasithur (Via) Kinathukadavu Coimbatore District 641202(2739)
+MECHANICAL ENGINEERING
+
+ME
+169.5
+
+162.5
+
+155.5
+
+114
+
+165
+
+111
+
+-
+
+
+Kongunadu College of Engineering and Technology (Autonomous) Tholurpatti Thottiyam Tiruchirappalli District 621215(3826)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+169.5
+
+155
+
+159
+
+135.5
+
+150.5
+
+139
+
+123
+
+
+R M K College of Engineering and Technology (Autonomous) Puduvoyal Gummidipoondi Taluk Thiruvallur District 601206(1128)
+Computer Science and Engineering (Cyber Security)
+
+SC
+169
+
+164
+
+160.5
+
+135
+
+157.5
+
+-
+
+-
+
+
+Panimalar Engineering College (Autonomous) Nazarethpet Poonamallee Chennai 602123(1210)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+169
+
+159.5
+
+155.5
+
+125
+
+152.5
+
+122
+
+102
+
+
+Saveetha Engineering College (Autonomous) Thandalam Sriperumpudur Taluk Kancheepuram District 602105(1216)
+Artificial Intelligence and Machine Learning
+
+AL
+169
+
+162.5
+
+158.5
+
+135.5
+
+163
+
+120.5
+
+-
+
+
+Saveetha Engineering College (Autonomous) Thandalam Sriperumpudur Taluk Kancheepuram District 602105(1216)
+Computer Science and Engineering (Internet of Things)
+
+CI
+169
+
+162.5
+
+159.5
+
+137
+
+159
+
+-
+
+-
+
+
+Sri Venkateswara College of Engineering (Autonomous) Post Bag No.1 Chennai-Bengaluru High Road Pennalur Irungattukottai S.O. Sriperumbudur Taluk Kancheepuram District 602105(1219)
+CHEMICAL ENGINEERING
+
+CH
+169
+
+156.5
+
+148
+
+139.5
+
+148.5
+
+-
+
+-
+
+
+Sri Sai Ram Enginering College (Autonomous) West Tambaram Chennai 600044(1419)
+ELECTRICAL AND ELECTRONICS ENGINEERING
+
+EE
+169
+
+161
+
+158
+
+127.5
+
+149
+
+-
+
+-
+
+
+Government College of Engineering Chettikkarai Post Dharmapuri District 635704(2369)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+169
+
+162.5
+
+163.5
+
+136
+
+153
+
+140
+
+-
+
+
+Kongu Engineering College (Autonomous) Perundurai Erode District 638052(2711)
+ELECTRONICS AND INSTRUMENTATION ENGINEERING
+
+EI
+169
+
+161.5
+
+148.5
+
+102
+
+159
+
+-
+
+-
+
+
+Kumaraguru College of Technology (Autonomous) Chinnavedampatti Post Coimbatore District 641006(2712)
+CIVIL ENGINEERING
+
+CE
+169
+
+162
+
+156.5
+
+133.5
+
+161
+
+125.5
+
+116
+
+
+Sri Krishna College of Enginering and Technology (Autonomous) Kuniamuthur Coimbatore District 641008(2718)
+MECHANICAL ENGINEERING
+
+ME
+169
+
+163.5
+
+154.5
+
+129
+
+160.5
+
+128
+
+138
+
+
+Anjalai Ammal Mahalingam Engineering College Kovilvenni Thiruvarur District 614403(3803)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+169
+
+158.5
+
+142
+
+137.5
+
+161
+
+-
+
+-
+
+
+Kongunadu College of Engineering and Technology (Autonomous) Tholurpatti Thottiyam Tiruchirappalli District 621215(3826)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+169
+
+150.5
+
+142.5
+
+119
+
+150.5
+
+119
+
+-
+
+
+Jayamatha Engineering College Aralvaimozhi Kanyakumari District(4956)
+CIVIL ENGINEERING
+
+CE
+169
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+
+National Engineering College (Autonomous) Kovilpatti Thoothukudi District 628503(4962)
+ELECTRICAL AND ELECTRONICS ENGINEERING
+
+EE
+169
+
+160.5
+
+153
+
+117
+
+163.5
+
+-
+
+-
+
+
+Vivekanandha College of Engineering for Women (Autonomous) Sathinaickenpalayam Elayampalayam Village Kumaramangalam Namakkal District 637205(2620)
+INFORMATION TECHNOLOGY
+
+IT
+168.72
+
+158.5
+
+156
+
+93
+
+-
+
+155
+
+-
+
+
+Velammal Engineering College (Autonomous) Ambattur-Redhills Road Chennai 600066(1120)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+168.5
+
+157.5
+
+152
+
+129.5
+
+159
+
+-
+
+115.5
+
+
+Saveetha Engineering College (Autonomous) Thandalam Sriperumpudur Taluk Kancheepuram District 602105(1216)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+168.5
+
+161.5
+
+157
+
+133.5
+
+157.5
+
+108
+
+109
+
+
+Government College of Engineering (Autonomous) Karuppur Salem District 636011(2615)
+METALLURGICAL ENGINEERING
+
+MT
+168.5
+
+157
+
+158.5
+
+132.5
+
+164.5
+
+135.5
+
+117
+
+
+Dr. N G P Institute of Technology (Autonomous) Kalapatti Road Coimbatore District 641035(2736)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+168.5
+
+157.5
+
+151
+
+97
+
+150
+
+111
+
+-
+
+
+University College of Engineering Nagercoil Nagercoil Industrial Estate Konam Kanyakumari District 629004(4023)
+INFORMATION TECHNOLOGY
+
+IT
+168.5
+
+157.5
+
+144.5
+
+128.5
+
+157
+
+144.5
+
+-
+
+
+Francis Xavier Engineering College (Autonomous) Vannarpettai Tirunelveli District 627003(4955)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+168.5
+
+156.5
+
+138
+
+127.5
+
+158.5
+
+132
+
+-
+
+
+P S N A Colllege of Engineering and Technology (Autonomous), Dindigul District 624622(5910)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+168.5
+
+163
+
+152.5
+
+108
+
+155.5
+
+95.5
+
+-
+
+
+University Departments of Anna University Chennai - ACT Campus Sardar Patel Road Guindy Chennai 600 025(2)
+LEATHER TECHNOLOGY
+
+LE
+168
+
+156.5
+
+153.5
+
+143.5
+
+161
+
+141.5
+
+147.5
+
+
+Vel Tech Multi Tech Dr. Rangarajan Dr. Sakunthala Engineering College (Autonomous) Avadi-Alamathi Road Chennai 600 062(1118)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+168
+
+155
+
+153.5
+
+130
+
+149.5
+
+112.5
+
+-
+
+
+Central Institute of Petrochemicals Engineering and Technology (Formerly Central Institute of Plastics Engineering and Technology) (CIPET) Guindy Chennai 600032(1321)
+PLASTIC TECHNOLOGY
+
+PA
+168
+
+149
+
+149
+
+131
+
+145
+
+134
+
+-
+
+
+I F E T College of Engineering (Autonomous) Gangarampalayam Villupuram District 605108(1408)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+168
+
+150
+
+155.5
+
+94
+
+149
+
+-
+
+-
+
+
+Loyola ICAM College of Engineering and Technology Loyola College Campus Nungambakkam Chennai 600034(1450)
+MECHANICAL ENGINEERING
+
+ME
+168
+
+158
+
+162
+
+133
+
+162
+
+145
+
+-
+
+
+Dr. Mahalingam College of Engineering and Technology (Autonomous) Mackinaickenpatti Post Pollachi Taluk Coimbatore District 642003(2706)
+Electronics and Communication ( Advanced Communication Technology)
+
+EA
+168
+
+164.5
+
+150.5
+
+116.5
+
+164
+
+104
+
+-
+
+
+Karpagam Institute of Technology Seerapalayam Village L&T By pass Road Coimbatore District 641021(2735)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+168
+
+159
+
+149.5
+
+109
+
+151.5
+
+125
+
+124.5
+
+
+University College of Engineering Tiruchirappalli (Bharathidasan Institute of Technology) Tiruchirappalli District 620024(3011)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+168
+
+159.5
+
+153
+
+144.5
+
+161
+
+108.5
+
+108.5
+
+
+SRM TRP Engineering College Irungalur Manachanallur Taluk Tiruchirappalli District 621105(3795)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+168
+
+160
+
+142.5
+
+121
+
+161
+
+-
+
+-
+
+
+K L N College of Engineering (Autonomous) Pottapalayam Sivagangai District 630611(5904)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+168
+
+161
+
+141.5
+
+105
+
+146
+
+-
+
+-
+
+
+Annamalai University Faculty of Engineering and Technology Annamalai nagar Cuddalore(5)
+COMPUTER SCIENCE AND ENGINEERING (ARTIFICIAL INTELLIGENCE AND MACHINE LEARNING)
+
+AM
+167.5
+
+133
+
+143.5
+
+141.5
+
+148.5
+
+100.5
+
+-
+
+
+St. Joseph's Institute of Technology (Autonomous) Jeppiaar Nagar Old Mahabalipuram Road (OMR) Chennai 600119(1149)
+INFORMATION TECHNOLOGY
+
+IT
+167.5
+
+159
+
+156
+
+126.5
+
+149
+
+-
+
+-
+
+
+Sri Venkateswara College of Engineering (Autonomous) Post Bag No.1 Chennai-Bengaluru High Road Pennalur Irungattukottai S.O. Sriperumbudur Taluk Kancheepuram District 602105(1219)
+CIVIL ENGINEERING
+
+CE
+167.5
+
+156.5
+
+146
+
+139.5
+
+160.5
+
+-
+
+-
+
+
+Bannari Amman Institute of Technology (Autonomous) Sathyamanagalam Erode District 638401(2702)
+BIO TECHNOLOGY
+
+BT
+167.5
+
+155.5
+
+147
+
+123.5
+
+159
+
+111.5
+
+-
+
+
+Karpagam College of Engineering (Autonomous) Othakkalmandapam Coimbatore District 641032(2710)
+ELECTRICAL AND ELECTRONICS ENGINEERING
+
+EE
+167.5
+
+162.5
+
+148.5
+
+101
+
+161.5
+
+131.5
+
+-
+
+
+Velalar College of Engineering and Technology (Autonomous) Thindal Post Erode District 638012(2723)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+167.5
+
+159
+
+143
+
+122
+
+163
+
+-
+
+-
+
+
+University College of Engineering Tiruchirappalli (Bharathidasan Institute of Technology) Tiruchirappalli District 620024(3011)
+BIO TECHNOLOGY
+
+BT
+167.5
+
+153
+
+152.5
+
+108
+
+158.5
+
+124.5
+
+-
+
+
+Government College of Engineering Gandarvakottai Road Sengipatti Thanjavur District 613402(3464)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+167.5
+
+157.5
+
+155
+
+143
+
+148.5
+
+134.5
+
+128
+
+
+P S N A Colllege of Engineering and Technology (Autonomous), Dindigul District 624622(5910)
+COMPUTER SCIENCE AND BUSSINESS SYSTEM
+
+CB
+167.5
+
+165
+
+146.5
+
+115
+
+157.5
+
+109.5
+
+-
+
+
+Velammal College of Engineering and Technology (Autonomous) Madurai District 625009(5986)
+ELECTRICAL AND ELECTRONICS ENGINEERING
+
+EE
+167.5
+
+161
+
+128
+
+162
+
+154
+
+-
+
+-
+
+
+University College of Engineering Villupuram Kakuppam Villupuram District 605103(1013)
+INFORMATION TECHNOLOGY
+
+IT
+167
+
+148
+
+152.5
+
+140.5
+
+144.5
+
+-
+
+148
+
+
+University College of Engineering Tindivanam Melpakkam Tindivanam Villupuram District 604001(1014)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+167
+
+147
+
+159.5
+
+135
+
+132
+
+110.5
+
+125.5
+
+
+R M K Engineering College (Autonomous) Kavaraipettai Gummidipoondi Thiruvallur District 601206(1113)
+MECHANICAL ENGINEERING
+
+ME
+167
+
+160.5
+
+152.5
+
+149.5
+
+145
+
+-
+
+-
+
+
+St. Joseph's Institute of Technology (Autonomous) Jeppiaar Nagar Old Mahabalipuram Road (OMR) Chennai 600119(1149)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+167
+
+157.5
+
+158
+
+126.5
+
+154
+
+87
+
+-
+
+
+Sri Sai Ram Institute of Technology (Autonomous) West Tambaram Chennai 600044(1324)
+COMPUTER AND COMMUNICATION ENGINEERING
+
+CO
+167
+
+163
+
+158.5
+
+126
+
+157.5
+
+-
+
+-
+
+
+Rathinam Technical Campus (Autonomous) Pollachi Road Eachanari Coimbatore District 641021(2329)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+167
+
+159
+
+153
+
+143
+
+155
+
+134
+
+-
+
+
+Bannari Amman Institute of Technology (Autonomous) Sathyamanagalam Erode District 638401(2702)
+BIO MEDICAL ENGINEERING
+
+BM
+167
+
+154.5
+
+149.5
+
+144
+
+149
+
+135
+
+-
+
+
+Bannari Amman Institute of Technology (Autonomous) Sathyamanagalam Erode District 638401(2702)
+Mechatronics Engineering
+
+MZ
+167
+
+160
+
+156
+
+120
+
+158.5
+
+115
+
+-
+
+
+Hindusthan College of Engineering and Technology (Autonomous) Othakkalmandapam Post Coimbatore District 641032(2708)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+167
+
+156.5
+
+152
+
+123.5
+
+157
+
+111
+
+-
+
+
+Sri Ramakrishna Engineering College (Autonomous) Vattamalaipalayam Coimbatore District 641022(2719)
+ELECTRONICS AND INSTRUMENTATION ENGINEERING
+
+EI
+167
+
+160.5
+
+146.5
+
+123.5
+
+164.5
+
+108
+
+-
+
+
+Velalar College of Engineering and Technology (Autonomous) Thindal Post Erode District 638012(2723)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+167
+
+154.5
+
+153
+
+102
+
+141.5
+
+125.5
+
+-
+
+
+K P R Institute of Engineering and Technology (Autonomous) Kollupalayam Village Arasur Panchayat Coimbatore District 641407(2764)
+BIO MEDICAL ENGINEERING
+
+BM
+167
+
+161
+
+158.5
+
+127.5
+
+152.5
+
+160.14
+
+-
+
+
+Dhanalakshmi Srinivasan Engineering College (Autonomous) Thuraiyur Road Perambalur District 621212(3805)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+167
+
+151.5
+
+144.5
+
+92
+
+166
+
+115
+
+90.5
+
+
+Saranathan College of Engineering Panjappur Tiruchirappalli District 620012(3819)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+167
+
+157
+
+148
+
+120
+
+158.5
+
+-
+
+-
+
+
+University Departments of Anna University Chennai - ACT Campus Sardar Patel Road Guindy Chennai 600 025(2)
+APPAREL TECHNOLOGY (SS)
+
+AP
+166.5
+
+156
+
+152
+
+141.5
+
+160
+
+118
+
+129
+
+
+Panimalar Engineering College (Autonomous) Nazarethpet Poonamallee Chennai 602123(1210)
+INFORMATION TECHNOLOGY
+
+IT
+166.5
+
+160
+
+154.5
+
+127
+
+154
+
+97
+
+126.5
+
+
+Saveetha Engineering College (Autonomous) Thandalam Sriperumpudur Taluk Kancheepuram District 602105(1216)
+BIO MEDICAL ENGINEERING
+
+BM
+166.5
+
+150.5
+
+151.5
+
+135.5
+
+-
+
+-
+
+-
+
+
+Easwari Engineering College (Autonomous) Ramapuram Chennai 600089(1304)
+ROBOTICS AND AUTOMATION
+
+RM
+166.5
+
+161
+
+154
+
+127.5
+
+161.5
+
+-
+
+-
+
+
+K C G College of Technology (Autonomous) Karappakkam Chennai 600096(1311)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+166.5
+
+156
+
+155
+
+129
+
+161.5
+
+-
+
+-
+
+
+Government College of Engineering (Autonomous) Karuppur Salem District 636011(2615)
+CIVIL ENGINEERING
+
+CE
+166.5
+
+153
+
+155.5
+
+145.5
+
+155
+
+139.5
+
+156
+
+
+Sona College of Technology (Autonomous) Suramangalam Post Salem District 636005(2618)
+COMPUTER SCIENCE AND DESIGN
+
+CD
+166.5
+
+162
+
+157.5
+
+115.5
+
+152.5
+
+125
+
+128.5
+
+
+Kongu Engineering College (Autonomous) Perundurai Erode District 638052(2711)
+FOOD TECHNOLOGY
+
+FD
+166.5
+
+148.5
+
+124
+
+112.5
+
+142
+
+-
+
+-
+
+
+Kumaraguru College of Technology (Autonomous) Chinnavedampatti Post Coimbatore District 641006(2712)
+AUTOMOBILE ENGINEERING
+
+AU
+166.5
+
+162.5
+
+153.5
+
+135.5
+
+155.5
+
+121.5
+
+-
+
+
+Sri Shakthi Institute of Engineering and Technology (Autonomous) L&T Bye-Pass Venkitapuram Post Comibatore District 641062(2727)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+166.5
+
+157
+
+147
+
+97.5
+
+156
+
+112
+
+-
+
+
+Dr. Sivanthi Aditanar College of Engineering Tiruchendur Thoothukudi District 628215(4954)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+166.5
+
+158.5
+
+120
+
+94.5
+
+153.5
+
+-
+
+-
+
+
+Dr. Sivanthi Aditanar College of Engineering Tiruchendur Thoothukudi District 628215(4954)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+166.5
+
+147
+
+94.5
+
+136.5
+
+-
+
+-
+
+-
+
+
+St. Xavier's Catholic College of Engineering (Autonomous) Chunkankadai Nagercoil Kanyakumari District 629807(4971)
+INFORMATION TECHNOLOGY
+
+IT
+166.5
+
+160
+
+127.5
+
+111
+
+-
+
+-
+
+-
+
+
+Government College of Engineering Tirunelveli District 627007(4974)
+CIVIL ENGINEERING
+
+CE
+166.5
+
+156.5
+
+151.5
+
+140
+
+162
+
+129.5
+
+-
+
+
+Alagappa Chettair Government College of Engineering and Technology (Autonomous) Karaikudi Sivagangai District 630004(5901)
+MECHANICAL ENGINEERING
+
+ME
+166.5
+
+156
+
+151.5
+
+137.5
+
+158
+
+134.5
+
+-
+
+
+St. Joseph's Institute of Technology (Autonomous) Jeppiaar Nagar Old Mahabalipuram Road (OMR) Chennai 600119(1149)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+166
+
+156.5
+
+154.5
+
+120.5
+
+150.5
+
+-
+
+-
+
+
+Builders Engineering college Nathakadaiyur Erode Road Palayakottai Village Kangeyam Tiruppur District 638108(2656)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+166
+
+145
+
+141.5
+
+109.5
+
+101.5
+
+164
+
+-
+
+
+Francis Xavier Engineering College (Autonomous) Vannarpettai Tirunelveli District 627003(4955)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+166
+
+154
+
+142.5
+
+130.5
+
+163.5
+
+108.5
+
+-
+
+
+P S N A Colllege of Engineering and Technology (Autonomous), Dindigul District 624622(5910)
+Computer Science and Engineering (Cyber Security)
+
+SC
+166
+
+163.5
+
+148
+
+107
+
+163
+
+-
+
+-
+
+
+Velammal Engineering College (Autonomous) Ambattur-Redhills Road Chennai 600066(1120)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+165.5
+
+155
+
+154
+
+129
+
+151.5
+
+102
+
+-
+
+
+Velammal Engineering College (Autonomous) Ambattur-Redhills Road Chennai 600066(1120)
+INFORMATION TECHNOLOGY
+
+IT
+165.5
+
+156
+
+151.5
+
+127.5
+
+160
+
+-
+
+-
+
+
+Panimalar Engineering College (Autonomous) Nazarethpet Poonamallee Chennai 602123(1210)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+165.5
+
+155.5
+
+153.5
+
+121.5
+
+150
+
+117.5
+
+107
+
+
+K C G College of Technology (Autonomous) Karappakkam Chennai 600096(1311)
+AERONAUTICAL ENGINEERING
+
+AE
+165.5
+
+159
+
+130.5
+
+134
+
+158
+
+164
+
+-
+
+
+Mailam Engineering College Mailam Villupuram District 604304(1412)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+165.5
+
+142.5
+
+151.5
+
+106.25
+
+164.5
+
+110.5
+
+-
+
+
+Bannari Amman Institute of Technology (Autonomous) Sathyamanagalam Erode District 638401(2702)
+MECHANICAL ENGINEERING
+
+ME
+165.5
+
+159
+
+153
+
+120
+
+161.5
+
+129.5
+
+-
+
+
+Hindusthan College of Engineering and Technology (Autonomous) Othakkalmandapam Post Coimbatore District 641032(2708)
+Artificial Intelligence and Machine Learning
+
+AL
+165.5
+
+155.5
+
+156
+
+117.5
+
+156.5
+
+115
+
+-
+
+
+SNS College of Technology (Autonomous) Kalappatti Post Coimbatore District 641035(2726)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+165.5
+
+156
+
+151
+
+108
+
+155
+
+120
+
+-
+
+
+Nehru Institute of Engineering and Technology Thirumalayampalayam Post Coimbatore District 641105(2729)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+165.5
+
+149
+
+144
+
+137
+
+151.5
+
+-
+
+109.5
+
+
+KIT - Kalaignar Karunanidhi Institute of Technology (Autonomous) Kannampalayam Coimbatore District 641402(2750)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+165.5
+
+159.5
+
+157
+
+139
+
+149.5
+
+153
+
+124
+
+
+K P R Institute of Engineering and Technology (Autonomous) Kollupalayam Village Arasur Panchayat Coimbatore District 641407(2764)
+MECHANICAL ENGINEERING
+
+ME
+165.5
+
+159
+
+152.5
+
+134
+
+142
+
+128
+
+-
+
+
+K C G College of Technology (Autonomous) Karappakkam Chennai 600096(1311)
+INFORMATION TECHNOLOGY
+
+IT
+165
+
+154.5
+
+150.5
+
+131.5
+
+158.5
+
+-
+
+-
+
+
+M Kumarasamy College of Engineering (Autonomous) Thalavapalayam Karur District 639113(2608)
+INFORMATION TECHNOLOGY
+
+IT
+165
+
+155.5
+
+147.5
+
+105
+
+141.5
+
+115.5
+
+-
+
+
+Knowledge Institute of Technology (Autonomous) KIOT Campus Kakapalayam Post Salem District 637504(2653)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+165
+
+151.5
+
+148.5
+
+96
+
+141.5
+
+102.5
+
+-
+
+
+Bannari Amman Institute of Technology (Autonomous) Sathyamanagalam Erode District 638401(2702)
+FOOD TECHNOLOGY
+
+FD
+165
+
+144
+
+144
+
+110
+
+123.5
+
+145
+
+-
+
+
+Sri Ramakrishna Institute of Technology (Autonomous) Pachapalayam Coimbatore District 641010(2725)
+INFORMATION TECHNOLOGY
+
+IT
+165
+
+155.5
+
+156
+
+119
+
+142
+
+-
+
+-
+
+
+SNS College of Technology (Autonomous) Kalappatti Post Coimbatore District 641035(2726)
+INFORMATION TECHNOLOGY
+
+IT
+165
+
+154
+
+150
+
+108
+
+149.5
+
+-
+
+-
+
+
+Dr. N G P Institute of Technology (Autonomous) Kalapatti Road Coimbatore District 641035(2736)
+INFORMATION TECHNOLOGY
+
+IT
+165
+
+160
+
+147.5
+
+101
+
+142.5
+
+132
+
+-
+
+
+Saranathan College of Engineering Panjappur Tiruchirappalli District 620012(3819)
+COMPUTER SCIENCE AND ENGINEERING (ARTIFICIAL INTELLIGENCE AND MACHINE LEARNING)
+
+AM
+165
+
+159
+
+149.5
+
+136
+
+165
+
+-
+
+133
+
+
+K Ramakrishnan College of Engineering (Autonomous) Kariyamanickam Road Samayapuram Manachanallur Taluk Tiruchirappalli District 621112(3830)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+165
+
+152.5
+
+143
+
+111.5
+
+149
+
+-
+
+109.5
+
+
+Sri Venkateswara College of Engineering and Technology Thirupachur Thiruvallur District 631203(1116)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+164.5
+
+153
+
+143
+
+114.5
+
+150
+
+-
+
+-
+
+
+Vel Tech Multi Tech Dr. Rangarajan Dr. Sakunthala Engineering College (Autonomous) Avadi-Alamathi Road Chennai 600 062(1118)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+164.5
+
+154.5
+
+155.5
+
+129
+
+145
+
+153.5
+
+-
+
+
+Rathinam Technical Campus (Autonomous) Pollachi Road Eachanari Coimbatore District 641021(2329)
+INFORMATION TECHNOLOGY
+
+IT
+164.5
+
+162
+
+147.5
+
+127.5
+
+154
+
+143
+
+-
+
+
+KGISL Institute of Technology KGISL Campus Thudiyalur Road Saravanampatti Coimbatore District 641035(2751)
+COMPUTER SCIENCE AND BUSSINESS SYSTEM
+
+CB
+164.5
+
+160.5
+
+147.5
+
+103.5
+
+137.5
+
+109.5
+
+-
+
+
+Rohini College of Engineering & Technology Anjugramam-Kanyakumari Main Road Palkulam Variyoor Post Kanyakumari District 629401(4670)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+164.5
+
+145.5
+
+90.5
+
+139
+
+144
+
+-
+
+-
+
+
+Government College of Engineering Melachokkanathapuram Bodinayakkanur Theni District 625582(5009)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+164.5
+
+155
+
+154
+
+143
+
+153.5
+
+116
+
+-
+
+
+R V S Technical Campus-Coimbatore Kumaran Kottam Campus Kannampalayam Sulur Coimbatore District 641 402(2776)
+COMPUTER SCIENCE AND ENGINEERING (ARTIFICIAL INTELLIGENCE AND MACHINE LEARNING)
+
+AM
+164.44
+
+153.5
+
+128
+
+120.5
+
+133
+
+-
+
+-
+
+
+Jeppiaar Engineering College Old Mahabalipuram Road (OMR) Chennai 600119(1306)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+164
+
+158
+
+153
+
+128.5
+
+150.5
+
+-
+
+-
+
+
+M Kumarasamy College of Engineering (Autonomous) Thalavapalayam Karur District 639113(2608)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+164
+
+153.5
+
+145
+
+112
+
+134
+
+127
+
+-
+
+
+Knowledge Institute of Technology (Autonomous) KIOT Campus Kakapalayam Post Salem District 637504(2653)
+INFORMATION TECHNOLOGY
+
+IT
+164
+
+152.5
+
+150.5
+
+107.5
+
+141
+
+-
+
+123
+
+
+Coimbatore Institute of Engineering and Technolgoy (Autonomous) Narasipuram Post Coimbatore District 641109(2704)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+164
+
+155
+
+149
+
+132
+
+155.5
+
+-
+
+-
+
+
+Nandha Engineering College (Autonomous) Pitchandampalayam Post Erode District 638052(2715)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+164
+
+150.5
+
+141
+
+108
+
+147.5
+
+144
+
+-
+
+
+Sri Ramakrishna Engineering College (Autonomous) Vattamalaipalayam Coimbatore District 641022(2719)
+ROBOTICS AND AUTOMATION
+
+RM
+164
+
+157.33
+
+156.5
+
+100.5
+
+154
+
+-
+
+-
+
+
+KGISL Institute of Technology KGISL Campus Thudiyalur Road Saravanampatti Coimbatore District 641035(2751)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+164
+
+156
+
+145.5
+
+100.5
+
+141
+
+131.5
+
+-
+
+
+University College of Engineering Nagercoil Nagercoil Industrial Estate Konam Kanyakumari District 629004(4023)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+164
+
+155
+
+138
+
+114
+
+137.5
+
+-
+
+-
+
+
+Kamaraj College of Engineering and Technology (Autonomous) Virudhunagar District 626001(4959)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+164
+
+151
+
+142.5
+
+99.5
+
+153
+
+-
+
+-
+
+
+University College of Engineering Arni Arni to Devikapuram Road Thatchur Arni Thiruvannamalai District 632326(1015)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+163.5
+
+147.5
+
+149.5
+
+134
+
+144.5
+
+-
+
+-
+
+
+Panimalar Engineering College (Autonomous) Nazarethpet Poonamallee Chennai 602123(1210)
+Artificial Intelligence and Machine Learning
+
+AL
+163.5
+
+155
+
+153.5
+
+126
+
+149.5
+
+135
+
+-
+
+
+Mailam Engineering College Mailam Villupuram District 604304(1412)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+163.5
+
+133.5
+
+153.5
+
+127
+
+142.5
+
+135.5
+
+-
+
+
+Sri Sai Ram Enginering College (Autonomous) West Tambaram Chennai 600044(1419)
+ELECTRONICS AND INSTRUMENTATION ENGINEERING
+
+EI
+163.5
+
+155
+
+152
+
+120.5
+
+153.5
+
+-
+
+-
+
+
+V S B Engineering College(Autonomous) Kovai Road Karur District 639111(2622)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+163.5
+
+146.5
+
+143.5
+
+99.5
+
+140
+
+126.5
+
+-
+
+
+Coimbatore Institute of Engineering and Technolgoy (Autonomous) Narasipuram Post Coimbatore District 641109(2704)
+INFORMATION TECHNOLOGY
+
+IT
+163.5
+
+155.5
+
+151.5
+
+132.5
+
+162.5
+
+132.5
+
+-
+
+
+Hindusthan College of Engineering and Technology (Autonomous) Othakkalmandapam Post Coimbatore District 641032(2708)
+INFORMATION TECHNOLOGY
+
+IT
+163.5
+
+154.5
+
+150.5
+
+120.5
+
+156
+
+159
+
+149.5
+
+
+Kumaraguru College of Technology (Autonomous) Chinnavedampatti Post Coimbatore District 641006(2712)
+FASHION TECHNOLOGY
+
+FT
+163.5
+
+150
+
+147
+
+107
+
+148
+
+-
+
+-
+
+
+Sri Ramakrishna Engineering College (Autonomous) Vattamalaipalayam Coimbatore District 641022(2719)
+AERONAUTICAL ENGINEERING
+
+AE
+163.5
+
+150.5
+
+146.5
+
+119.5
+
+-
+
+-
+
+-
+
+
+Sri Ramakrishna Institute of Technology (Autonomous) Pachapalayam Coimbatore District 641010(2725)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+163.5
+
+155.5
+
+149
+
+108.5
+
+150
+
+114.5
+
+131.5
+
+
+K P R Institute of Engineering and Technology (Autonomous) Kollupalayam Village Arasur Panchayat Coimbatore District 641407(2764)
+CHEMICAL ENGINEERING
+
+CH
+163.5
+
+157.5
+
+136
+
+128
+
+149.5
+
+133.5
+
+108
+
+
+Rohini College of Engineering & Technology Anjugramam-Kanyakumari Main Road Palkulam Variyoor Post Kanyakumari District 629401(4670)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+163.5
+
+141.5
+
+107
+
+127
+
+150.5
+
+-
+
+-
+
+
+Mepco Schlenk Engineering College (Autonomous) Sivakasi Virudhunagar District 626005(4960)
+ELECTRICAL AND ELECTRONICS ENGINEERING
+
+EE
+163.5
+
+155.5
+
+142.5
+
+107.5
+
+160
+
+-
+
+-
+
+
+St. Xavier's Catholic College of Engineering (Autonomous) Chunkankadai Nagercoil Kanyakumari District 629807(4971)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+163.5
+
+148
+
+132
+
+-
+
+154
+
+-
+
+-
+
+
+Mohamed Sathak Engineering College Kilakarai Ramanathapuram District 623806(5907)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+163.5
+
+123.5
+
+113.5
+
+126.5
+
+161.5
+
+132
+
+-
+
+
+Annamalai University Faculty of Engineering and Technology Annamalai nagar Cuddalore(5)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+163
+
+142
+
+142.5
+
+142.5
+
+149.5
+
+117
+
+123.5
+
+
+University College of Engineering Kancheepuram Ponnerikarai Campus NH4 Chennai-Bangalore Highway Karaipettai Village & Post Kancheepuram District 631552(1026)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+163
+
+144
+
+152
+
+140.5
+
+158.04
+
+153
+
+-
+
+
+Velammal Engineering College (Autonomous) Ambattur-Redhills Road Chennai 600066(1120)
+Computer Science and Engineering (Cyber Security)
+
+SC
+163
+
+155.5
+
+149
+
+123.5
+
+148.5
+
+-
+
+-
+
+
+Vel Tech High Tech Dr. Rangarajan Dr. Sakunthala Engineering College (Autonomous) Avadi-Alamathi Road Chennai 600 062(1122)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+163
+
+154
+
+156.5
+
+134
+
+156
+
+110.5
+
+-
+
+
+Vel Tech High Tech Dr. Rangarajan Dr. Sakunthala Engineering College (Autonomous) Avadi-Alamathi Road Chennai 600 062(1122)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+163
+
+151.5
+
+153
+
+126
+
+148.5
+
+113.5
+
+-
+
+
+K C G College of Technology (Autonomous) Karappakkam Chennai 600096(1311)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+163
+
+150
+
+149.5
+
+118.5
+
+159
+
+-
+
+-
+
+
+Sri Sai Ram Institute of Technology (Autonomous) West Tambaram Chennai 600044(1324)
+ELECTRICAL AND ELECTRONICS ENGINEERING
+
+EE
+163
+
+155.5
+
+156.5
+
+120
+
+151
+
+-
+
+-
+
+
+I F E T College of Engineering (Autonomous) Gangarampalayam Villupuram District 605108(1408)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+163
+
+134
+
+145.5
+
+110.5
+
+140
+
+-
+
+-
+
+
+K S Rangasamy College of Technology (Autonomous) Tiruchengode Namakkal District 637215(2607)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+163
+
+149
+
+143
+
+103.5
+
+145.5
+
+-
+
+-
+
+
+Dr. Mahalingam College of Engineering and Technology (Autonomous) Mackinaickenpatti Post Pollachi Taluk Coimbatore District 642003(2706)
+Electronics Engineering (VLSI design and Technology)
+
+EV
+163
+
+155
+
+133
+
+109.5
+
+141
+
+103.5
+
+-
+
+
+Sri Krishna College of Enginering and Technology (Autonomous) Kuniamuthur Coimbatore District 641008(2718)
+CIVIL ENGINEERING
+
+CE
+163
+
+153
+
+145.5
+
+129.5
+
+159
+
+126
+
+143
+
+
+Dr. N G P Institute of Technology (Autonomous) Kalapatti Road Coimbatore District 641035(2736)
+Computer Science and Engineering (Cyber Security)
+
+SC
+163
+
+153.5
+
+142
+
+102
+
+135.5
+
+-
+
+-
+
+
+KIT - Kalaignar Karunanidhi Institute of Technology (Autonomous) Kannampalayam Coimbatore District 641402(2750)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+163
+
+154
+
+151
+
+134
+
+136.5
+
+146
+
+-
+
+
+Kongunadu College of Engineering and Technology (Autonomous) Tholurpatti Thottiyam Tiruchirappalli District 621215(3826)
+INFORMATION TECHNOLOGY
+
+IT
+163
+
+151.5
+
+145
+
+135
+
+146
+
+127.5
+
+-
+
+
+Francis Xavier Engineering College (Autonomous) Vannarpettai Tirunelveli District 627003(4955)
+INFORMATION TECHNOLOGY
+
+IT
+163
+
+152
+
+140
+
+115.5
+
+153.5
+
+-
+
+-
+
+
+Kamaraj College of Engineering and Technology (Autonomous) Virudhunagar District 626001(4959)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+163
+
+152
+
+137.5
+
+87
+
+153.5
+
+131.5
+
+-
+
+
+Mepco Schlenk Engineering College (Autonomous) Sivakasi Virudhunagar District 626005(4960)
+BIO TECHNOLOGY
+
+BT
+163
+
+143
+
+121.5
+
+-
+
+155
+
+-
+
+-
+
+
+SSM Institute of Engineering and Technology Kuttathupatti Village Sindalaigundu Post Dindigul District 624002(5530)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+163
+
+145
+
+127.5
+
+99.5
+
+158.5
+
+146
+
+-
+
+
+Vel Tech Multi Tech Dr. Rangarajan Dr. Sakunthala Engineering College (Autonomous) Avadi-Alamathi Road Chennai 600 062(1118)
+INFORMATION TECHNOLOGY
+
+IT
+162.5
+
+153
+
+151.5
+
+125
+
+146.5
+
+152.5
+
+-
+
+
+Jeppiaar Engineering College Old Mahabalipuram Road (OMR) Chennai 600119(1306)
+INFORMATION TECHNOLOGY
+
+IT
+162.5
+
+155
+
+151.5
+
+127
+
+145
+
+-
+
+-
+
+
+Paavai Engineering College (Autonomous) NH-7 Pachal Post Namakkal District 637018(2611)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+162.5
+
+143
+
+155.5
+
+141
+
+131
+
+151.5
+
+-
+
+
+Dr. Mahalingam College of Engineering and Technology (Autonomous) Mackinaickenpatti Post Pollachi Taluk Coimbatore District 642003(2706)
+ELECTRICAL AND ELECTRONICS ENGINEERING
+
+EE
+162.5
+
+157.5
+
+136.5
+
+97.5
+
+148
+
+-
+
+-
+
+
+Sri Krishna College of Technology (Autonomous) Kovaipudur Post Coimbatore District 641042(2722)
+MECHANICAL ENGINEERING
+
+ME
+162.5
+
+155.5
+
+144.5
+
+109.5
+
+161
+
+96
+
+-
+
+
+Sri Ramakrishna Institute of Technology (Autonomous) Pachapalayam Coimbatore District 641010(2725)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+162.5
+
+157
+
+146.5
+
+96.5
+
+141.5
+
+-
+
+-
+
+
+Sri Shakthi Institute of Engineering and Technology (Autonomous) L&T Bye-Pass Venkitapuram Post Comibatore District 641062(2727)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+162.5
+
+152.5
+
+143.5
+
+108.5
+
+145
+
+101
+
+-
+
+
+Ramco Institute of Technology North venganallur Village Krishnapuram Panchayat Rajapalayam Virudhunagar District 626117(4678)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+162.5
+
+152
+
+144.5
+
+113.5
+
+142.5
+
+112
+
+-
+
+
+AMRITA College of Engineering and Technology Erachakulam Post Kanyakumari District 629902(4972)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+162.5
+
+142
+
+115.5
+
+118
+
+121
+
+-
+
+-
+
+
+University College of Engineering Tindivanam Melpakkam Tindivanam Villupuram District 604001(1014)
+INFORMATION TECHNOLOGY
+
+IT
+162
+
+144
+
+153
+
+133.5
+
+135.5
+
+-
+
+121.5
+
+
+Rajalakshmi Engineering College (Autonomous) Thandalam Sriperumpudur Taluk Kancheepuram District 602105(1211)
+CIVIL ENGINEERING
+
+CE
+162
+
+154.5
+
+142
+
+131
+
+132.5
+
+-
+
+-
+
+
+Arunai Engineering College Mathur Thiruvannamalai District 606603(1504)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+162
+
+143.5
+
+135
+
+118.5
+
+133.5
+
+107.5
+
+-
+
+
+Thanthai Periyar Government Institute of Technology Bagayam Vellore District 632002(1516)
+ELECTRICAL AND ELECTRONICS ENGINEERING
+
+EE
+162
+
+152.5
+
+152
+
+138.5
+
+143
+
+124
+
+-
+
+
+Anna University Regional Campus - Coimbatore Maruthamalai Main Road Navavoor Bharathiyar University Post Somayampalayam Coimbatore District 641046(2025)
+MECHANICAL ENGINEERING
+
+ME
+162
+
+149
+
+141.5
+
+139.5
+
+137
+
+133
+
+125.5
+
+
+K S Rangasamy College of Technology (Autonomous) Tiruchengode Namakkal District 637215(2607)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+162
+
+147
+
+137
+
+110.5
+
+144.5
+
+148.5
+
+-
+
+
+Knowledge Institute of Technology (Autonomous) KIOT Campus Kakapalayam Post Salem District 637504(2653)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+162
+
+150.5
+
+144.5
+
+108.5
+
+158.5
+
+108
+
+-
+
+
+Vivekanandha College of Technology for Women Sathinaickenpalayam Elayampalayam Village Kumaramangalam Namakkal District 637205(2661)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+162
+
+137.5
+
+135
+
+125.5
+
+152.5
+
+138.5
+
+-
+
+
+K Ramakrishnan College of Engineering (Autonomous) Kariyamanickam Road Samayapuram Manachanallur Taluk Tiruchirappalli District 621112(3830)
+INFORMATION TECHNOLOGY
+
+IT
+162
+
+152
+
+143
+
+122.5
+
+160
+
+-
+
+-
+
+
+Velammal Engineering College (Autonomous) Ambattur-Redhills Road Chennai 600066(1120)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+161.5
+
+150
+
+149
+
+119.5
+
+142
+
+-
+
+-
+
+
+Panimalar Engineering College (Autonomous) Nazarethpet Poonamallee Chennai 602123(1210)
+COMPUTER SCIENCE AND BUSSINESS SYSTEM
+
+CB
+161.5
+
+154
+
+152
+
+118
+
+145.5
+
+-
+
+116
+
+
+Sri Venkateswara College of Engineering (Autonomous) Post Bag No.1 Chennai-Bengaluru High Road Pennalur Irungattukottai S.O. Sriperumbudur Taluk Kancheepuram District 602105(1219)
+MECHANICAL AND AUTOMATION ENGINEERING
+
+MU
+161.5
+
+153.5
+
+149
+
+132.5
+
+147.5
+
+80
+
+-
+
+
+Jeppiaar Engineering College Old Mahabalipuram Road (OMR) Chennai 600119(1306)
+BIO TECHNOLOGY
+
+BT
+161.5
+
+152.5
+
+147
+
+91
+
+-
+
+-
+
+-
+
+
+Jerusalem College of Engineering (Autonomous) Narayanapuram Pallikaranai Chennai 600 100(1307)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+161.5
+
+154.5
+
+143
+
+136
+
+150.5
+
+133.5
+
+-
+
+
+K C G College of Technology (Autonomous) Karappakkam Chennai 600096(1311)
+Computer Science and Engineering (Cyber Security)
+
+SC
+161.5
+
+151.5
+
+146.5
+
+125.5
+
+-
+
+-
+
+-
+
+
+SRM Valliammai Engineering College (Autonomous) Kattankulathur Chennai 603203(1422)
+ELECTRICAL AND ELECTRONICS ENGINEERING
+
+EE
+161.5
+
+150.5
+
+149
+
+129
+
+155
+
+-
+
+-
+
+
+Hindusthan College of Engineering and Technology (Autonomous) Othakkalmandapam Post Coimbatore District 641032(2708)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+161.5
+
+151.5
+
+145.5
+
+107
+
+146.5
+
+132.5
+
+-
+
+
+Kongu Engineering College (Autonomous) Perundurai Erode District 638052(2711)
+MECHANICAL ENGINEERING
+
+ME
+161.5
+
+151
+
+143
+
+113.5
+
+144
+
+-
+
+-
+
+
+SNS College of Technology (Autonomous) Kalappatti Post Coimbatore District 641035(2726)
+AEROSPACE ENGINEERING
+
+AO
+161.5
+
+147
+
+138.5
+
+121.5
+
+138.5
+
+-
+
+-
+
+
+SNS College of Engineering (Autonomous) Sathy Main Road Kurumbapalayam Post Coimbatore District 641107(2734)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+161.5
+
+152.5
+
+147.5
+
+106
+
+155.5
+
+114.5
+
+-
+
+
+Dr. N G P Institute of Technology (Autonomous) Kalapatti Road Coimbatore District 641035(2736)
+COMPUTER SCIENCE AND BUSSINESS SYSTEM
+
+CB
+161.5
+
+154
+
+145
+
+107
+
+141.5
+
+-
+
+-
+
+
+Dr. N G P Institute of Technology (Autonomous) Kalapatti Road Coimbatore District 641035(2736)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+161.5
+
+154
+
+143
+
+109.5
+
+148
+
+99.5
+
+-
+
+
+SRM TRP Engineering College Irungalur Manachanallur Taluk Tiruchirappalli District 621105(3795)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+161.5
+
+149
+
+141.67
+
+119
+
+147.5
+
+108
+
+-
+
+
+Kurinji College of Engineering and Technology Manapparai Tiruchirappalli District 621307(3809)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+161.5
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+
+Saranathan College of Engineering Panjappur Tiruchirappalli District 620012(3819)
+COMPUTER SCIENCE AND BUSSINESS SYSTEM
+
+CB
+161.5
+
+150.5
+
+143
+
+119
+
+159.5
+
+-
+
+-
+
+
+Government College of Engineering Tirunelveli District 627007(4974)
+MECHANICAL ENGINEERING
+
+ME
+161.5
+
+146.5
+
+140.5
+
+137
+
+153.5
+
+120.5
+
+107
+
+
+J N N Institute of Engineering Ushaa Garden Kannigaipair Village (Autonomous) Uthukottai Taluk Thiruvallur District 601102(1126)
+ROBOTICS AND AUTOMATION
+
+RM
+161.31
+
+82
+
+108
+
+119.5
+
+-
+
+-
+
+-
+
+
+Vel Tech Multi Tech Dr. Rangarajan Dr. Sakunthala Engineering College (Autonomous) Avadi-Alamathi Road Chennai 600 062(1118)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+161
+
+149.5
+
+146
+
+122
+
+155
+
+134.5
+
+-
+
+
+Loyola Institute of Technology Mevaloorkuppam B Village Palanchoor Nazarethpet Post Chennai 600123(1225)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+161
+
+146.5
+
+142.5
+
+111
+
+144.5
+
+-
+
+-
+
+
+Central Institute of Petrochemicals Engineering and Technology (Formerly Central Institute of Plastics Engineering and Technology) (CIPET) Guindy Chennai 600032(1321)
+MANUFACTURING ENGINEERING
+
+MN
+161
+
+148
+
+145
+
+141.5
+
+151
+
+154
+
+118
+
+
+Rathinam Technical Campus (Autonomous) Pollachi Road Eachanari Coimbatore District 641021(2329)
+COMPUTER SCIENCE AND ENGINEERING (ARTIFICIAL INTELLIGENCE AND MACHINE LEARNING)
+
+AM
+161
+
+155
+
+149
+
+114
+
+-
+
+-
+
+-
+
+
+Sona College of Technology (Autonomous) Suramangalam Post Salem District 636005(2618)
+ELECTRICAL AND ELECTRONICS ENGINEERING
+
+EE
+161
+
+154.5
+
+149
+
+95
+
+127
+
+-
+
+-
+
+
+Vivekanandha College of Technology for Women Sathinaickenpalayam Elayampalayam Village Kumaramangalam Namakkal District 637205(2661)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+161
+
+137
+
+142
+
+96.5
+
+133
+
+159.9
+
+-
+
+
+Nehru Institute of Engineering and Technology Thirumalayampalayam Post Coimbatore District 641105(2729)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+161
+
+147.5
+
+142
+
+139.5
+
+150
+
+115
+
+123.5
+
+
+SRM Madurai College for Engineering and Technology (Formely Madurai Institute of Engineering and Technology), Pottapalayam Village Manamadurai Taluk Sivagangai District 630611(5842)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+161
+
+157
+
+132
+
+-
+
+-
+
+-
+
+-
+
+
+K L N College of Engineering (Autonomous) Pottapalayam Sivagangai District 630611(5904)
+INFORMATION TECHNOLOGY
+
+IT
+161
+
+155.5
+
+133.5
+
+-
+
+158.5
+
+-
+
+-
+
+
+Annamalai University Faculty of Engineering and Technology Annamalai nagar Cuddalore(5)
+COMPUTER SCIENCE AND ENGINEERING (DATA SCIENCE)
+
+CF
+160.5
+
+136
+
+140.5
+
+135.5
+
+147.5
+
+-
+
+-
+
+
+Rajalakshmi Engineering College (Autonomous) Thandalam Sriperumpudur Taluk Kancheepuram District 602105(1211)
+AUTOMOBILE ENGINEERING
+
+AU
+160.5
+
+156
+
+152.5
+
+134.5
+
+130.5
+
+-
+
+-
+
+
+Easwari Engineering College (Autonomous) Ramapuram Chennai 600089(1304)
+BIO MEDICAL ENGINEERING
+
+BM
+160.5
+
+151
+
+146
+
+124
+
+158.5
+
+136
+
+-
+
+
+Jerusalem College of Engineering (Autonomous) Narayanapuram Pallikaranai Chennai 600 100(1307)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+160.5
+
+147
+
+144.5
+
+123.5
+
+152.5
+
+144.5
+
+-
+
+
+Misrimal Navajee Munoth Jain Engineering College Rajiv Gandhi Salai (OMR) Thorappakkam Chennai 600096(1310)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+160.5
+
+146
+
+139.5
+
+97
+
+142
+
+-
+
+-
+
+
+Kumaraguru College of Technology (Autonomous) Chinnavedampatti Post Coimbatore District 641006(2712)
+TEXTILE TECHNOLOGY
+
+TX
+160.5
+
+148
+
+136.5
+
+105.5
+
+141.5
+
+-
+
+-
+
+
+Sri Ramakrishna Engineering College (Autonomous) Vattamalaipalayam Coimbatore District 641022(2719)
+BIO MEDICAL ENGINEERING
+
+BM
+160.5
+
+152.5
+
+137
+
+121.5
+
+149
+
+94
+
+-
+
+
+Sri Shakthi Institute of Engineering and Technology (Autonomous) L&T Bye-Pass Venkitapuram Post Comibatore District 641062(2727)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+160.5
+
+151
+
+142
+
+89
+
+135
+
+-
+
+-
+
+
+SNS College of Engineering (Autonomous) Sathy Main Road Kurumbapalayam Post Coimbatore District 641107(2734)
+INFORMATION TECHNOLOGY
+
+IT
+160.5
+
+150.5
+
+146
+
+101
+
+155
+
+-
+
+-
+
+
+K P R Institute of Engineering and Technology (Autonomous) Kollupalayam Village Arasur Panchayat Coimbatore District 641407(2764)
+CIVIL ENGINEERING
+
+CE
+160.5
+
+153.5
+
+140
+
+121
+
+137
+
+122
+
+-
+
+
+K Ramakrishnan College of Technology (Autonomous) Kariyamanickam Road Samayapuram Manachanallur Taluk Tiruchirappalli District 621112(3701)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+160.5
+
+150.5
+
+142.5
+
+119.5
+
+149
+
+-
+
+-
+
+
+Francis Xavier Engineering College (Autonomous) Vannarpettai Tirunelveli District 627003(4955)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+160.5
+
+147.5
+
+132
+
+118.5
+
+153.5
+
+94.5
+
+-
+
+
+SRM Madurai College for Engineering and Technology (Formely Madurai Institute of Engineering and Technology), Pottapalayam Village Manamadurai Taluk Sivagangai District 630611(5842)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+160.5
+
+148.5
+
+144.5
+
+-
+
+153.5
+
+-
+
+-
+
+
+P S N A Colllege of Engineering and Technology (Autonomous), Dindigul District 624622(5910)
+BIO MEDICAL ENGINEERING
+
+BM
+160.5
+
+144
+
+121
+
+108
+
+149
+
+-
+
+-
+
+
+P S N A Colllege of Engineering and Technology (Autonomous), Dindigul District 624622(5910)
+ELECTRICAL AND ELECTRONICS ENGINEERING
+
+EE
+160.5
+
+151.5
+
+143.5
+
+97.5
+
+152
+
+-
+
+-
+
+
+Vel Tech High Tech Dr. Rangarajan Dr. Sakunthala Engineering College (Autonomous) Avadi-Alamathi Road Chennai 600 062(1122)
+INFORMATION TECHNOLOGY
+
+IT
+160
+
+150.5
+
+150.5
+
+124
+
+150.5
+
+112.5
+
+-
+
+
+Mohammed Sathak A J College of Engineering Old Mahabalipuram Road (OMR) Egattur Chengalpattu District 603103(1301)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+160
+
+133
+
+108.5
+
+118.5
+
+-
+
+-
+
+-
+
+
+Meenakshi Sundararajan Engineering College Kodambakkam Chennai 600024(1309)
+ELECTRICAL AND ELECTRONICS ENGINEERING
+
+EE
+160
+
+146
+
+143.5
+
+125
+
+146.5
+
+136
+
+-
+
+
+St. Joseph's College of Engineering (Autonomous) Old Mahabalipuram Road (OMR) Chennai 600 119(1317)
+BIO TECHNOLOGY
+
+BT
+160
+
+155
+
+142
+
+149.5
+
+158.5
+
+-
+
+-
+
+
+St. Joseph's College of Engineering (Autonomous) Old Mahabalipuram Road (OMR) Chennai 600 119(1317)
+ELECTRICAL AND ELECTRONICS ENGINEERING
+
+EE
+160
+
+146
+
+143.5
+
+93
+
+139.5
+
+114.5
+
+-
+
+
+I F E T College of Engineering (Autonomous) Gangarampalayam Villupuram District 605108(1408)
+INFORMATION TECHNOLOGY
+
+IT
+160
+
+140
+
+151
+
+138.5
+
+139
+
+-
+
+-
+
+
+Indian Institute of Handloom Technology Foulke's Compound Thillai Nagar Salem District 636001(2343)
+HANDLOOM AND TEXTILE TECHNOLOGY
+
+HT
+160
+
+145
+
+141
+
+140
+
+160
+
+148.5
+
+-
+
+
+M Kumarasamy College of Engineering (Autonomous) Thalavapalayam Karur District 639113(2608)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+160
+
+148
+
+141.5
+
+91.5
+
+131
+
+109.5
+
+-
+
+
+K S R College of Engineering (Autonomous) Tiruchengode Namakkal District 637215(2613)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+160
+
+145
+
+145
+
+103
+
+130
+
+103.5
+
+-
+
+
+V S B Engineering College(Autonomous) Kovai Road Karur District 639111(2622)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+160
+
+145
+
+133
+
+117
+
+145
+
+-
+
+-
+
+
+Government College of Engineering (Formerly Institute of Road and Transport Technology) Vasavi College Post Erode District 638316(2709)
+MECHANICAL ENGINEERING
+
+ME
+160
+
+151.5
+
+147
+
+132
+
+141
+
+137.5
+
+-
+
+
+SNS College of Technology (Autonomous) Kalappatti Post Coimbatore District 641035(2726)
+Artificial Intelligence and Machine Learning
+
+AL
+160
+
+151
+
+144.5
+
+80.5
+
+155
+
+107.5
+
+-
+
+
+Sri Shakthi Institute of Engineering and Technology (Autonomous) L&T Bye-Pass Venkitapuram Post Comibatore District 641062(2727)
+INFORMATION TECHNOLOGY
+
+IT
+160
+
+150
+
+145.5
+
+104
+
+135
+
+104
+
+-
+
+
+SNS College of Engineering (Autonomous) Sathy Main Road Kurumbapalayam Post Coimbatore District 641107(2734)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+160
+
+152
+
+149
+
+115
+
+147
+
+118.5
+
+-
+
+
+Government College of Engineering Srirangam Sethurappatti Tiruchirappalli District 620012(3465)
+ELECTRICAL AND ELECTRONICS ENGINEERING
+
+EE
+160
+
+147
+
+149.5
+
+130.5
+
+156.5
+
+114.5
+
+-
+
+
+Ramco Institute of Technology North venganallur Village Krishnapuram Panchayat Rajapalayam Virudhunagar District 626117(4678)
+INFORMATION TECHNOLOGY
+
+IT
+160
+
+154.5
+
+152
+
+130.5
+
+140.5
+
+-
+
+-
+
+
+P S R Engineering College (Autonomous) Appayanaickenpatti Sevalpatty Virudhunagar District 626140(4965)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+160
+
+147
+
+129
+
+140.5
+
+144.5
+
+97
+
+-
+
+
+AMRITA College of Engineering and Technology Erachakulam Post Kanyakumari District 629902(4972)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+160
+
+141.5
+
+118
+
+111.5
+
+130.5
+
+-
+
+-
+
+
+Vel Tech High Tech Dr. Rangarajan Dr. Sakunthala Engineering College (Autonomous) Avadi-Alamathi Road Chennai 600 062(1122)
+COMPUTER SCIENCE AND ENGINEERING (ARTIFICIAL INTELLIGENCE AND MACHINE LEARNING)
+
+AM
+159.5
+
+151
+
+148
+
+124.5
+
+145
+
+120
+
+-
+
+
+K C G College of Technology (Autonomous) Karappakkam Chennai 600096(1311)
+Mechatronics Engineering
+
+MZ
+159.5
+
+150
+
+147.5
+
+125
+
+-
+
+-
+
+-
+
+
+Government College of Engineering Chettikkarai Post Dharmapuri District 635704(2369)
+ELECTRICAL AND ELECTRONICS ENGINEERING
+
+EE
+159.5
+
+142.5
+
+150
+
+125.5
+
+143.5
+
+106
+
+-
+
+
+Adhiyamaan College of Engineering (Autonomous) Hosur Krishnagiri District 635109(2601)
+INFORMATION TECHNOLOGY
+
+IT
+159.5
+
+139
+
+142
+
+123.5
+
+125
+
+-
+
+-
+
+
+SNS College of Technology (Autonomous) Kalappatti Post Coimbatore District 641035(2726)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+159.5
+
+149
+
+143.5
+
+109.5
+
+143
+
+112
+
+-
+
+
+SNS College of Engineering (Autonomous) Sathy Main Road Kurumbapalayam Post Coimbatore District 641107(2734)
+Computer Science and Engineering (Internet of Things and Cyber Security including Block Chain Technology)
+
+SB
+159.5
+
+148.5
+
+143
+
+110
+
+151.5
+
+-
+
+-
+
+
+AAA College of Engineering and Technology Kamarajar Educational Road Amathur Village Sivakasi Virudhunagar District 626005(4680)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+159.5
+
+143
+
+128
+
+92.5
+
+127
+
+124
+
+-
+
+
+SRM Madurai College for Engineering and Technology (Formely Madurai Institute of Engineering and Technology), Pottapalayam Village Manamadurai Taluk Sivagangai District 630611(5842)
+INFORMATION TECHNOLOGY
+
+IT
+159.5
+
+150.5
+
+135.5
+
+100
+
+146
+
+-
+
+-
+
+
+S A Engineering College (Autonomous) Thiruverkadu Chennai 600077(1114)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+159
+
+149.5
+
+146
+
+130.5
+
+144
+
+-
+
+-
+
+
+Jeppiaar Engineering College Old Mahabalipuram Road (OMR) Chennai 600119(1306)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+159
+
+150
+
+146
+
+118
+
+133
+
+-
+
+-
+
+
+Rathinam Technical Campus (Autonomous) Pollachi Road Eachanari Coimbatore District 641021(2329)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+159
+
+153.5
+
+145
+
+119
+
+158.5
+
+155
+
+-
+
+
+Karpagam Institute of Technology Seerapalayam Village L&T By pass Road Coimbatore District 641021(2735)
+ELECTRICAL AND ELECTRONICS ENGINEERING
+
+EE
+159
+
+154.5
+
+146.5
+
+117
+
+-
+
+119.5
+
+-
+
+
+Nehru Institute of Technology (Autonomous) Thirumalayampalayam Post Coimbatore District 641105(2755)
+AERONAUTICAL ENGINEERING
+
+AE
+159
+
+125.5
+
+132
+
+108
+
+141.5
+
+112.5
+
+-
+
+
+University College of Engineering Pattukkottai ECR Road Rajamadam Pattukkottai Taluk Thanjavur District 614701(3021)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+159
+
+142.5
+
+140.5
+
+123.5
+
+146.5
+
+-
+
+112
+
+
+K Ramakrishnan College of Engineering (Autonomous) Kariyamanickam Road Samayapuram Manachanallur Taluk Tiruchirappalli District 621112(3830)
+COMPUTER SCIENCE AND ENGINEERING (ARTIFICIAL INTELLIGENCE AND MACHINE LEARNING)
+
+AM
+159
+
+153.5
+
+140
+
+117
+
+157.5
+
+-
+
+-
+
+
+Saveetha Engineering College (Autonomous) Thandalam Sriperumpudur Taluk Kancheepuram District 602105(1216)
+ELECTRONICS AND INSTRUMENTATION ENGINEERING
+
+EI
+158.5
+
+153.5
+
+151
+
+118
+
+-
+
+-
+
+-
+
+
+Loyola Institute of Technology Mevaloorkuppam B Village Palanchoor Nazarethpet Post Chennai 600123(1225)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+158.5
+
+146.5
+
+140.5
+
+120.5
+
+142.5
+
+-
+
+-
+
+
+Velammal Institute of Technology Chennai-Kolkatta Highway Panchetti Village Ponneri Taluk Thiruvallur District 601204(1237)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+158.5
+
+147
+
+142
+
+116
+
+145.5
+
+-
+
+-
+
+
+Arunai Engineering College Mathur Thiruvannamalai District 606603(1504)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+158.5
+
+130.5
+
+142
+
+109
+
+124.5
+
+-
+
+-
+
+
+Kingston Engineering College Chithoor Main Road Christianpet Village Katpadi Taluk Vellore District 632059(1520)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+158.5
+
+139
+
+140.5
+
+93
+
+116.5
+
+-
+
+-
+
+
+Kingston Engineering College Chithoor Main Road Christianpet Village Katpadi Taluk Vellore District 632059(1520)
+INFORMATION TECHNOLOGY
+
+IT
+158.5
+
+145.5
+
+145.5
+
+94
+
+148.5
+
+110
+
+-
+
+
+M Kumarasamy College of Engineering (Autonomous) Thalavapalayam Karur District 639113(2608)
+COMPUTER SCIENCE AND ENGINEERING (ARTIFICIAL INTELLIGENCE AND MACHINE LEARNING)
+
+AM
+158.5
+
+149
+
+144.5
+
+102
+
+134.5
+
+-
+
+-
+
+
+Sona College of Technology (Autonomous) Suramangalam Post Salem District 636005(2618)
+BIO MEDICAL ENGINEERING
+
+BM
+158.5
+
+142.5
+
+141.5
+
+106
+
+148.5
+
+-
+
+-
+
+
+Sethu Institute of Technology (Autonomous) Kariapatti Post Virudhunagar District 626115(4917)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+158.5
+
+148
+
+135
+
+105.5
+
+146.5
+
+118
+
+-
+
+
+Ponjesly College of Engineering Vettornimadam Post Nagercoil Kanyakumari District 629003(4981)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+158.5
+
+149
+
+107.5
+
+96
+
+140
+
+-
+
+-
+
+
+K L N College of Engineering (Autonomous) Pottapalayam Sivagangai District 630611(5904)
+Computer Science and Engineering (Cyber Security)
+
+SC
+158.5
+
+144
+
+107
+
+119.5
+
+141
+
+-
+
+-
+
+
+Annamalai University Faculty of Engineering and Technology Annamalai nagar Cuddalore(5)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+158
+
+128.5
+
+140.5
+
+134
+
+137.5
+
+103
+
+132.5
+
+
+Annamalai University Faculty of Engineering and Technology Annamalai nagar Cuddalore(5)
+INFORMATION TECHNOLOGY
+
+IT
+158
+
+130
+
+140.5
+
+135
+
+141.5
+
+120
+
+-
+
+
+Saveetha Engineering College (Autonomous) Thandalam Sriperumpudur Taluk Kancheepuram District 602105(1216)
+ELECTRICAL AND ELECTRONICS ENGINEERING
+
+EE
+158
+
+153
+
+149.5
+
+117.5
+
+151
+
+-
+
+-
+
+
+Sri Sai Ram Enginering College (Autonomous) West Tambaram Chennai 600044(1419)
+MECHANICAL ENGINEERING
+
+ME
+158
+
+147.5
+
+138.5
+
+115
+
+138.5
+
+113
+
+-
+
+
+Velalar College of Engineering and Technology (Autonomous) Thindal Post Erode District 638012(2723)
+INFORMATION TECHNOLOGY
+
+IT
+158
+
+147.5
+
+143.5
+
+96.5
+
+134
+
+141
+
+-
+
+
+Sri Shakthi Institute of Engineering and Technology (Autonomous) L&T Bye-Pass Venkitapuram Post Comibatore District 641062(2727)
+Computer Science and Engineering (Cyber Security)
+
+SC
+158
+
+147.5
+
+140.5
+
+97
+
+147
+
+107.5
+
+-
+
+
+Nehru Institute of Engineering and Technology Thirumalayampalayam Post Coimbatore District 641105(2729)
+INFORMATION TECHNOLOGY
+
+IT
+158
+
+144.5
+
+143.5
+
+134
+
+151
+
+142.5
+
+-
+
+
+Jayaraj Annapackiam CSI College of Engineering Nazareth Thoothukudi District 628617(4957)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+158
+
+141.5
+
+105.5
+
+126.5
+
+115.5
+
+-
+
+-
+
+
+Kamaraj College of Engineering and Technology (Autonomous) Virudhunagar District 626001(4959)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+158
+
+148
+
+126
+
+111.5
+
+147
+
+-
+
+-
+
+
+Easwari Engineering College (Autonomous) Ramapuram Chennai 600089(1304)
+MECHANICAL ENGINEERING
+
+ME
+157.5
+
+136.5
+
+128.5
+
+115
+
+156.5
+
+-
+
+-
+
+
+Kongu Engineering College (Autonomous) Perundurai Erode District 638052(2711)
+Mechatronics Engineering
+
+MZ
+157.5
+
+150
+
+142.5
+
+110
+
+156
+
+120.5
+
+-
+
+
+Sri Ramakrishna Engineering College (Autonomous) Vattamalaipalayam Coimbatore District 641022(2719)
+MECHANICAL ENGINEERING
+
+ME
+157.5
+
+146.5
+
+134
+
+99
+
+149.5
+
+91.5
+
+-
+
+
+Sri Shakthi Institute of Engineering and Technology (Autonomous) L&T Bye-Pass Venkitapuram Post Comibatore District 641062(2727)
+BIO TECHNOLOGY
+
+BT
+157.5
+
+146
+
+134.5
+
+103.5
+
+132
+
+-
+
+-
+
+
+C K College of Engineering and Technology Chellangkuppam Cuddalore District 607003(3425)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+157.5
+
+121.5
+
+143.5
+
+136.5
+
+150
+
+-
+
+-
+
+
+Mahakavi Bharathiyar College of Engineering and Technology Vasudevanallur Tenkasi District 627758(4998)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+157.5
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+
+Annai Mira College of Engineering and Technology Arcot Road Arappakkam Village Walaja Taulk Ranipet District 632 517(1137)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+157
+
+139.5
+
+136
+
+116
+
+127.5
+
+140
+
+-
+
+
+Jeppiaar Institute of Technology kunnam Village Sriperumpudur Taulk Kancheepuram District 631604(1140)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+157
+
+148
+
+146
+
+111.5
+
+142
+
+-
+
+-
+
+
+Jeppiaar Institute of Technology kunnam Village Sriperumpudur Taulk Kancheepuram District 631604(1140)
+MECHANICAL ENGINEERING
+
+ME
+157
+
+127.5
+
+134.5
+
+91
+
+-
+
+-
+
+-
+
+
+Sri Venkateswara College of Engineering (Autonomous) Post Bag No.1 Chennai-Bengaluru High Road Pennalur Irungattukottai S.O. Sriperumbudur Taluk Kancheepuram District 602105(1219)
+AUTOMOBILE ENGINEERING
+
+AU
+157
+
+149
+
+145.5
+
+126
+
+140.5
+
+-
+
+-
+
+
+Excel Engineering College (Autonomous) NH-544 Salem Main Road Pallakapalayam Sankari West Post Komarapalayam Taluk Namakkal District - 637303(2634)
+COMPUTER SCIENCE AND BUSSINESS SYSTEM
+
+CB
+157
+
+101.5
+
+115
+
+90.5
+
+151
+
+99.5
+
+-
+
+
+Coimbatore Institute of Engineering and Technolgoy (Autonomous) Narasipuram Post Coimbatore District 641109(2704)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+157
+
+150.5
+
+145
+
+101.5
+
+149
+
+-
+
+-
+
+
+Sri Shakthi Institute of Engineering and Technology (Autonomous) L&T Bye-Pass Venkitapuram Post Comibatore District 641062(2727)
+Artificial Intelligence and Machine Learning
+
+AL
+157
+
+148
+
+140.5
+
+91.5
+
+146
+
+95
+
+-
+
+
+Hindusthan Institute of Technology (Autonomous) Othakkalmandapam Coimbatore District 641032(2740)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+157
+
+149.5
+
+145.5
+
+94.5
+
+142
+
+109.5
+
+-
+
+
+Hindusthan Institute of Technology (Autonomous) Othakkalmandapam Coimbatore District 641032(2740)
+INFORMATION TECHNOLOGY
+
+IT
+157
+
+147.5
+
+142
+
+114.5
+
+155.5
+
+125.5
+
+-
+
+
+KIT - Kalaignar Karunanidhi Institute of Technology (Autonomous) Kannampalayam Coimbatore District 641402(2750)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+157
+
+149.5
+
+143.5
+
+110.5
+
+140
+
+114
+
+109.5
+
+
+University College of Engineering Panruti Chennai-Kumbakonam Highway Panikkankuppam Panruti Cuddalore District 607106(3019)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+157
+
+131
+
+145.5
+
+130
+
+134
+
+128
+
+111
+
+
+Kongunadu College of Engineering and Technology (Autonomous) Tholurpatti Thottiyam Tiruchirappalli District 621215(3826)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+157
+
+148
+
+143.5
+
+120
+
+144.5
+
+116.5
+
+-
+
+
+University V.O.C. College of Engineering Thoothukudi Near V.O.C. College Millerpuram Thoothukudi District 628008(4024)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+157
+
+138.5
+
+127
+
+123
+
+141
+
+-
+
+-
+
+
+Dr. Sivanthi Aditanar College of Engineering Tiruchendur Thoothukudi District 628215(4954)
+INFORMATION TECHNOLOGY
+
+IT
+157
+
+150.5
+
+104
+
+-
+
+-
+
+-
+
+-
+
+
+University College of Engineering Tindivanam Melpakkam Tindivanam Villupuram District 604001(1014)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+156.5
+
+133.5
+
+143.5
+
+123
+
+135.5
+
+103.5
+
+-
+
+
+S A Engineering College (Autonomous) Thiruverkadu Chennai 600077(1114)
+INFORMATION TECHNOLOGY
+
+IT
+156.5
+
+146
+
+145.5
+
+120.5
+
+150
+
+-
+
+-
+
+
+Jerusalem College of Engineering (Autonomous) Narayanapuram Pallikaranai Chennai 600 100(1307)
+INFORMATION TECHNOLOGY
+
+IT
+156.5
+
+146
+
+143.5
+
+140.5
+
+153
+
+133.5
+
+-
+
+
+K C G College of Technology (Autonomous) Karappakkam Chennai 600096(1311)
+CIVIL ENGINEERING
+
+CE
+156.5
+
+106
+
+124.5
+
+-
+
+-
+
+-
+
+-
+
+
+K S Rangasamy College of Technology (Autonomous) Tiruchengode Namakkal District 637215(2607)
+COMPUTER SCIENCE AND ENGINEERING (ARTIFICIAL INTELLIGENCE AND MACHINE LEARNING)
+
+AM
+156.5
+
+142
+
+135
+
+103
+
+136.5
+
+-
+
+-
+
+
+K S Rangasamy College of Technology (Autonomous) Tiruchengode Namakkal District 637215(2607)
+BIO TECHNOLOGY
+
+BT
+156.5
+
+137
+
+131
+
+98.5
+
+150
+
+105.5
+
+-
+
+
+Knowledge Institute of Technology (Autonomous) KIOT Campus Kakapalayam Post Salem District 637504(2653)
+COMPUTER SCIENCE AND BUSSINESS SYSTEM
+
+CB
+156.5
+
+145
+
+138.5
+
+98
+
+-
+
+-
+
+-
+
+
+Vivekanandha College of Technology for Women Sathinaickenpalayam Elayampalayam Village Kumaramangalam Namakkal District 637205(2661)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+156.5
+
+138
+
+136
+
+102.5
+
+118.5
+
+120
+
+-
+
+
+Sethu Institute of Technology (Autonomous) Kariapatti Post Virudhunagar District 626115(4917)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+156.5
+
+147
+
+135
+
+92
+
+151
+
+126
+
+-
+
+
+Kamaraj College of Engineering and Technology (Autonomous) Virudhunagar District 626001(4959)
+INFORMATION TECHNOLOGY
+
+IT
+156.5
+
+150.5
+
+135
+
+117
+
+144
+
+-
+
+-
+
+
+University College of Engineering Dindigul Mangarai Pirivu Reddiyarchathiram Dindigul District 624622(5022)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+156.5
+
+146
+
+146.5
+
+128
+
+127.5
+
+104
+
+-
+
+
+K L N College of Engineering (Autonomous) Pottapalayam Sivagangai District 630611(5904)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+156.5
+
+149.5
+
+110.5
+
+105.5
+
+124
+
+129.5
+
+-
+
+
+R M K Engineering College (Autonomous) Kavaraipettai Gummidipoondi Thiruvallur District 601206(1113)
+CIVIL ENGINEERING
+
+CE
+156
+
+153.5
+
+146.5
+
+144.5
+
+114
+
+-
+
+-
+
+
+S A Engineering College (Autonomous) Thiruverkadu Chennai 600077(1114)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+156
+
+146
+
+143.5
+
+123
+
+149
+
+112
+
+-
+
+
+Vel Tech Multi Tech Dr. Rangarajan Dr. Sakunthala Engineering College (Autonomous) Avadi-Alamathi Road Chennai 600 062(1118)
+COMPUTER SCIENCE AND BUSSINESS SYSTEM
+
+CB
+156
+
+151
+
+146
+
+122
+
+144
+
+-
+
+-
+
+
+Velammal Engineering College (Autonomous) Ambattur-Redhills Road Chennai 600066(1120)
+ELECTRONICS AND INSTRUMENTATION ENGINEERING
+
+EI
+156
+
+140.5
+
+137.5
+
+121
+
+152
+
+-
+
+-
+
+
+Vel Tech High Tech Dr. Rangarajan Dr. Sakunthala Engineering College (Autonomous) Avadi-Alamathi Road Chennai 600 062(1122)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+156
+
+146.5
+
+145.5
+
+128
+
+148
+
+-
+
+-
+
+
+Jeppiaar Institute of Technology kunnam Village Sriperumpudur Taulk Kancheepuram District 631604(1140)
+COMPUTER SCIENCE AND BUSSINESS SYSTEM
+
+CB
+156
+
+144.5
+
+141.5
+
+120
+
+136.5
+
+-
+
+-
+
+
+P T Lee Chengalvaraya Naicker College of Engineering and Technology Oovery Veliyur Post Kancheepuram District 631 502(1226)
+INFORMATION TECHNOLOGY
+
+IT
+156
+
+87
+
+148
+
+122.5
+
+-
+
+92
+
+-
+
+
+SNS College of Engineering (Autonomous) Sathy Main Road Kurumbapalayam Post Coimbatore District 641107(2734)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+156
+
+148.5
+
+143
+
+117
+
+154
+
+-
+
+-
+
+
+KIT - Kalaignar Karunanidhi Institute of Technology (Autonomous) Kannampalayam Coimbatore District 641402(2750)
+COMPUTER SCIENCE AND ENGINEERING (ARTIFICIAL INTELLIGENCE AND MACHINE LEARNING)
+
+AM
+156
+
+150.5
+
+143.5
+
+124
+
+147.5
+
+162.5
+
+-
+
+
+K Ramakrishnan College of Technology (Autonomous) Kariyamanickam Road Samayapuram Manachanallur Taluk Tiruchirappalli District 621112(3701)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+156
+
+148
+
+138.5
+
+120
+
+153.5
+
+119.5
+
+-
+
+
+A V C College of Engineering Mannampandal Post MayiladuthuraiDistrict 609305(3801)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+156
+
+143.5
+
+140
+
+86
+
+140
+
+-
+
+-
+
+
+Dhanalakshmi Srinivasan Engineering College (Autonomous) Thuraiyur Road Perambalur District 621212(3805)
+Computer Science and Engineering (Cyber Security)
+
+SC
+156
+
+145.5
+
+136
+
+125
+
+152.5
+
+-
+
+-
+
+
+K Ramakrishnan College of Engineering (Autonomous) Kariyamanickam Road Samayapuram Manachanallur Taluk Tiruchirappalli District 621112(3830)
+COMPUTER SCIENCE AND BUSSINESS SYSTEM
+
+CB
+156
+
+145.5
+
+139.5
+
+116.5
+
+148.5
+
+-
+
+-
+
+
+Mount Zion College of Engineering and Technology Pilivalam Post Pudukkottai District 622507(3908)
+INFORMATION TECHNOLOGY
+
+IT
+156
+
+144
+
+122
+
+113
+
+-
+
+-
+
+-
+
+
+Arunachala College of Engineering for Women Thanka Gardens Manavilai Vellichanthai Nagercoil Kanyakumari District 629203(4944)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+156
+
+134.5
+
+93
+
+92
+
+137.5
+
+-
+
+-
+
+
+Vins Christian College of Engineering Chunkankadai Post Nagercoil Kanyakumari District 629807(4982)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+156
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+
+Anna University Regional Campus - Madurai Kanyakumari National Highway Keelakuilkudi Madurai District 625019(5010)
+ELECTRICAL AND ELECTRONICS ENGINEERING
+
+EE
+156
+
+141.5
+
+141
+
+104.5
+
+147
+
+143
+
+-
+
+
+Velammal Institute of Technology Chennai-Kolkatta Highway Panchetti Village Ponneri Taluk Thiruvallur District 601204(1237)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+155.5
+
+142
+
+141.5
+
+117.5
+
+136
+
+-
+
+-
+
+
+Sri Sai Ram Enginering College (Autonomous) West Tambaram Chennai 600044(1419)
+INSTRUMENTATION AND CONTROL ENGINEERING
+
+IC
+155.5
+
+152
+
+148
+
+121.5
+
+150.5
+
+-
+
+-
+
+
+Kingston Engineering College Chithoor Main Road Christianpet Village Katpadi Taluk Vellore District 632059(1520)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+155.5
+
+144
+
+140
+
+126.5
+
+124
+
+105
+
+-
+
+
+M Kumarasamy College of Engineering (Autonomous) Thalavapalayam Karur District 639113(2608)
+COMPUTER SCIENCE AND BUSSINESS SYSTEM
+
+CB
+155.5
+
+147
+
+143.5
+
+99.5
+
+129.5
+
+-
+
+-
+
+
+Hindusthan College of Engineering and Technology (Autonomous) Othakkalmandapam Post Coimbatore District 641032(2708)
+CHEMICAL ENGINEERING
+
+CH
+155.5
+
+131.5
+
+132.5
+
+133.5
+
+149.5
+
+141.5
+
+118
+
+
+Nandha Engineering College (Autonomous) Pitchandampalayam Post Erode District 638052(2715)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+155.5
+
+141.5
+
+137
+
+88.5
+
+125.5
+
+135
+
+141
+
+
+Dr. N G P Institute of Technology (Autonomous) Kalapatti Road Coimbatore District 641035(2736)
+BIO MEDICAL ENGINEERING
+
+BM
+155.5
+
+142
+
+139.5
+
+106
+
+117.5
+
+131
+
+-
+
+
+K Ramakrishnan College of Technology (Autonomous) Kariyamanickam Road Samayapuram Manachanallur Taluk Tiruchirappalli District 621112(3701)
+INFORMATION TECHNOLOGY
+
+IT
+155.5
+
+145.5
+
+138
+
+111.5
+
+148.5
+
+-
+
+-
+
+
+Anjalai Ammal Mahalingam Engineering College Kovilvenni Thiruvarur District 614403(3803)
+INFORMATION TECHNOLOGY
+
+IT
+155.5
+
+150.5
+
+129.5
+
+93.5
+
+142.5
+
+-
+
+-
+
+
+Ramco Institute of Technology North venganallur Village Krishnapuram Panchayat Rajapalayam Virudhunagar District 626117(4678)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+155.5
+
+148.5
+
+135
+
+111
+
+153
+
+-
+
+-
+
+
+AAA College of Engineering and Technology Kamarajar Educational Road Amathur Village Sivakasi Virudhunagar District 626005(4680)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+155.5
+
+138.5
+
+110
+
+132.5
+
+113
+
+101.5
+
+-
+
+
+Government College of Engineering Melachokkanathapuram Bodinayakkanur Theni District 625582(5009)
+ELECTRICAL AND ELECTRONICS ENGINEERING
+
+EE
+155.5
+
+138.5
+
+134
+
+130
+
+145.5
+
+118
+
+-
+
+
+SRM Madurai College for Engineering and Technology (Formely Madurai Institute of Engineering and Technology), Pottapalayam Village Manamadurai Taluk Sivagangai District 630611(5842)
+COMPUTER SCIENCE AND ENGINEERING (ARTIFICIAL INTELLIGENCE AND MACHINE LEARNING)
+
+AM
+155.5
+
+148
+
+133
+
+-
+
+144
+
+-
+
+-
+
+
+Government College of Engineering (Autonomous) Bargur Krishnagiri District 635104(2603)
+MECHANICAL ENGINEERING
+
+ME
+155
+
+141.5
+
+141
+
+132
+
+148.5
+
+127.5
+
+86
+
+
+K S Rangasamy College of Technology (Autonomous) Tiruchengode Namakkal District 637215(2607)
+INFORMATION TECHNOLOGY
+
+IT
+155
+
+143
+
+142.5
+
+92
+
+134.5
+
+134
+
+-
+
+
+V S B Engineering College(Autonomous) Kovai Road Karur District 639111(2622)
+INFORMATION TECHNOLOGY
+
+IT
+155
+
+144.5
+
+136
+
+99
+
+122
+
+-
+
+-
+
+
+Mahendra College of Engineering Attur Road Minnampalli Valapady Salem District 636106(2623)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+155
+
+119
+
+135
+
+132.5
+
+154.5
+
+137.5
+
+-
+
+
+Knowledge Institute of Technology (Autonomous) KIOT Campus Kakapalayam Post Salem District 637504(2653)
+ELECTRICAL AND ELECTRONICS ENGINEERING
+
+EE
+155
+
+144
+
+137.5
+
+102.5
+
+132.5
+
+-
+
+-
+
+
+Bannari Amman Institute of Technology (Autonomous) Sathyamanagalam Erode District 638401(2702)
+CIVIL ENGINEERING
+
+CE
+155
+
+149
+
+148
+
+85
+
+154
+
+-
+
+-
+
+
+Coimbatore Institute of Engineering and Technolgoy (Autonomous) Narasipuram Post Coimbatore District 641109(2704)
+Computer Science and Engineering (Cyber Security)
+
+SC
+155
+
+150.5
+
+146
+
+128
+
+138.5
+
+-
+
+-
+
+
+Kongu Engineering College (Autonomous) Perundurai Erode District 638052(2711)
+CHEMICAL ENGINEERING
+
+CH
+155
+
+142.5
+
+137.5
+
+147
+
+151.5
+
+-
+
+-
+
+
+SNS College of Engineering (Autonomous) Sathy Main Road Kurumbapalayam Post Coimbatore District 641107(2734)
+Computer Science and Technology
+
+TS
+155
+
+146.5
+
+142
+
+95
+
+145
+
+-
+
+-
+
+
+Arunachala College of Engineering for Women Thanka Gardens Manavilai Vellichanthai Nagercoil Kanyakumari District 629203(4944)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+155
+
+133.5
+
+100
+
+-
+
+137
+
+-
+
+-
+
+
+P S R Engineering College (Autonomous) Appayanaickenpatti Sevalpatty Virudhunagar District 626140(4965)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+155
+
+147
+
+136
+
+130
+
+144
+
+-
+
+-
+
+
+Nadar Saraswathi College of Engineering and Technology Vadupudupatti Annanji Post Theni District 625531(5865)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+155
+
+132
+
+129
+
+97
+
+146.5
+
+-
+
+-
+
+
+Ganapathy Chettiar College of Engineering and Technology Melakavanur Post Paramakudi Ramanathapuram District 623706(5924)
+INFORMATION TECHNOLOGY
+
+IT
+155
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+
+Jeppiaar Institute of Technology kunnam Village Sriperumpudur Taulk Kancheepuram District 631604(1140)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+154.5
+
+144.5
+
+142
+
+100
+
+131
+
+-
+
+-
+
+
+Kings Engineering College Sriperumpudur Taluk Kancheepuram District 602105(1207)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+154.5
+
+128.5
+
+111.5
+
+136.5
+
+-
+
+-
+
+-
+
+
+Panimalar Engineering College (Autonomous) Nazarethpet Poonamallee Chennai 602123(1210)
+ELECTRICAL AND ELECTRONICS ENGINEERING
+
+EE
+154.5
+
+144.5
+
+141
+
+106.5
+
+142
+
+141.5
+
+-
+
+
+K C G College of Technology (Autonomous) Karappakkam Chennai 600096(1311)
+MECHANICAL ENGINEERING
+
+ME
+154.5
+
+122
+
+121.5
+
+-
+
+-
+
+-
+
+-
+
+
+Vivekanandha College of Engineering for Women (Autonomous) Sathinaickenpalayam Elayampalayam Village Kumaramangalam Namakkal District 637205(2620)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+154.5
+
+140
+
+137.5
+
+112.5
+
+153
+
+130
+
+-
+
+
+Tamilnadu College of Engineering Karumathampatti Post Coimbatore District 641659(2721)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+154.5
+
+127
+
+121
+
+120
+
+-
+
+133.5
+
+-
+
+
+Velalar College of Engineering and Technology (Autonomous) Thindal Post Erode District 638012(2723)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+154.5
+
+145.5
+
+137
+
+101.5
+
+113
+
+-
+
+-
+
+
+SNS College of Engineering (Autonomous) Sathy Main Road Kurumbapalayam Post Coimbatore District 641107(2734)
+COMPUTER SCIENCE AND DESIGN
+
+CD
+154.5
+
+146
+
+142
+
+112.5
+
+130
+
+131
+
+-
+
+
+Sri Ramakrishna College of Engineering Sri Saradha Nagar NH-45 Perambalur District 621113(3454)
+CIVIL ENGINEERING
+
+CE
+154.5
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+
+J J College of Engineering and Technology Poolankulathupatti Post Tiruchirappalli District 620009(3807)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+154.5
+
+139
+
+141.5
+
+98
+
+142
+
+-
+
+-
+
+
+Prince Dr. K Vasudevan College of Engineering and Technology Medavakkam-Mambakkam Road Ponmar Chennai 600127(1442)
+Computer Science and Engineering (Cyber Security)
+
+SC
+154.09
+
+132
+
+145
+
+107.5
+
+98
+
+-
+
+126
+
+
+Annai Mira College of Engineering and Technology Arcot Road Arappakkam Village Walaja Taulk Ranipet District 632 517(1137)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+154
+
+128.5
+
+136.5
+
+106.5
+
+129.5
+
+118.5
+
+-
+
+
+Loyola Institute of Technology Mevaloorkuppam B Village Palanchoor Nazarethpet Post Chennai 600123(1225)
+INFORMATION TECHNOLOGY
+
+IT
+154
+
+142
+
+136.5
+
+114.5
+
+147.5
+
+-
+
+-
+
+
+Meenakshi College of Engineering Vembuliamman Koil Street K K Nagar (West) Chennai 600078(1509)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+154
+
+138
+
+140.5
+
+110.5
+
+134.5
+
+102.5
+
+-
+
+
+V S B Engineering College(Autonomous) Kovai Road Karur District 639111(2622)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+154
+
+144
+
+127.5
+
+90
+
+121
+
+112.5
+
+-
+
+
+Bannari Amman Institute of Technology (Autonomous) Sathyamanagalam Erode District 638401(2702)
+AGRICULTURAL ENGINEERING
+
+AG
+154
+
+146.5
+
+143
+
+143
+
+127.5
+
+130.5
+
+97.5
+
+
+Nehru Institute of Technology (Autonomous) Thirumalayampalayam Post Coimbatore District 641105(2755)
+INFORMATION TECHNOLOGY
+
+IT
+154
+
+142.5
+
+142
+
+121
+
+139.5
+
+119
+
+93.5
+
+
+K Ramakrishnan College of Technology (Autonomous) Kariyamanickam Road Samayapuram Manachanallur Taluk Tiruchirappalli District 621112(3701)
+COMPUTER SCIENCE AND ENGINEERING (ARTIFICIAL INTELLIGENCE AND MACHINE LEARNING)
+
+AM
+154
+
+147
+
+135.5
+
+115.5
+
+148.5
+
+-
+
+-
+
+
+Saranathan College of Engineering Panjappur Tiruchirappalli District 620012(3819)
+ELECTRICAL AND ELECTRONICS ENGINEERING
+
+EE
+154
+
+142
+
+121.5
+
+100
+
+149.5
+
+142
+
+-
+
+
+Francis Xavier Engineering College (Autonomous) Vannarpettai Tirunelveli District 627003(4955)
+COMPUTER SCIENCE AND BUSSINESS SYSTEM
+
+CB
+154
+
+142.5
+
+134
+
+113.5
+
+149
+
+-
+
+-
+
+
+AMRITA College of Engineering and Technology Erachakulam Post Kanyakumari District 629902(4972)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+154
+
+138.5
+
+-
+
+151.5
+
+120.5
+
+-
+
+-
+
+
+Ponjesly College of Engineering Vettornimadam Post Nagercoil Kanyakumari District 629003(4981)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+154
+
+140
+
+113
+
+-
+
+153
+
+-
+
+-
+
+
+Jeppiaar Institute of Technology kunnam Village Sriperumpudur Taulk Kancheepuram District 631604(1140)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+153.5
+
+147
+
+142.5
+
+117
+
+148.5
+
+-
+
+-
+
+
+St. Joseph's Institute of Technology (Autonomous) Jeppiaar Nagar Old Mahabalipuram Road (OMR) Chennai 600119(1149)
+ELECTRICAL AND ELECTRONICS ENGINEERING
+
+EE
+153.5
+
+142
+
+140.5
+
+102.5
+
+144
+
+-
+
+-
+
+
+I F E T College of Engineering (Autonomous) Gangarampalayam Villupuram District 605108(1408)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+153.5
+
+130
+
+143.5
+
+87.5
+
+144.5
+
+-
+
+-
+
+
+SRM Valliammai Engineering College (Autonomous) Kattankulathur Chennai 603203(1422)
+ELECTRONICS AND INSTRUMENTATION ENGINEERING
+
+EI
+153.5
+
+141
+
+144.5
+
+123.5
+
+150.5
+
+-
+
+-
+
+
+Arunai Engineering College Mathur Thiruvannamalai District 606603(1504)
+INFORMATION TECHNOLOGY
+
+IT
+153.5
+
+140
+
+144.5
+
+116
+
+139.5
+
+-
+
+-
+
+
+Rathinam Technical Campus (Autonomous) Pollachi Road Eachanari Coimbatore District 641021(2329)
+BIO TECHNOLOGY
+
+BT
+153.5
+
+140.5
+
+141.5
+
+134
+
+133
+
+-
+
+-
+
+
+Vivekanandha College of Engineering for Women (Autonomous) Sathinaickenpalayam Elayampalayam Village Kumaramangalam Namakkal District 637205(2620)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+153.5
+
+137
+
+135
+
+121
+
+141.5
+
+137.5
+
+-
+
+
+Sri Ramakrishna Institute of Technology (Autonomous) Pachapalayam Coimbatore District 641010(2725)
+ELECTRICAL AND ELECTRONICS ENGINEERING
+
+EE
+153.5
+
+150.5
+
+140.5
+
+112.5
+
+-
+
+-
+
+-
+
+
+Dhanalakshmi Srinivasan College of Engineering (CBE) NH47 Palakkad Main Road Navakkarai Post Near Nandhi Temple Coimbatore District 641105(2743)
+BIO MEDICAL ENGINEERING
+
+BM
+153.5
+
+124.5
+
+133.5
+
+101
+
+-
+
+124
+
+-
+
+
+KIT - Kalaignar Karunanidhi Institute of Technology (Autonomous) Kannampalayam Coimbatore District 641402(2750)
+COMPUTER SCIENCE AND BUSSINESS SYSTEM
+
+CB
+153.5
+
+145
+
+144.5
+
+115
+
+147
+
+131.5
+
+-
+
+
+Nehru Institute of Technology (Autonomous) Thirumalayampalayam Post Coimbatore District 641105(2755)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+153.5
+
+143
+
+142
+
+108
+
+151
+
+89
+
+-
+
+
+University College of Engineering Tiruchirappalli (Bharathidasan Institute of Technology) Tiruchirappalli District 620024(3011)
+ELECTRICAL AND ELECTRONICS ENGINEERING
+
+EE
+153.5
+
+138
+
+136.5
+
+123.5
+
+140.5
+
+112
+
+143.5
+
+
+Mount Zion College of Engineering and Technology Pilivalam Post Pudukkottai District 622507(3908)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+153.5
+
+133
+
+105.5
+
+84.5
+
+141.5
+
+-
+
+-
+
+
+MAR Ephraem College of Engineering & Technology Malankara Hills Elavuvillai Marthandam Kanyakumari District 629171(4928)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+153.5
+
+143
+
+128
+
+-
+
+128
+
+-
+
+-
+
+
+MAR Ephraem College of Engineering & Technology Malankara Hills Elavuvillai Marthandam Kanyakumari District 629171(4928)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+153.5
+
+142.5
+
+96
+
+-
+
+137.5
+
+-
+
+-
+
+
+Jerusalem College of Engineering (Autonomous) Narayanapuram Pallikaranai Chennai 600 100(1307)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+153
+
+142.5
+
+144.5
+
+119.5
+
+145.5
+
+-
+
+-
+
+
+Sri Sai Ram Enginering College (Autonomous) West Tambaram Chennai 600044(1419)
+CIVIL ENGINEERING
+
+CE
+153
+
+143.5
+
+137.5
+
+128.5
+
+136
+
+-
+
+-
+
+
+Sona College of Technology (Autonomous) Suramangalam Post Salem District 636005(2618)
+Mechatronics Engineering
+
+MZ
+153
+
+144.5
+
+134.5
+
+98
+
+141.5
+
+-
+
+-
+
+
+Mahendra Institute of Technology (Autonomous) Mahendhirapuri Mallasamudram Namakkal District 637503(2632)
+INFORMATION TECHNOLOGY
+
+IT
+153
+
+117
+
+141.5
+
+140
+
+-
+
+141.5
+
+-
+
+
+Excel Engineering College (Autonomous) NH-544 Salem Main Road Pallakapalayam Sankari West Post Komarapalayam Taluk Namakkal District - 637303(2634)
+INFORMATION TECHNOLOGY
+
+IT
+153
+
+110.5
+
+127
+
+91
+
+100.5
+
+126
+
+-
+
+
+Government College of Engineering (Formerly Institute of Road and Transport Technology) Vasavi College Post Erode District 638316(2709)
+CIVIL ENGINEERING
+
+CE
+153
+
+145.5
+
+145
+
+135
+
+151
+
+139
+
+-
+
+
+Kongu Engineering College (Autonomous) Perundurai Erode District 638052(2711)
+CIVIL ENGINEERING
+
+CE
+153
+
+143
+
+126.5
+
+101
+
+135.5
+
+-
+
+-
+
+
+Dhanalakshmi Srinivasan Engineering College (Autonomous) Thuraiyur Road Perambalur District 621212(3805)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+153
+
+139
+
+131.5
+
+113.5
+
+145
+
+-
+
+-
+
+
+E G S Pillay Engineering College (Autonomous) Nagapattinam District 611002(3806)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+153
+
+141
+
+126.5
+
+92.5
+
+152.5
+
+-
+
+-
+
+
+E G S Pillay Engineering College (Autonomous) Nagapattinam District 611002(3806)
+INFORMATION TECHNOLOGY
+
+IT
+153
+
+135
+
+128.5
+
+101.5
+
+140.5
+
+-
+
+-
+
+
+Dr. Sivanthi Aditanar College of Engineering Tiruchendur Thoothukudi District 628215(4954)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+153
+
+142.5
+
+145
+
+112.5
+
+142
+
+-
+
+-
+
+
+SSM Institute of Engineering and Technology Kuttathupatti Village Sindalaigundu Post Dindigul District 624002(5530)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+153
+
+141.5
+
+128.5
+
+94
+
+140.5
+
+104
+
+132.5
+
+
+S A Engineering College (Autonomous) Thiruverkadu Chennai 600077(1114)
+Computer Science and Engineering (Cyber Security)
+
+SC
+152.67
+
+142.5
+
+147
+
+115
+
+138
+
+-
+
+-
+
+
+University College of Engineering Villupuram Kakuppam Villupuram District 605103(1013)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+152.5
+
+135.5
+
+146.5
+
+130.5
+
+128
+
+-
+
+-
+
+
+S A Engineering College (Autonomous) Thiruverkadu Chennai 600077(1114)
+COMPUTER SCIENCE AND ENGINEERING (ARTIFICIAL INTELLIGENCE AND MACHINE LEARNING)
+
+AM
+152.5
+
+142.5
+
+144
+
+116
+
+149.5
+
+-
+
+-
+
+
+Saveetha Engineering College (Autonomous) Thandalam Sriperumpudur Taluk Kancheepuram District 602105(1216)
+CHEMICAL ENGINEERING
+
+CH
+152.5
+
+144.5
+
+141
+
+119.5
+
+142
+
+-
+
+-
+
+
+Saveetha Engineering College (Autonomous) Thandalam Sriperumpudur Taluk Kancheepuram District 602105(1216)
+MECHANICAL ENGINEERING
+
+ME
+152.5
+
+142
+
+131
+
+105
+
+150
+
+-
+
+-
+
+
+Sree Sastha Institute of Engineering and Technology Chembarambakkam Chennai 600103(1217)
+BIO MEDICAL ENGINEERING
+
+BM
+152.5
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+
+P T Lee Chengalvaraya Naicker College of Engineering and Technology Oovery Veliyur Post Kancheepuram District 631 502(1226)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+152.5
+
+105.5
+
+143.5
+
+112
+
+-
+
+85
+
+-
+
+
+Jerusalem College of Engineering (Autonomous) Narayanapuram Pallikaranai Chennai 600 100(1307)
+COMPUTER SCIENCE AND ENGINEERING (ARTIFICIAL INTELLIGENCE AND MACHINE LEARNING)
+
+AM
+152.5
+
+140.5
+
+142
+
+125
+
+143
+
+122.5
+
+-
+
+
+Misrimal Navajee Munoth Jain Engineering College Rajiv Gandhi Salai (OMR) Thorappakkam Chennai 600096(1310)
+COMPUTER SCIENCE AND BUSSINESS SYSTEM
+
+CB
+152.5
+
+135
+
+136
+
+106.5
+
+111.5
+
+-
+
+-
+
+
+C Abdul Hakeem College of Engineering and Technology Melvisharam Ranipet District 632509(1505)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+152.5
+
+130.5
+
+126
+
+106.5
+
+148.5
+
+-
+
+-
+
+
+Nehru Institute of Engineering and Technology Thirumalayampalayam Post Coimbatore District 641105(2729)
+AERONAUTICAL ENGINEERING
+
+AE
+152.5
+
+125
+
+130.5
+
+121
+
+149
+
+137
+
+-
+
+
+C K College of Engineering and Technology Chellangkuppam Cuddalore District 607003(3425)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+152.5
+
+125
+
+140
+
+131
+
+147.35
+
+85
+
+-
+
+
+SRM TRP Engineering College Irungalur Manachanallur Taluk Tiruchirappalli District 621105(3795)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+152.5
+
+143.5
+
+134.5
+
+100
+
+144.5
+
+115.5
+
+-
+
+
+Jeppiaar Institute of Technology kunnam Village Sriperumpudur Taulk Kancheepuram District 631604(1140)
+INFORMATION TECHNOLOGY
+
+IT
+152
+
+145.5
+
+145
+
+106
+
+122.5
+
+-
+
+-
+
+
+Loyola Institute of Technology Mevaloorkuppam B Village Palanchoor Nazarethpet Post Chennai 600123(1225)
+Computer Science and Engineering (Cyber Security)
+
+SC
+152
+
+135.5
+
+134
+
+111
+
+150
+
+106
+
+-
+
+
+Velammal Institute of Technology Chennai-Kolkatta Highway Panchetti Village Ponneri Taluk Thiruvallur District 601204(1237)
+INFORMATION TECHNOLOGY
+
+IT
+152
+
+143
+
+141
+
+113
+
+138.5
+
+92
+
+-
+
+
+Meenakshi College of Engineering Vembuliamman Koil Street K K Nagar (West) Chennai 600078(1509)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+152
+
+131
+
+126.5
+
+116
+
+134.5
+
+-
+
+128.5
+
+
+Adhiyamaan College of Engineering (Autonomous) Hosur Krishnagiri District 635109(2601)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+152
+
+141
+
+135.5
+
+129
+
+142
+
+-
+
+-
+
+
+Adhiyamaan College of Engineering (Autonomous) Hosur Krishnagiri District 635109(2601)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+152
+
+135.5
+
+138
+
+105.5
+
+132
+
+-
+
+-
+
+
+Er. Perumal Manimekalai College of Engineering (Autonomous) Near Koneripalli Hosur Krishnagiri District 635117(2621)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+152
+
+128.32
+
+141
+
+114.5
+
+113
+
+-
+
+-
+
+
+Sree Sakthi Engineering College Bettathapuram Bilichi Village Karamadai Coimbatore District 641104(2673)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+152
+
+140
+
+116
+
+124
+
+112
+
+103
+
+130.5
+
+
+Hindusthan College of Engineering and Technology (Autonomous) Othakkalmandapam Post Coimbatore District 641032(2708)
+AERONAUTICAL ENGINEERING
+
+AE
+152
+
+130.5
+
+126.5
+
+118
+
+139.5
+
+-
+
+-
+
+
+Hindusthan College of Engineering and Technology (Autonomous) Othakkalmandapam Post Coimbatore District 641032(2708)
+ELECTRICAL AND ELECTRONICS ENGINEERING
+
+EE
+152
+
+142
+
+132
+
+115
+
+138.5
+
+-
+
+-
+
+
+Hindusthan College of Engineering and Technology (Autonomous) Othakkalmandapam Post Coimbatore District 641032(2708)
+ELECTRONICS AND INSTRUMENTATION ENGINEERING
+
+EI
+152
+
+137.5
+
+127
+
+116.5
+
+142
+
+-
+
+-
+
+
+Karpagam College of Engineering (Autonomous) Othakkalmandapam Coimbatore District 641032(2710)
+MECHANICAL ENGINEERING
+
+ME
+152
+
+141
+
+133.5
+
+109.5
+
+150
+
+-
+
+-
+
+
+Nandha Engineering College (Autonomous) Pitchandampalayam Post Erode District 638052(2715)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+152
+
+140
+
+135
+
+95
+
+90
+
+108.5
+
+-
+
+
+Dr. N G P Institute of Technology (Autonomous) Kalapatti Road Coimbatore District 641035(2736)
+ELECTRICAL AND ELECTRONICS ENGINEERING
+
+EE
+152
+
+143.5
+
+131
+
+95.5
+
+130
+
+-
+
+-
+
+
+A V C College of Engineering Mannampandal Post MayiladuthuraiDistrict 609305(3801)
+INFORMATION TECHNOLOGY
+
+IT
+152
+
+139
+
+134
+
+104
+
+128
+
+-
+
+152
+
+
+Velammal College of Engineering and Technology (Autonomous) Madurai District 625009(5986)
+MECHANICAL ENGINEERING
+
+ME
+152
+
+142.5
+
+111
+
+129.5
+
+113.5
+
+-
+
+-
+
+
+Sri Venkateswara College of Engineering and Technology Thirupachur Thiruvallur District 631203(1116)
+INFORMATION TECHNOLOGY
+
+IT
+151.5
+
+143
+
+134.5
+
+133
+
+-
+
+-
+
+-
+
+
+D M I College of Engineering Palanchoor Nazrethpet Chennai 602103(1202)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+151.5
+
+139.5
+
+116
+
+106.5
+
+140.5
+
+-
+
+-
+
+
+Sri Sai Ram Enginering College (Autonomous) West Tambaram Chennai 600044(1419)
+MECHANICAL AND AUTOMATION ENGINEERING
+
+MU
+151.5
+
+142.5
+
+130
+
+104
+
+-
+
+-
+
+-
+
+
+K S Rangasamy College of Technology (Autonomous) Tiruchengode Namakkal District 637215(2607)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+151.5
+
+141
+
+137
+
+99
+
+126
+
+110
+
+-
+
+
+Vivekanandha College of Engineering for Women (Autonomous) Sathinaickenpalayam Elayampalayam Village Kumaramangalam Namakkal District 637205(2620)
+Computer Science and Technology
+
+TS
+151.5
+
+139.5
+
+141.5
+
+111.5
+
+-
+
+120.5
+
+-
+
+
+Nehru Institute of Engineering and Technology Thirumalayampalayam Post Coimbatore District 641105(2729)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+151.5
+
+138.5
+
+138
+
+93
+
+134
+
+94.5
+
+-
+
+
+P A College of Engineering and Technology (Autonomous) Palladam Road Pollachi Coimbatore District 642002(2741)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+151.5
+
+136
+
+123.5
+
+95.5
+
+111.5
+
+130.5
+
+-
+
+
+University College of Engineering Ariyalur Kathankudikadu Village Thelur Post Ariyalur District 621704(3016)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+151.5
+
+132
+
+139.5
+
+126
+
+140
+
+120
+
+-
+
+
+Government College of Engineering Srirangam Sethurappatti Tiruchirappalli District 620012(3465)
+MECHANICAL ENGINEERING
+
+ME
+151.5
+
+138.5
+
+129
+
+116
+
+138.5
+
+103.5
+
+136
+
+
+Rohini College of Engineering & Technology Anjugramam-Kanyakumari Main Road Palkulam Variyoor Post Kanyakumari District 629401(4670)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+151.5
+
+142.5
+
+112.5
+
+116
+
+143.5
+
+-
+
+-
+
+
+Mangayarkarasi College of Engineering First Street Mangayarkarasi Nagar Paravai Madurai District 625402(5536)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+151.5
+
+119.5
+
+103
+
+119.5
+
+129.5
+
+124
+
+-
+
+
+Syed Ammal Engineering College Achuthan Vayal Post Ramanathapuram District 623502(5921)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+151.5
+
+119
+
+112
+
+110.5
+
+135.5
+
+-
+
+-
+
+
+Prathyusha Engineering college (Autonomous) Aranvoyalkuppam Thiruvallur District 602025(1110)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+151
+
+133
+
+137.5
+
+108
+
+136
+
+96
+
+-
+
+
+Jerusalem College of Engineering (Autonomous) Narayanapuram Pallikaranai Chennai 600 100(1307)
+COMPUTER SCIENCE AND BUSSINESS SYSTEM
+
+CB
+151
+
+141.5
+
+141
+
+127.5
+
+142
+
+-
+
+-
+
+
+Mailam Engineering College Mailam Villupuram District 604304(1412)
+INFORMATION TECHNOLOGY
+
+IT
+151
+
+129.5
+
+142.5
+
+129
+
+141.5
+
+133
+
+-
+
+
+Rathinam Technical Campus (Autonomous) Pollachi Road Eachanari Coimbatore District 641021(2329)
+BIO MEDICAL ENGINEERING
+
+BM
+151
+
+142
+
+141
+
+145
+
+-
+
+93.5
+
+-
+
+
+Mahendra Engineering College (Autonomous) Mahendhirapuri Mallasamudram Namakkal District 637503(2609)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+151
+
+139
+
+139
+
+127.5
+
+127.5
+
+126
+
+-
+
+
+Paavai Engineering College (Autonomous) NH-7 Pachal Post Namakkal District 637018(2611)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+151
+
+131.5
+
+138
+
+114
+
+137.5
+
+103.5
+
+150.5
+
+
+Akshaya College of Engineering and Technology Kinathukadavu Coimbatore District 642109(2763)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+151
+
+132.5
+
+134
+
+120.5
+
+131.5
+
+107.5
+
+-
+
+
+Dhanalakshmi Srinivasan Engineering College (Autonomous) Thuraiyur Road Perambalur District 621212(3805)
+INFORMATION TECHNOLOGY
+
+IT
+151
+
+140.5
+
+139.5
+
+114.5
+
+150.5
+
+116
+
+-
+
+
+P S R Engineering College (Autonomous) Appayanaickenpatti Sevalpatty Virudhunagar District 626140(4965)
+INFORMATION TECHNOLOGY
+
+IT
+151
+
+144
+
+138
+
+127
+
+142.5
+
+-
+
+-
+
+
+Einstein College of Engineering Seethaparpanallur Tirunelveli District 627012(4980)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+151
+
+138.5
+
+101
+
+113
+
+143.5
+
+98
+
+-
+
+
+SSM Institute of Engineering and Technology Kuttathupatti Village Sindalaigundu Post Dindigul District 624002(5530)
+INFORMATION TECHNOLOGY
+
+IT
+151
+
+141
+
+116
+
+-
+
+143.5
+
+-
+
+-
+
+
+K L N College of Engineering (Autonomous) Pottapalayam Sivagangai District 630611(5904)
+Computer Science and Engineering (Internet of Things)
+
+CI
+151
+
+135.5
+
+95
+
+-
+
+131.5
+
+-
+
+-
+
+
+S A Engineering College (Autonomous) Thiruverkadu Chennai 600077(1114)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+150.5
+
+137
+
+135.5
+
+108.5
+
+135
+
+-
+
+-
+
+
+Velammal Engineering College (Autonomous) Ambattur-Redhills Road Chennai 600066(1120)
+ELECTRICAL AND ELECTRONICS ENGINEERING
+
+EE
+150.5
+
+143.5
+
+142
+
+104
+
+150
+
+-
+
+-
+
+
+K S R Institute for Engineering and Technology (Autonomous) Thokkavadi Namakkal District 637215(2328)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+150.5
+
+137
+
+137.5
+
+120.5
+
+125
+
+-
+
+-
+
+
+K S R Institute for Engineering and Technology (Autonomous) Thokkavadi Namakkal District 637215(2328)
+Computer Science and Engineering (Cyber Security)
+
+SC
+150.5
+
+136
+
+134
+
+112
+
+110.5
+
+-
+
+-
+
+
+Builders Engineering college Nathakadaiyur Erode Road Palayakottai Village Kangeyam Tiruppur District 638108(2656)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+150.5
+
+133
+
+131.5
+
+93
+
+-
+
+-
+
+-
+
+
+SNS College of Technology (Autonomous) Kalappatti Post Coimbatore District 641035(2726)
+Mechatronics Engineering
+
+MZ
+150.5
+
+133.5
+
+131
+
+-
+
+136.5
+
+-
+
+-
+
+
+Hindusthan Institute of Technology (Autonomous) Othakkalmandapam Coimbatore District 641032(2740)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+150.5
+
+145.5
+
+138
+
+103.5
+
+143.5
+
+131.5
+
+-
+
+
+Kongunadu College of Engineering and Technology (Autonomous) Tholurpatti Thottiyam Tiruchirappalli District 621215(3826)
+ELECTRICAL AND ELECTRONICS ENGINEERING
+
+EE
+150.5
+
+145
+
+141.5
+
+113
+
+133.5
+
+-
+
+104.5
+
+
+Grace College of Engineering Chandy Nagar Mullakkadu Thoothukudi District 628005(4931)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+150.5
+
+129
+
+123.5
+
+132.5
+
+144.5
+
+-
+
+-
+
+
+Kamaraj College of Engineering and Technology (Autonomous) Virudhunagar District 626001(4959)
+BIO TECHNOLOGY
+
+BT
+150.5
+
+143
+
+124
+
+113
+
+-
+
+-
+
+-
+
+
+National Engineering College (Autonomous) Kovilpatti Thoothukudi District 628503(4962)
+CIVIL ENGINEERING
+
+CE
+150.5
+
+123.5
+
+117
+
+112.5
+
+-
+
+-
+
+-
+
+
+SRM Madurai College for Engineering and Technology (Formely Madurai Institute of Engineering and Technology), Pottapalayam Village Manamadurai Taluk Sivagangai District 630611(5842)
+Computer Science and Engineering (Cyber Security)
+
+SC
+150.5
+
+142
+
+121.5
+
+111.5
+
+148.5
+
+-
+
+-
+
+
+Easwari Engineering College (Autonomous) Ramapuram Chennai 600089(1304)
+CIVIL ENGINEERING
+
+CE
+150
+
+130.5
+
+129
+
+116.5
+
+129
+
+-
+
+-
+
+
+K C G College of Technology (Autonomous) Karappakkam Chennai 600096(1311)
+FASHION TECHNOLOGY
+
+FT
+150
+
+115
+
+109
+
+-
+
+104.5
+
+-
+
+-
+
+
+St. Joseph's College of Engineering (Autonomous) Old Mahabalipuram Road (OMR) Chennai 600 119(1317)
+CHEMICAL ENGINEERING
+
+CH
+150
+
+130
+
+127
+
+120.5
+
+114.5
+
+-
+
+-
+
+
+Tagore Engineering College Rathnamangalam Vandalur Post Chennai 600048(1420)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+150
+
+123
+
+121
+
+110
+
+135
+
+-
+
+-
+
+
+Tagore Engineering College Rathnamangalam Vandalur Post Chennai 600048(1420)
+INFORMATION TECHNOLOGY
+
+IT
+150
+
+129
+
+116.5
+
+119
+
+144
+
+-
+
+-
+
+
+K S R College of Engineering (Autonomous) Tiruchengode Namakkal District 637215(2613)
+INFORMATION TECHNOLOGY
+
+IT
+150
+
+142
+
+141.5
+
+112
+
+128.5
+
+-
+
+-
+
+
+V S B Engineering College(Autonomous) Kovai Road Karur District 639111(2622)
+COMPUTER SCIENCE AND ENGINEERING (ARTIFICIAL INTELLIGENCE AND MACHINE LEARNING)
+
+AM
+150
+
+138
+
+135
+
+-
+
+115
+
+-
+
+-
+
+
+Dr. Mahalingam College of Engineering and Technology (Autonomous) Mackinaickenpatti Post Pollachi Taluk Coimbatore District 642003(2706)
+MECHANICAL ENGINEERING
+
+ME
+150
+
+142
+
+129
+
+94
+
+143
+
+100.5
+
+-
+
+
+Government College of Engineering Gandarvakottai Road Sengipatti Thanjavur District 613402(3464)
+ELECTRICAL AND ELECTRONICS ENGINEERING
+
+EE
+150
+
+139
+
+140
+
+123
+
+139.5
+
+127
+
+116
+
+
+M.A.M. College of Engineering and Technology Trichy-Chennai Trunk Road Siruganur Tiruchirappalli District 621105(3829)
+INFORMATION TECHNOLOGY
+
+IT
+150
+
+120
+
+119
+
+128.5
+
+146
+
+111
+
+-
+
+
+CARE College of Engineering Thayanoor Village Kuttappatti Srirangam Taluk Tiruchirappalli District 620009(3841)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+150
+
+138
+
+132
+
+119
+
+143
+
+-
+
+-
+
+
+Dr. Sivanthi Aditanar College of Engineering Tiruchendur Thoothukudi District 628215(4954)
+ELECTRICAL AND ELECTRONICS ENGINEERING
+
+EE
+150
+
+107.5
+
+108.5
+
+117.5
+
+-
+
+-
+
+-
+
+
+N P R College of Engineering and Technology (Autonomous) Natham Dindigul District 624401(5832)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+150
+
+140.5
+
+108
+
+117.5
+
+145
+
+103.5
+
+-
+
+
+Nadar Saraswathi College of Engineering and Technology Vadupudupatti Annanji Post Theni District 625531(5865)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+150
+
+134.5
+
+129.5
+
+132.5
+
+-
+
+-
+
+-
+
+
+University College of Engineering Kancheepuram Ponnerikarai Campus NH4 Chennai-Bangalore Highway Karaipettai Village & Post Kancheepuram District 631552(1026)
+ELECTRICAL AND ELECTRONICS ENGINEERING
+
+EE
+149.5
+
+120.5
+
+130.5
+
+127.5
+
+-
+
+-
+
+-
+
+
+Jerusalem College of Engineering (Autonomous) Narayanapuram Pallikaranai Chennai 600 100(1307)
+BIO MEDICAL ENGINEERING
+
+BM
+149.5
+
+113
+
+101.5
+
+119.5
+
+133
+
+106
+
+-
+
+
+Jerusalem College of Engineering (Autonomous) Narayanapuram Pallikaranai Chennai 600 100(1307)
+Computer Science and Engineering (Cyber Security)
+
+SC
+149.5
+
+140
+
+141.5
+
+122.5
+
+-
+
+-
+
+-
+
+
+K C G College of Technology (Autonomous) Karappakkam Chennai 600096(1311)
+ELECTRICAL AND ELECTRONICS ENGINEERING
+
+EE
+149.5
+
+145.5
+
+140.5
+
+115
+
+146.5
+
+-
+
+-
+
+
+Agni College of Technology Old Mahabalipuram Road (OMR) Thalambur Village Chengalpattu District 603103(1316)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+149.5
+
+132.5
+
+133
+
+129
+
+118.5
+
+-
+
+-
+
+
+Sri Sai Ram Institute of Technology (Autonomous) West Tambaram Chennai 600044(1324)
+MECHANICAL ENGINEERING
+
+ME
+149.5
+
+140.5
+
+132.5
+
+97
+
+137
+
+-
+
+-
+
+
+Sri Venkateswaraa College of Technology Sirukulathur Vadakkal Village Pondur Post Sriperumbudur Taluk Kancheepuram District 602105(1413)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+149.5
+
+123.5
+
+124.5
+
+101.5
+
+117
+
+-
+
+-
+
+
+Prince Shri Venkateshwara Padmavathy Engineering College (Autonomous) Ponmar Chennai 600048(1414)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+149.5
+
+129
+
+124.5
+
+103.5
+
+128
+
+-
+
+-
+
+
+SRM Valliammai Engineering College (Autonomous) Kattankulathur Chennai 603203(1422)
+MECHANICAL ENGINEERING
+
+ME
+149.5
+
+138.5
+
+131
+
+108.5
+
+148
+
+-
+
+-
+
+
+K S R College of Engineering (Autonomous) Tiruchengode Namakkal District 637215(2613)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+149.5
+
+138
+
+135
+
+90.5
+
+134
+
+-
+
+-
+
+
+Chettinad College of Engineering and Technology NH-67 Trichy Main Road Puliyur C F Karur District 639114(2630)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+149.5
+
+134.5
+
+135
+
+93
+
+113
+
+129.5
+
+-
+
+
+Vivekanandha College of Technology for Women Sathinaickenpalayam Elayampalayam Village Kumaramangalam Namakkal District 637205(2661)
+INFORMATION TECHNOLOGY
+
+IT
+149.5
+
+144.5
+
+140.5
+
+109
+
+119.5
+
+134
+
+-
+
+
+Velalar College of Engineering and Technology (Autonomous) Thindal Post Erode District 638012(2723)
+ELECTRICAL AND ELECTRONICS ENGINEERING
+
+EE
+149.5
+
+138.5
+
+124
+
+110
+
+-
+
+102.5
+
+-
+
+
+P A College of Engineering and Technology (Autonomous) Palladam Road Pollachi Coimbatore District 642002(2741)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+149.5
+
+140.5
+
+132
+
+92
+
+128.5
+
+144.5
+
+-
+
+
+University College of Engineering Thirukkuvalai Nagappattinam District 610204(3018)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+149.5
+
+131
+
+133.5
+
+118
+
+126.5
+
+-
+
+-
+
+
+Arunachala College of Engineering for Women Thanka Gardens Manavilai Vellichanthai Nagercoil Kanyakumari District 629203(4944)
+INFORMATION TECHNOLOGY
+
+IT
+149.5
+
+137
+
+92
+
+103
+
+146
+
+-
+
+-
+
+
+Mohamed Sathak Engineering College Kilakarai Ramanathapuram District 623806(5907)
+INFORMATION TECHNOLOGY
+
+IT
+149.5
+
+118.5
+
+97
+
+93.5
+
+146.5
+
+-
+
+-
+
+
+Prathyusha Engineering college (Autonomous) Aranvoyalkuppam Thiruvallur District 602025(1110)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+149
+
+136
+
+129
+
+114.5
+
+135
+
+-
+
+-
+
+
+G R T Institute of Engineering and Technology GRT Mahalakshmi Nagar Chennai-Tirupathi Highway Tiruttani Taluk Thiruvallur District 631209(1238)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+149
+
+122
+
+129
+
+96.5
+
+-
+
+98.5
+
+-
+
+
+Agni College of Technology Old Mahabalipuram Road (OMR) Thalambur Village Chengalpattu District 603103(1316)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+149
+
+129
+
+123.5
+
+104.5
+
+132.5
+
+-
+
+134.5
+
+
+Karpaga Vinayaga College of Engineering and Technology Palayanoor Post Maduranthagam Taluk Chengalpattu District 603308(1409)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+149
+
+131.5
+
+135
+
+120.5
+
+147.5
+
+-
+
+-
+
+
+Meenakshi College of Engineering Vembuliamman Koil Street K K Nagar (West) Chennai 600078(1509)
+COMPUTER SCIENCE AND ENGINEERING (ARTIFICIAL INTELLIGENCE AND MACHINE LEARNING)
+
+AM
+149
+
+131.5
+
+135
+
+108.5
+
+134.5
+
+-
+
+-
+
+
+Thanthai Periyar Government Institute of Technology Bagayam Vellore District 632002(1516)
+CIVIL ENGINEERING
+
+CE
+149
+
+124.5
+
+136.5
+
+118
+
+128
+
+-
+
+-
+
+
+K S R Institute for Engineering and Technology (Autonomous) Thokkavadi Namakkal District 637215(2328)
+INFORMATION TECHNOLOGY
+
+IT
+149
+
+138.5
+
+140.5
+
+111
+
+137.5
+
+143.5
+
+-
+
+
+Hindusthan College of Engineering and Technology (Autonomous) Othakkalmandapam Post Coimbatore District 641032(2708)
+BIO MEDICAL ENGINEERING
+
+BM
+149
+
+132.5
+
+129
+
+123.5
+
+-
+
+117.5
+
+-
+
+
+Nandha Engineering College (Autonomous) Pitchandampalayam Post Erode District 638052(2715)
+INFORMATION TECHNOLOGY
+
+IT
+149
+
+139
+
+134.5
+
+101.5
+
+134.5
+
+117
+
+-
+
+
+Velalar College of Engineering and Technology (Autonomous) Thindal Post Erode District 638012(2723)
+COMPUTER SCIENCE AND ENGINEERING (ARTIFICIAL INTELLIGENCE AND MACHINE LEARNING)
+
+AM
+149
+
+142.5
+
+140.5
+
+-
+
+141.5
+
+-
+
+-
+
+
+K Ramakrishnan College of Technology (Autonomous) Kariyamanickam Road Samayapuram Manachanallur Taluk Tiruchirappalli District 621112(3701)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+149
+
+142
+
+129.5
+
+92
+
+142.5
+
+-
+
+-
+
+
+Anjalai Ammal Mahalingam Engineering College Kovilvenni Thiruvarur District 614403(3803)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+149
+
+142
+
+118
+
+95.5
+
+130
+
+-
+
+-
+
+
+Renganayagi Varatharaj College of Engineering Salvarpatti Sivakasi Virudhunagar District 626128(4676)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+149
+
+114.5
+
+102
+
+130.5
+
+-
+
+-
+
+-
+
+
+Ramco Institute of Technology North venganallur Village Krishnapuram Panchayat Rajapalayam Virudhunagar District 626117(4678)
+COMPUTER SCIENCE AND BUSSINESS SYSTEM
+
+CB
+149
+
+144
+
+138
+
+125.5
+
+138
+
+-
+
+-
+
+
+Karaikudi Institute of Technology and Karaikudi Institute of Management KIT & KIM Technical Campus Keeranipatti Thalakkuvur Karaikudi Sivagangai District 630307(5533)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+149
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+
+N P R College of Engineering and Technology (Autonomous) Natham Dindigul District 624401(5832)
+INFORMATION TECHNOLOGY
+
+IT
+149
+
+139.5
+
+122.5
+
+122
+
+137
+
+-
+
+-
+
+
+C Abdul Hakeem College of Engineering and Technology Melvisharam Ranipet District 632509(1505)
+INFORMATION TECHNOLOGY
+
+IT
+148.5
+
+129
+
+135
+
+118.5
+
+144
+
+-
+
+-
+
+
+V S B College of Engineering Technical Campus Ealur Pirivu Solavampalayam Post Coimbatore District 642109(2357)
+INFORMATION TECHNOLOGY
+
+IT
+148.5
+
+132.19
+
+127.5
+
+92
+
+110.5
+
+-
+
+-
+
+
+Coimbatore Institute of Engineering and Technolgoy (Autonomous) Narasipuram Post Coimbatore District 641109(2704)
+ELECTRICAL AND ELECTRONICS ENGINEERING
+
+EE
+148.5
+
+143
+
+137
+
+112
+
+129.5
+
+-
+
+-
+
+
+United Institute of Technology Gadalore Village Perianaickenpalayam Coimbatore District 641020(2761)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+148.5
+
+106.5
+
+115.5
+
+101.5
+
+137.5
+
+-
+
+-
+
+
+Star Lion College of Engineering and Technology Manankorai Main Road Manankorai Village Thanjavur District 614206(3766)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+148.5
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+
+M R K Institute of Technology Nattarmangalam Village Kattumannarkoil Cuddalore District 608306(3843)
+INFORMATION TECHNOLOGY
+
+IT
+148.5
+
+113
+
+138
+
+125
+
+120
+
+-
+
+-
+
+
+AAA College of Engineering and Technology Kamarajar Educational Road Amathur Village Sivakasi Virudhunagar District 626005(4680)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+148.5
+
+139
+
+129.5
+
+110.5
+
+136.5
+
+-
+
+-
+
+
+Sethu Institute of Technology (Autonomous) Kariapatti Post Virudhunagar District 626115(4917)
+INFORMATION TECHNOLOGY
+
+IT
+148.5
+
+142
+
+125
+
+137
+
+147
+
+122.5
+
+-
+
+
+Unnamalai Institute of Technology Ayyaneri Kovilpatti Thoothukudi District 628502(4941)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+148.5
+
+120
+
+112
+
+107
+
+-
+
+136.5
+
+-
+
+
+Mepco Schlenk Engineering College (Autonomous) Sivakasi Virudhunagar District 626005(4960)
+BIO MEDICAL ENGINEERING
+
+BM
+148.5
+
+132.5
+
+111.5
+
+124.5
+
+-
+
+-
+
+-
+
+
+Ponjesly College of Engineering Vettornimadam Post Nagercoil Kanyakumari District 629003(4981)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+148.5
+
+141
+
+91
+
+-
+
+146.5
+
+108.5
+
+-
+
+
+Adhi College of Engineering and Technology Pazhayaseevaram Madura Sankarapuram Village Kancheepuram District 631605(1233)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+148
+
+121.5
+
+127
+
+110
+
+-
+
+-
+
+-
+
+
+Velammal Institute of Technology Chennai-Kolkatta Highway Panchetti Village Ponneri Taluk Thiruvallur District 601204(1237)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+148
+
+141.5
+
+133.5
+
+105.5
+
+140.5
+
+-
+
+-
+
+
+Adhiparasakthi Engineering College Melmaruvathur Chengalpattu District 603319(1401)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+148
+
+128.5
+
+134.5
+
+110
+
+123.5
+
+-
+
+-
+
+
+Sri Venkateswaraa College of Technology Sirukulathur Vadakkal Village Pondur Post Sriperumbudur Taluk Kancheepuram District 602105(1413)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+148
+
+117
+
+115.5
+
+103
+
+119.5
+
+-
+
+-
+
+
+C Abdul Hakeem College of Engineering and Technology Melvisharam Ranipet District 632509(1505)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+148
+
+129
+
+129
+
+108.5
+
+153.5
+
+-
+
+-
+
+
+Thanthai Periyar Government Institute of Technology Bagayam Vellore District 632002(1516)
+MECHANICAL ENGINEERING
+
+ME
+148
+
+124.5
+
+134.5
+
+123
+
+124.5
+
+102.5
+
+-
+
+
+Paavai Engineering College (Autonomous) NH-7 Pachal Post Namakkal District 637018(2611)
+INFORMATION TECHNOLOGY
+
+IT
+148
+
+133
+
+126.5
+
+93
+
+136.5
+
+126.5
+
+113
+
+
+Excel Engineering College (Autonomous) NH-544 Salem Main Road Pallakapalayam Sankari West Post Komarapalayam Taluk Namakkal District - 637303(2634)
+BIO MEDICAL ENGINEERING
+
+BM
+148
+
+107
+
+94.5
+
+97
+
+130.5
+
+135
+
+-
+
+
+Erode Sengunthar Engineering College (Autonomous) Thudupathi Post Erode District 638057(2707)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+148
+
+136.5
+
+120
+
+88.5
+
+-
+
+131.5
+
+-
+
+
+Nandha Engineering College (Autonomous) Pitchandampalayam Post Erode District 638052(2715)
+Computer Science and Engineering (Cyber Security)
+
+SC
+148
+
+141.5
+
+134
+
+99
+
+124
+
+106.5
+
+-
+
+
+Velalar College of Engineering and Technology (Autonomous) Thindal Post Erode District 638012(2723)
+MEDICAL ELECTRONICS ENGINEERING
+
+MD
+148
+
+135
+
+121.5
+
+104
+
+-
+
+124.5
+
+-
+
+
+SNS College of Technology (Autonomous) Kalappatti Post Coimbatore District 641035(2726)
+ELECTRICAL AND ELECTRONICS ENGINEERING
+
+EE
+148
+
+143.5
+
+131.5
+
+-
+
+-
+
+-
+
+-
+
+
+Dhanalakshmi Srinivasan College of Engineering (CBE) NH47 Palakkad Main Road Navakkarai Post Near Nandhi Temple Coimbatore District 641105(2743)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+148
+
+139
+
+131.5
+
+96
+
+140.5
+
+100.5
+
+101.5
+
+
+Jansons Institute of Technology Karumathampatty Somaur Coimbatore District 641659(2762)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+148
+
+141
+
+97.5
+
+-
+
+106.5
+
+119.5
+
+-
+
+
+R V S Technical Campus-Coimbatore Kumaran Kottam Campus Kannampalayam Sulur Coimbatore District 641 402(2776)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+148
+
+139
+
+134
+
+115
+
+125
+
+98
+
+-
+
+
+M.A.M. College of Engineering Siruganur Tiruchirappalli District 621105(3810)
+INFORMATION TECHNOLOGY
+
+IT
+148
+
+113.5
+
+111
+
+101
+
+134.5
+
+-
+
+-
+
+
+SACS-M A V M M Engineering College Kidaripatty Post Madurai District 625301(5915)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+148
+
+129
+
+111
+
+140
+
+130
+
+-
+
+-
+
+
+Velammal College of Engineering and Technology (Autonomous) Madurai District 625009(5986)
+CIVIL ENGINEERING
+
+CE
+148
+
+126
+
+134
+
+102.5
+
+114.5
+
+-
+
+-
+
+
+Saveetha Engineering College (Autonomous) Thandalam Sriperumpudur Taluk Kancheepuram District 602105(1216)
+AGRICULTURAL ENGINEERING
+
+AG
+147.5
+
+131
+
+133.5
+
+122
+
+128.5
+
+-
+
+-
+
+
+Vivekanandha College of Technology for Women Sathinaickenpalayam Elayampalayam Village Kumaramangalam Namakkal District 637205(2661)
+AGRICULTURAL ENGINEERING
+
+AG
+147.5
+
+100
+
+127
+
+114
+
+-
+
+126
+
+-
+
+
+Sri Krishna College of Technology (Autonomous) Kovaipudur Post Coimbatore District 641042(2722)
+CIVIL ENGINEERING
+
+CE
+147.5
+
+142.5
+
+132
+
+109.5
+
+146.5
+
+108.5
+
+-
+
+
+SNS College of Technology (Autonomous) Kalappatti Post Coimbatore District 641035(2726)
+BIO MEDICAL ENGINEERING
+
+BM
+147.5
+
+135
+
+130.5
+
+98
+
+146.5
+
+125
+
+-
+
+
+Sri Shakthi Institute of Engineering and Technology (Autonomous) L&T Bye-Pass Venkitapuram Post Comibatore District 641062(2727)
+ELECTRICAL AND ELECTRONICS ENGINEERING
+
+EE
+147.5
+
+143.5
+
+138
+
+-
+
+140.5
+
+-
+
+-
+
+
+University College of Engineering Tiruchirappalli (Bharathidasan Institute of Technology) Tiruchirappalli District 620024(3011)
+CIVIL ENGINEERING (TAMIL MEDIUM)
+
+XC
+147.5
+
+101
+
+92.5
+
+121.5
+
+104.5
+
+111.5
+
+-
+
+
+Sethu Institute of Technology (Autonomous) Kariapatti Post Virudhunagar District 626115(4917)
+COMPUTER SCIENCE AND ENGINEERING (ARTIFICIAL INTELLIGENCE AND MACHINE LEARNING)
+
+AM
+147.5
+
+136.5
+
+122.5
+
+122.5
+
+144
+
+-
+
+-
+
+
+Mepco Schlenk Engineering College (Autonomous) Sivakasi Virudhunagar District 626005(4960)
+MECHANICAL ENGINEERING
+
+ME
+147.5
+
+127.5
+
+116
+
+93
+
+138.5
+
+-
+
+-
+
+
+St. Xavier's Catholic College of Engineering (Autonomous) Chunkankadai Nagercoil Kanyakumari District 629807(4971)
+ELECTRICAL AND ELECTRONICS ENGINEERING
+
+EE
+147.5
+
+137
+
+106
+
+95
+
+146.75
+
+-
+
+-
+
+
+University College of Engineering Ramanathapuram Pullangudi Ramanathapuram District 623513(5017)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+147.5
+
+129
+
+132.5
+
+107
+
+-
+
+94
+
+-
+
+
+University College of Engineering Dindigul Mangarai Pirivu Reddiyarchathiram Dindigul District 624622(5022)
+ELECTRONICS AND COMMUNICATION ENGINEERING
+
+EC
+147.5
+
+133
+
+123
+
+110
+
+-
+
+-
+
+-
+
+
+A R M College of Engineering and Technology Sattamangalam Maraimalainagar Chengalpattu District 603209(1232)
+INFORMATION TECHNOLOGY
+
+IT
+147
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+
+Adhi College of Engineering and Technology Pazhayaseevaram Madura Sankarapuram Village Kancheepuram District 631605(1233)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+147
+
+134.5
+
+118
+
+102
+
+126.5
+
+-
+
+-
+
+
+Adhiparasakthi Engineering College Melmaruvathur Chengalpattu District 603319(1401)
+INFORMATION TECHNOLOGY
+
+IT
+147
+
+133
+
+131.5
+
+117
+
+137.5
+
+-
+
+-
+
+
+Rathinam Technical Campus (Autonomous) Pollachi Road Eachanari Coimbatore District 641021(2329)
+COMPUTER SCIENCE AND ENGINEERING (TAMIL)
+
+XS
+147
+
+135
+
+131
+
+102
+
+131.5
+
+119
+
+-
+
+
+K S Rangasamy College of Technology (Autonomous) Tiruchengode Namakkal District 637215(2607)
+COMPUTER SCIENCE AND BUSSINESS SYSTEM
+
+CB
+147
+
+141
+
+131.5
+
+102
+
+112
+
+-
+
+-
+
+
+Muthayammal Engineering College (Autonomous) Rasipuram Namakkal District 637408(2610)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+147
+
+119.5
+
+124
+
+140.5
+
+-
+
+114.5
+
+-
+
+
+Sona College of Technology (Autonomous) Suramangalam Post Salem District 636005(2618)
+MECHANICAL ENGINEERING
+
+ME
+147
+
+127.5
+
+130.76
+
+100.5
+
+127.5
+
+114.5
+
+132.5
+
+
+Er. Perumal Manimekalai College of Engineering (Autonomous) Near Koneripalli Hosur Krishnagiri District 635117(2621)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+147
+
+128.5
+
+134
+
+91.5
+
+135
+
+115.5
+
+-
+
+
+Mahendra Institute of Technology (Autonomous) Mahendhirapuri Mallasamudram Namakkal District 637503(2632)
+COMPUTER SCIENCE AND ENGINEERING (ARTIFICIAL INTELLIGENCE AND MACHINE LEARNING)
+
+AM
+147
+
+115.5
+
+129.5
+
+110.5
+
+98
+
+123
+
+-
+
+
+Bannari Amman Institute of Technology (Autonomous) Sathyamanagalam Erode District 638401(2702)
+FASHION TECHNOLOGY
+
+FT
+147
+
+143
+
+131.5
+
+-
+
+127
+
+-
+
+-
+
+
+Coimbatore Institute of Engineering and Technolgoy (Autonomous) Narasipuram Post Coimbatore District 641109(2704)
+Mechatronics Engineering
+
+MZ
+147
+
+141
+
+130
+
+96
+
+131
+
+-
+
+-
+
+
+Kongu Engineering College (Autonomous) Perundurai Erode District 638052(2711)
+AUTOMOBILE ENGINEERING
+
+AU
+147
+
+136.5
+
+136.5
+
+104
+
+-
+
+-
+
+-
+
+
+Adithya Institute of Technology Kurumbapalayam Village Coimbatore District 641107(2744)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+147
+
+140
+
+139
+
+125.5
+
+127.5
+
+-
+
+-
+
+
+University College of Engineering Tiruchirappalli (Bharathidasan Institute of Technology) Tiruchirappalli District 620024(3011)
+PHARMACEUTICAL TECHNOLOGY
+
+PH
+147
+
+128.5
+
+129
+
+116
+
+116.5
+
+135
+
+-
+
+
+Krishnasamy College of Engineering and Technology S Kumarapuram Cuddalore District 607109(3410)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+147
+
+121.5
+
+134
+
+118.5
+
+128.5
+
+100.5
+
+-
+
+
+Prathyusha Engineering college (Autonomous) Aranvoyalkuppam Thiruvallur District 602025(1110)
+Computer Science and Engineering (Cyber Security)
+
+SC
+146.5
+
+132
+
+121.5
+
+85
+
+-
+
+-
+
+-
+
+
+Velammal Engineering College (Autonomous) Ambattur-Redhills Road Chennai 600066(1120)
+MECHANICAL ENGINEERING
+
+ME
+146.5
+
+122
+
+124
+
+105
+
+139.5
+
+-
+
+-
+
+
+Vel Tech High Tech Dr. Rangarajan Dr. Sakunthala Engineering College (Autonomous) Avadi-Alamathi Road Chennai 600 062(1122)
+BIO TECHNOLOGY
+
+BT
+146.5
+
+133.5
+
+119.5
+
+114.5
+
+143
+
+-
+
+-
+
+
+Anand Institute of Higher Technology Old Mahabalipuram Road (OMR) Kazhipattur Chengalpattu District 603103(1303)
+INFORMATION TECHNOLOGY
+
+IT
+146.5
+
+117.5
+
+109
+
+115.5
+
+135.5
+
+129.5
+
+121.5
+
+
+St. Joseph College of Engineering Trinity Campus Nemili Sriperumpudur Taluk Kancheepuram District 602105(1325)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+146.5
+
+113.5
+
+123.5
+
+100.5
+
+127.5
+
+-
+
+-
+
+
+I F E T College of Engineering (Autonomous) Gangarampalayam Villupuram District 605108(1408)
+Artificial Intelligence and Machine Learning
+
+AL
+146.5
+
+127.5
+
+142.5
+
+103
+
+137.5
+
+-
+
+-
+
+
+Adhiparasakthi College of Engineering Kalavai Ranipet District 632506(1501)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+146.5
+
+125.5
+
+125
+
+97
+
+117
+
+-
+
+-
+
+
+M Kumarasamy College of Engineering (Autonomous) Thalavapalayam Karur District 639113(2608)
+ELECTRICAL AND ELECTRONICS ENGINEERING
+
+EE
+146.5
+
+137.5
+
+128
+
+115.5
+
+111
+
+108
+
+-
+
+
+Muthayammal Engineering College (Autonomous) Rasipuram Namakkal District 637408(2610)
+COMPUTER SCIENCE AND ENGINEERING
+
+CS
+146.5
+
+123
+
+122.5
+
+101.5
+
+94.5
+
+112.5
+
+128.5
+
+
+Paavai College of Engineering NH-7 Pachal Post Namakkal District 637018(2628)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+146.5
+
+131.5
+
+127
+
+108
+
+98
+
+-
+
+-
+
+
+Nandha Engineering College (Autonomous) Pitchandampalayam Post Erode District 638052(2715)
+Computer Science and Engineering (Internet of Things)
+
+CI
+146.5
+
+139.5
+
+132.5
+
+99
+
+131.5
+
+-
+
+-
+
+
+R V S Technical Campus-Coimbatore Kumaran Kottam Campus Kannampalayam Sulur Coimbatore District 641 402(2776)
+ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+
+AD
+146.5
+
+136.5
+
+137.5
+
+118
+
+134.5
+
+108
+
+-
+
+
+J J College of Engineering and Technology Poolankulathupatti Post Tiruchirappalli District 620009(3807)
+INFORMATION TECHNOLOGY
+
+IT
+146.5
+
+134
+
+137.5
+
+99.5
+
+145
+
+-
+
+-

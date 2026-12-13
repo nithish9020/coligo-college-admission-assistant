@@ -203,12 +203,12 @@ def build_content():
             "P",
             "TNEA does not use a separate entrance examination. Admission is based purely "
             "on Class 12 (HSC) marks in Physics, Chemistry and Mathematics. The TNEA "
-            "cutoff is calculated out of 200 using the formula: Mathematics marks divided "
-            "by 2, plus Physics marks divided by 4, plus Chemistry marks divided by 4. "
+            "cutoff is calculated out of 200 using the formula: Cutoff = Mathematics + "
+            "Physics/2 + Chemistry/2, where each subject mark is out of 100. "
             "Mathematics therefore contributes a maximum of 100 marks, Physics a maximum "
             "of 50 marks, and Chemistry a maximum of 50 marks, giving a maximum cutoff of "
             "200. For example, a candidate scoring Mathematics 100, Physics 90 and "
-            "Chemistry 80 has a TNEA cutoff of 100/2 + 90/4 + 80/4 = 50 + 22.5 + 20 = 92.5.",
+            "Chemistry 80 has a TNEA cutoff of 100 + 90/2 + 80/2 = 100 + 45 + 40 = 185.",
         )
     )
     S.append(

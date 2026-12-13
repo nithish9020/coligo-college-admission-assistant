@@ -2,6 +2,8 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from api.core.database import get_db
+from api.core.deps import get_current_admin, get_current_user
+from api.core.ingest_policy import validate_remote_url
 from api.core.logging import get_logger
 from api.schemas.document import (
     DocumentItemResponse,
@@ -25,6 +27,7 @@ logger = get_logger(__name__)
     "/process",
     response_model=DocumentProcessResponse,
     status_code=status.HTTP_200_OK,
+    dependencies=[Depends(get_current_admin)],
     summary="Process PDF Document",
 )
 async def process_document_endpoint(
@@ -41,7 +44,7 @@ async def process_document_endpoint(
         total_chunks,
         inserted_chunks,
         skipped_chunks,
-    ) = await process_document(db, request.document_ref)
+    ) = await process_document(db, request.document_ref, request.chunk_mode)
 
     return DocumentProcessResponse(
         document_ref=request.document_ref,
@@ -56,6 +59,8 @@ async def process_document_endpoint(
     "/scrape",
     response_model=DocumentProcessResponse,
     status_code=status.HTTP_200_OK,
+    # Admin OR college account: the college portal's Brochures page uses it.
+    dependencies=[Depends(get_current_user)],
     summary="Scrape College Websites & Ingest",
 )
 async def scrape_college_endpoint(
@@ -68,6 +73,10 @@ async def scrape_college_endpoint(
         college_name=request.college_name,
         url_count=len(request.urls),
     )
+
+    # Reject non-https / non-allowlisted seed URLs with 422 before crawling.
+    for url in request.urls:
+        validate_remote_url(url)
 
     try:
         scraped_file_path = await scrape_college_urls_to_file(
@@ -114,6 +123,7 @@ async def list_documents_endpoint(
 @router.delete(
     "/{document_id}",
     status_code=status.HTTP_200_OK,
+    dependencies=[Depends(get_current_admin)],
     summary="Delete Ingested Document",
 )
 async def delete_document_endpoint(

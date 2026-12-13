@@ -1196,17 +1196,12 @@ async def _answer_student_task(message: ParsedMessage) -> None:
 
     # ── Automated Brochure Delivery ──
     if is_brochure_query(query) or query.lower() == "btn_brochure":
-        college_label = "Sri Krishna College of Engg & Tech (SKCET)"
-        filename = "SKCET_Admission_Brochure.pdf"
-        if "psg" in query.lower():
-            college_label = "PSG College of Technology"
-            filename = "PSG_Tech_Admission_Brochure.pdf"
-
+        filename = "TNEA_2026_Information_Brochure.pdf"
         brochure_url = (
             "https://coligo-college-admission-assistant.onrender.com"
-            "/files/skcet_tnea_knowledge_base.pdf"
+            "/files/2_Information_Brochure_2026.pdf"
         )
-        caption = f"*{college_label} - Official Admission Guide & Cutoffs*"
+        caption = "*TNEA 2026 - Official Information Brochure*"
 
         sent_doc = await send_document(
             to=message.sender,
@@ -1217,7 +1212,7 @@ async def _answer_student_task(message: ParsedMessage) -> None:
         if not sent_doc:
             await send_text(
                 message.sender,
-                f"*{college_label} Official Guide*\n\n"
+                "*TNEA 2026 Official Information Brochure*\n\n"
                 f"Download brochure here:\n{brochure_url}\n\n"
                 "Reply with *Cutoff* or *Fees* to explore more!",
             )
@@ -1304,7 +1299,9 @@ async def _answer_student_task(message: ParsedMessage) -> None:
             if message.message_id:
                 await send_typing_indicator(message.message_id)
 
-            answer, sources = await handle_rag_query(
+            # The pipeline trace is deliberately discarded: debug data is never
+            # sent to WhatsApp users.
+            answer, sources, _trace = await handle_rag_query(
                 db,
                 query,
                 session_key=session_key,
@@ -1314,7 +1311,11 @@ async def _answer_student_task(message: ParsedMessage) -> None:
             await send_text(message.sender, formatted_answer)
 
             # ── If incoming was voice, send audio voice note reply ──
-            if is_voice_message and settings.ENABLE_VOICE_RESPONSES:
+            if (
+                is_voice_message
+                and settings.ENABLE_VOICE_RESPONSES
+                and not settings.EVAL_MODE
+            ):
                 try:
                     from api.services.tts_service import (
                         contains_tamil,
@@ -1331,12 +1332,13 @@ async def _answer_student_task(message: ParsedMessage) -> None:
                     logger.warning("voice_reply_dispatch_failed", error=str(tts_err))
 
             # ── Contextual interactive quick-reply buttons on EVERY turn ──
-            buttons = _build_dynamic_reply_buttons(query, formatted_answer, profile)
-            await send_interactive_buttons(
-                message.sender,
-                "*Quick Actions:*",
-                buttons,
-            )
+            if not settings.EVAL_MODE:
+                buttons = _build_dynamic_reply_buttons(query, formatted_answer, profile)
+                await send_interactive_buttons(
+                    message.sender,
+                    "*Quick Actions:*",
+                    buttons,
+                )
         except Exception as e:
             logger.error("rag_query_failed", sender=message.sender, error=str(e))
             await send_text(message.sender, FALLBACK_REPLY)

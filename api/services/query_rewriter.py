@@ -1,5 +1,6 @@
 from api.core.logging import get_logger
 from api.services.llm_service import generate_response_from_llm
+from api.services.trace import record_llm_error
 
 logger = get_logger(__name__)
 
@@ -69,6 +70,7 @@ async def condense_question(history: str, question: str) -> str:
         condensed = (await generate_response_from_llm(prompt)).strip()
     except Exception as e:
         logger.warning("question_condense_failed", error=str(e))
+        record_llm_error("rewrite", e)
         return question
 
     if not condensed or len(condensed) > MAX_CONDENSED_CHARS:

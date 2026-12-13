@@ -1,69 +1,83 @@
-"""Self-Correcting Hallucination Critic Node for TNEA Admission Assistant."""
+"""Numeric grounding critic for the LangGraph TNEA admission assistant.
+
+Verifies every number in the agent's answer against the tool outputs and any
+retrieved chunks (plus the student's question, recent history and the
+calculated cutoff), then applies NUMERIC_VERIFIER_ACTION:
+  off        -> no check
+  disclaimer -> append a "verify with TNEA portal" note (historical behaviour)
+  retry      -> regenerate once listing the unsupported numbers; if that still
+                fails, reply that the figure could not be verified.
+"""
 
 from typing import Any
 
+from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
+
 from api.core.logging import get_logger
 from api.services.agent.state import AgentState
-from api.services.rag_service import validate_numeric_facts
+from api.services.cutoff_service import today_line
+from api.services.numeric_verifier import RETRY_INSTRUCTION, apply_numeric_verifier
 
 logger = get_logger(__name__)
 
 
+def build_grounding_context(state: AgentState) -> str:
+    """Tool outputs + retrieved chunk texts + conversation history."""
+    parts: list[str] = list(state.get("tool_outputs") or [])
+    parts.extend(
+        c.get("text_content", "") for c in (state.get("retrieved_chunks") or [])
+    )
+    history = state.get("history_text") or ""
+    if history:
+        parts.append(history)
+    return "\n\n".join(p for p in parts if p)
+
+
 async def critic_node(state: AgentState) -> dict[str, Any]:
-    """Verify numeric accuracy of synthesized response and correct hallucinations."""
+    """Verify numeric accuracy of the synthesized response."""
     response_text = state.get("response_text", "")
     cutoff = state.get("calculated_cutoff")
     raw_message = state.get("raw_message", "")
-    chunks = state.get("retrieved_chunks") or []
+    context_text = build_grounding_context(state)
 
-    # Verified database tools are pre-grounded against PostgreSQL tables
-    sources = state.get("sources") or []
-    if sources:
-        logger.info(
-            "critic_node_numeric_verification_passed_via_tools", sources=sources
+    async def _regenerate(ungrounded: list[str]) -> str:
+        from api.services.agent.llm_factory import get_agent_chat_model
+        from api.services.agent.nodes.tool_agent import (
+            SYSTEM_PROMPT,
+            _invoke_llm,
+            content_text,
         )
-        return {"is_verified": True}
 
-    # Assemble grounding context from retrieved document chunks
-    context_text = " ".join(c.get("text_content", "") for c in chunks)
+        messages: list[Any] = [
+            SystemMessage(content=today_line() + SYSTEM_PROMPT),
+            SystemMessage(
+                content="Verified tool outputs (the only allowed source of "
+                f"numbers):\n{context_text or '(none)'}"
+            ),
+            HumanMessage(content=raw_message),
+            AIMessage(content=response_text),
+            HumanMessage(
+                content=RETRY_INSTRUCTION.format(numbers=", ".join(ungrounded))
+            ),
+        ]
+        ai_msg = await _invoke_llm(get_agent_chat_model(), messages)
+        return content_text(ai_msg.content).strip()
 
-    # Perform strict numeric fact validation
-    is_valid = validate_numeric_facts(
-        response_text, context_text, cutoff, query_text=raw_message
+    final_text, ok, ungrounded, action = await apply_numeric_verifier(
+        response_text,
+        context_text,
+        cutoff,
+        raw_message,
+        regenerate=_regenerate,
     )
-
-    if not is_valid:
+    if not ok:
         logger.warning(
             "critic_node_hallucination_detected",
             cutoff=cutoff,
             query=raw_message,
+            ungrounded_numbers=ungrounded,
+            action=action,
         )
-        # Self-correction: check if structured cutoff records were retrieved
-        structured_chunk = next(
-            (c for c in chunks if "Official" in c.get("document_ref", "")),
-            None,
-        )
-        if structured_chunk and structured_chunk.get("text_content"):
-            clean_table = structured_chunk["text_content"].strip()
-            # Replace hallucinated section with verified official cutoff table
-            corrected_text = (
-                f"{response_text}\n\n"
-                f"*Verified Official TNEA Cutoff Table:*\n"
-                f"{clean_table}"
-            )
-            return {
-                "response_text": corrected_text,
-                "is_verified": True,
-            }
-
-        correction_notice = (
-            "\n\n_Note: Please verify specific branch cutoff marks against "
-            "official TNEA closing rank reports at tneaonline.org._"
-        )
-        return {
-            "response_text": f"{response_text}{correction_notice}",
-            "is_verified": False,
-        }
-
-    logger.info("critic_node_numeric_verification_passed")
-    return {"is_verified": True}
+    else:
+        logger.info("critic_node_numeric_verification_passed", action=action)
+    return {"response_text": final_text, "is_verified": ok}

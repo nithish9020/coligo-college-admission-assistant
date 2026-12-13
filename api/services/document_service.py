@@ -12,9 +12,15 @@ from api.core.exceptions import (
     DocumentNotFoundError,
     InvalidDocumentRefError,
 )
+from api.core.ingest_policy import validate_local_path, validate_remote_url
 from api.core.logging import get_logger
 from api.models import Document, DocumentChunk
-from api.services.chunker import chunk_text
+from api.services.chunker import (
+    chunk_records,
+    chunk_text,
+    resolve_chunk_mode,
+    stored_document_ref,
+)
 from api.services.embedding_service import get_embeddings
 from api.services.pdf_extractor import extract_text_from_pdf_bytes
 
@@ -30,8 +36,20 @@ def _is_url(ref: str) -> bool:
         return False
 
 
+class _AllowlistRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """Re-check every redirect target against the ingest allowlist."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):  # type: ignore[no-untyped-def]
+        validate_remote_url(newurl)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+_url_opener = urllib.request.build_opener(_AllowlistRedirectHandler)
+
+
 def _fetch_from_url(url: str) -> bytes:
-    """Download PDF bytes from a remote URL with proper timeouts and headers."""
+    """Download PDF bytes from an allowlisted https URL (redirects re-checked)."""
+    validate_remote_url(url)
     logger.debug("fetching_document_from_url", url=url)
     try:
         req = urllib.request.Request(
@@ -44,8 +62,10 @@ def _fetch_from_url(url: str) -> bytes:
             },
         )
         # Using a 10-second timeout to prevent blocking indefinitely
-        with urllib.request.urlopen(req, timeout=10) as response:
+        with _url_opener.open(req, timeout=10) as response:
             return bytes(response.read())
+    except InvalidDocumentRefError:
+        raise
     except urllib.error.HTTPError as e:
         logger.error(
             "url_fetch_http_error", url=url, status_code=e.code, reason=e.reason
@@ -74,8 +94,8 @@ def _fetch_from_local_path(path: str) -> bytes:
     """Read PDF bytes from a local file path."""
     logger.debug("reading_document_from_local_path", path=path)
 
-    # Clean the path to avoid directory traversal or standard issues
-    abs_path = os.path.abspath(path)
+    # Only files inside data/ (after resolving '..' and symlinks).
+    abs_path = validate_local_path(path)
 
     if not os.path.exists(abs_path):
         logger.error("local_file_not_found", path=abs_path)
@@ -103,7 +123,7 @@ def _fetch_from_local_path(path: str) -> bytes:
 
 
 async def process_document(
-    db: AsyncSession, document_ref: str
+    db: AsyncSession, document_ref: str, chunk_mode: str | None = None
 ) -> Tuple[str, int, int, int]:
     """Fetch PDF document, extract text, chunk it, embed it, and store in database.
 
@@ -135,13 +155,18 @@ async def process_document(
         + ("..." if len(extracted_text) > preview_len else ""),
     )
 
-    # 1. Split text into chunks
-    chunks = chunk_text(
+    # 1. Split text into chunks (CHUNK_MODE: word512 | record)
+    mode = resolve_chunk_mode(chunk_mode)
+    chunker = chunk_records if mode == "record" else chunk_text
+    chunks = chunker(
         extracted_text,
         chunk_size=settings.CHUNK_SIZE,
         overlap=settings.CHUNK_OVERLAP,
     )
     total_chunks = len(chunks)
+    # The file is read from `document_ref`; record-mode chunks are stored under
+    # "<ref>#record" so both chunkings of the same file can coexist.
+    document_ref = stored_document_ref(document_ref, mode)
 
     # 2. Manage existing document references (re-processing scenario)
     existing_doc_query = select(Document).where(Document.document_ref == document_ref)

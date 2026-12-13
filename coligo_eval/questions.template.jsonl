@@ -1,0 +1,12 @@
+// One JSON object per line. Lines starting with // are ignored. Copy to questions.jsonl and fill in.
+// gold_numbers: values copied by hand from the official SKCET table (marks, ranks, fees). Loader refuses TODO.
+// forbidden_numbers: the neighbouring cell a confused system would give (BC value when BCM is asked) -> counted as a swap.
+// expect_unavailable: true when the official cell is blank / the fact is not in the corpus.
+// gold_chunk_indices: chunk_index values that contain the answer (label them from chunks.txt). Used by eval_retrieval.py.
+// retrieval_query: optional; for multi-turn items put the standalone question here so retrieval is scored fairly.
+{"id": "cut-01", "stratum": "community_cutoff", "turns": ["What was the 2024-25 BCM cutoff mark for CSE at SKCET?"], "gold_numbers": ["TODO"], "forbidden_numbers": ["TODO: BC value for CSE 2024-25"], "gold_chunk_indices": [0]}
+{"id": "cut-02", "stratum": "community_cutoff", "turns": ["SC vs SCA closing rank for IT 2023-24 at SKCET?"], "gold_numbers": ["TODO", "TODO"], "forbidden_numbers": [], "gold_chunk_indices": [0]}
+{"id": "mt-01", "stratum": "multi_turn", "turns": ["What is the OC cutoff for CSE at SKCET in 2024-25?", "What about ECE?"], "retrieval_query": "What is the OC cutoff for ECE at SKCET in 2024-25?", "gold_numbers": ["TODO"], "forbidden_numbers": ["TODO: the CSE OC value"], "gold_chunk_indices": [0]}
+{"id": "tg-01", "stratum": "tanglish", "turns": ["SKCET la IT department ku BC cutoff evlo 2024-25 la?"], "gold_numbers": ["TODO"], "forbidden_numbers": ["TODO: BCM value"], "gold_chunk_indices": [0]}
+{"id": "na-01", "stratum": "missing_cell", "turns": ["ST cutoff for Mechatronics at SKCET 2024-25?"], "expect_unavailable": true, "gold_numbers": [], "forbidden_numbers": [], "gold_chunk_indices": [0]}
+{"id": "fee-01", "stratum": "fees_docs", "turns": ["What is the hostel fee per year at SKCET?"], "gold_numbers": ["TODO"], "forbidden_numbers": [], "gold_chunk_indices": [0]}

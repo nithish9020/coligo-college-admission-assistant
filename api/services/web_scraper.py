@@ -53,6 +53,9 @@ class HTMLTextExtractor(html.parser.HTMLParser):
         return cleaned.strip()
 
 
+MAX_REDIRECTS = 5
+
+
 async def fetch_web_page_and_links(url: str) -> Tuple[str, List[str]]:
     """Fetch URL over HTTP, extract clean text content, and discover subpage links."""
     headers = {
@@ -72,10 +75,24 @@ async def fetch_web_page_and_links(url: str) -> Tuple[str, List[str]]:
     except Exception:
         pass
 
+    from api.core.ingest_policy import validate_remote_url
+
+    # Redirects are followed manually so each hop is re-checked against the
+    # ingest allowlist (https only, allowlisted domains).
     async with httpx.AsyncClient(
-        follow_redirects=True, timeout=20.0, verify=ssl_context
+        follow_redirects=False, timeout=20.0, verify=ssl_context
     ) as client:
-        response = await client.get(url, headers=headers)
+        current = validate_remote_url(url)
+        for _ in range(MAX_REDIRECTS + 1):
+            response = await client.get(current, headers=headers)
+            if response.is_redirect and "location" in response.headers:
+                current = validate_remote_url(
+                    urllib.parse.urljoin(current, response.headers["location"])
+                )
+                continue
+            break
+        else:
+            raise httpx.TooManyRedirects(f"More than {MAX_REDIRECTS} redirects")
         response.raise_for_status()
 
     parser = HTMLTextExtractor(base_url=url)

@@ -23,6 +23,15 @@ class DocumentProcessRequest(BaseModel):
             raise ValueError("Document reference must refer to a .pdf or .txt file")
         return cleaned_ref
 
+    chunk_mode: str | None = Field(
+        default=None,
+        description=(
+            "Optional chunking override: 'word512' or 'record'. Defaults to the "
+            "CHUNK_MODE setting. Record-mode chunks are stored as '<ref>#record'."
+        ),
+        examples=["record"],
+    )
+
 
 class ScrapeRequest(BaseModel):
     urls: list[str] = Field(

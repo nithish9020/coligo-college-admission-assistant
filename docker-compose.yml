@@ -2,6 +2,8 @@ services:
   postgres:
     image: pgvector/pgvector:pg16
     container_name: coligo_postgres
+    # Keep the local database up across reboots and Docker restarts.
+    restart: unless-stopped
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-dte}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-dte_secret}

@@ -147,36 +147,15 @@ def get_college_list_menu_sections() -> List[dict]:
 
 
 def calculate_tnea_cutoff(text: str) -> Optional[float]:
-    """Extract Maths, Physics, and Chemistry marks from text and calculate official TNEA Cutoff out of 200.
+    """TNEA cutoff out of 200 from a student message, or None.
 
-    Official TNEA Formula: Maths + (Physics / 2) + (Chemistry / 2)
+    Thin wrapper kept for existing callers: delegates to the single parser in
+    api.services.agent.math_evaluator (Maths + Physics/2 + Chemistry/2, or a
+    directly stated cutoff).
     """
-    cleaned = text.lower()
-    maths_match = re.search(r"\b(?:maths?|mathes|m)\b\D*(\d{1,3})", cleaned)
-    physics_match = re.search(r"\b(?:physics?|phy|p)\b\D*(\d{1,3})", cleaned)
-    chem_match = re.search(r"\b(?:chemistry?|chem|c)\b\D*(\d{1,3})", cleaned)
+    from api.services.agent.math_evaluator import cutoff_from_text
 
-    if maths_match and physics_match and chem_match:
-        m = float(maths_match.group(1))
-        p = float(physics_match.group(1))
-        c = float(chem_match.group(1))
-
-        if 0 <= m <= 100 and 0 <= p <= 100 and 0 <= c <= 100:
-            cutoff = m + (p / 2.0) + (c / 2.0)
-            return round(cutoff, 2)
-
-    # Direct cutoff detection (e.g., '185 cutoff', 'cutoff 185.5', 'cutoff is 180')
-    direct_match = re.search(r"\b(?:cutoff|cut-off)\D*(\d{2,3}(?:\.\d+)?)\b", cleaned)
-    if not direct_match:
-        direct_match = re.search(
-            r"\b(\d{2,3}(?:\.\d+)?)\s*(?:cutoff|cut-off)\b", cleaned
-        )
-    if direct_match:
-        val = float(direct_match.group(1))
-        if 50.0 <= val <= 200.0:
-            return round(val, 2)
-
-    return None
+    return cutoff_from_text(text)
 
 
 def convert_markdown_tables_to_whatsapp(text: str) -> str:

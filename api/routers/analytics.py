@@ -3,6 +3,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from api.core.database import get_db
+from api.core.deps import get_current_admin
 from api.core.logging import get_logger
 from api.services.analytics_service import (
     get_analytics_summary,
@@ -10,7 +11,11 @@ from api.services.analytics_service import (
     list_recent_conversations,
 )
 
-router = APIRouter(prefix="/analytics", tags=["Admin Analytics"])
+router = APIRouter(
+    prefix="/analytics",
+    tags=["Admin Analytics"],
+    dependencies=[Depends(get_current_admin)],
+)
 logger = get_logger(__name__)
 
 

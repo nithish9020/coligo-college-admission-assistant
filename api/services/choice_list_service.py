@@ -1,12 +1,13 @@
 """Personalized TNEA Choice-List Recommendation Generator."""
 
-from typing import List, Optional
+from typing import List, Optional, cast
 
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from api.core.logging import get_logger
 from api.models.cutoff import TNEACutoff
+from api.services.cutoff_service import year_condition
 
 logger = get_logger(__name__)
 
@@ -48,7 +49,7 @@ def _bucket_choices(
         rows,
         key=lambda r: (
             _matches_preferences(r, branches, colleges),
-            -abs(r.cutoff_mark - cutoff),
+            -abs(cast(float, r.cutoff_mark) - cutoff),
         ),
         reverse=True,
     )
@@ -61,7 +62,7 @@ def _bucket_choices(
             continue
         seen_pairs.add(pair)
 
-        diff = r.cutoff_mark - cutoff
+        diff = cast(float, r.cutoff_mark) - cutoff
         if 0.0 < diff <= 3.0 and len(reach) < 3:
             reach.append(r)
         elif -3.5 <= diff <= 0.0 and len(target) < 5:
@@ -102,6 +103,7 @@ async def generate_tnea_choice_list(
         select(TNEACutoff)
         .where(
             TNEACutoff.community == comm,
+            year_condition(),
             TNEACutoff.cutoff_mark >= max(cutoff - 15.0, 77.5),
             TNEACutoff.cutoff_mark <= cutoff + 3.0,
         )
@@ -115,6 +117,7 @@ async def generate_tnea_choice_list(
         stmt_fallback = (
             select(TNEACutoff)
             .where(
+                year_condition(),
                 TNEACutoff.cutoff_mark >= max(cutoff - 15.0, 77.5),
                 TNEACutoff.cutoff_mark <= cutoff + 3.0,
             )
@@ -192,6 +195,7 @@ async def generate_choice_sheet_file(
     comm = community.upper() if community else "BC"
     stmt = select(TNEACutoff).where(
         TNEACutoff.community == comm,
+        year_condition(),
         TNEACutoff.cutoff_mark >= max(cutoff - 15.0, 77.5),
         TNEACutoff.cutoff_mark <= cutoff + 3.0,
     )
@@ -214,6 +218,7 @@ async def generate_choice_sheet_file(
         stmt_fallback = (
             select(TNEACutoff)
             .where(
+                year_condition(),
                 TNEACutoff.cutoff_mark >= max(cutoff - 15.0, 77.5),
                 TNEACutoff.cutoff_mark <= cutoff + 3.0,
             )

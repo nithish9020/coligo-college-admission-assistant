@@ -76,11 +76,15 @@ async def _fetch_structured_context(
     community: str | None,
     branches: list[str] | None,
     colleges: list[str] | None,
+    question: str = "",
 ) -> dict[str, Any] | None:
     """Fetch verified SQL cutoff or choice filling data for factual grounding."""
     from api.services.cutoff_service import (
+        format_cutoff_value,
         generate_choice_filling_recommendations,
         get_cutoff_records,
+        year_label,
+        years_in_text,
     )
     from api.services.message_formatter import calculate_admission_chance
 
@@ -132,12 +136,15 @@ async def _fetch_structured_context(
     # 2. Specific College Cutoffs (with or without community)
     if colleges:
         target_comm = community if (community and community != "ALL") else None
+        years = years_in_text(question)
         sql_records = await get_cutoff_records(
             db,
             college=colleges[0],
             branch=branches[0] if branches else None,
             community=target_comm,
-            limit=12,
+            limit=12 * max(1, len(years)),
+            include_blank=True,
+            years=years,
         )
         if sql_records:
             col_name = colleges[0].upper()
@@ -148,12 +155,13 @@ async def _fetch_structured_context(
                 lines.append(f"Candidate Cutoff: {cutoff:g} / 200.0\n")
             for r in sql_records:
                 chance_str = ""
-                if cutoff is not None:
+                if cutoff is not None and r.cutoff_mark is not None:
                     badge, _ = calculate_admission_chance(cutoff, r.cutoff_mark)
                     chance_str = f" [{badge}]"
+                value = format_cutoff_value(r.cutoff_mark, r.community)
                 lines.append(
                     f"• {r.college_name} | {r.branch_name} | "
-                    f"{r.community}: {r.cutoff_mark}{chance_str}"
+                    f"{r.community}: {value}{year_label(r.academic_year)}{chance_str}"
                 )
             return {
                 "chunk_index": 0,
@@ -202,7 +210,7 @@ async def retriever_node(state: AgentState, config: RunnableConfig) -> dict[str,
 
     # 6. Inject verified SQL cutoff or choice filling data at index 0 if available
     structured_chunk = await _fetch_structured_context(
-        db, intent, cutoff, community, branches, colleges
+        db, intent, cutoff, community, branches, colleges, retrieval_query
     )
     if structured_chunk:
         chunks_data.append(structured_chunk)

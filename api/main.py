@@ -8,6 +8,7 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from api.core import settings
+from api.core.config import cors_settings, enforce_production_settings
 from api.core.exceptions import (
     BrochureExtractionError,
     CorruptedDocumentError,
@@ -41,6 +42,10 @@ from api.routers import (
 configure_logging()
 logger = get_logger(__name__)
 
+# Fail fast: never serve production traffic with default secrets or without
+# webhook signature verification.
+enforce_production_settings(settings)
+
 
 @asynccontextmanager
 async def lifespan(_: FastAPI) -> AsyncGenerator[None, None]:
@@ -67,6 +72,23 @@ async def lifespan(_: FastAPI) -> AsyncGenerator[None, None]:
                 text(
                     "CREATE INDEX IF NOT EXISTS ix_document_chunks_text_trgm "
                     "ON document_chunks USING gin (text_content gin_trgm_ops);"
+                )
+            )
+            # Blank source cells are stored as NULL cutoffs (tables created
+            # before this change had NOT NULL). Idempotent.
+            await conn.execute(
+                text("ALTER TABLE tnea_cutoffs ALTER COLUMN cutoff_mark DROP NOT NULL;")
+            )
+            await conn.execute(
+                text("ALTER TABLE tnea_cutoffs ALTER COLUMN round_no DROP NOT NULL;")
+            )
+            # Expression GIN index for PostgreSQL full-text search (ts_rank_cd)
+            # used by the keyword side of hybrid retrieval. The expression must
+            # match hybrid_search._fts_vector() exactly.
+            await conn.execute(
+                text(
+                    "CREATE INDEX IF NOT EXISTS ix_chunks_fts ON document_chunks "
+                    "USING gin (to_tsvector('simple'::regconfig, text_content));"
                 )
             )
         logger.info("database_tables_initialized_successfully")
@@ -110,12 +132,12 @@ counseling, RAG document search, and user interactions.
 )
 
 # CORS Middleware setup
+# CORS: never "*" together with credentials (see config.cors_settings).
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
+    **cors_settings(settings),  # type: ignore[arg-type]
 )
 
 # Request logging (equivalent of pino-http) — added last so it wraps

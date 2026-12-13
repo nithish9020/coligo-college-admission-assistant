@@ -7,12 +7,17 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from api.core.database import get_db
+from api.core.deps import get_current_admin
 from api.core.logging import get_logger
 from api.models.escalation import Escalation
 from api.services.conversation_service import append_turn, get_or_create_conversation
 from api.services.whatsapp_service import send_text
 
-router = APIRouter(prefix="/escalations", tags=["Admin Escalations"])
+router = APIRouter(
+    prefix="/escalations",
+    tags=["Admin Escalations"],
+    dependencies=[Depends(get_current_admin)],
+)
 logger = get_logger(__name__)
 
 

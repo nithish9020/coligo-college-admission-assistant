@@ -8,8 +8,40 @@ from api.core.logging import get_logger
 from api.services.agent.llm_factory import get_agent_chat_model
 from api.services.agent.state import AgentState
 from api.services.agent.tools import create_agent_tools
+from api.services.cutoff_service import loaded_years, today_line, years_in_text
+from api.services.trace import (
+    record_llm_call,
+    record_llm_error,
+    record_tool_call,
+    timed,
+)
 
 logger = get_logger(__name__)
+
+
+def _model_name(ai_msg: Any) -> str | None:
+    meta = getattr(ai_msg, "response_metadata", None) or {}
+    return meta.get("model_name") or meta.get("model")
+
+
+def content_text(content: Any) -> str:
+    """Flatten a LangChain message content (str or list of parts) to text."""
+    if isinstance(content, list):
+        return "".join(
+            part.get("text", "") if isinstance(part, dict) else str(part)
+            for part in content
+        )
+    return str(content)
+
+
+async def _invoke_llm(llm: Any, messages: list[Any]) -> Any:
+    """Call the chat model, recording timing and the model that answered."""
+    with timed("generate"):
+        ai_msg = await llm.ainvoke(messages)
+    usage = getattr(ai_msg, "usage_metadata", None) or {}
+    record_llm_call(_model_name(ai_msg), usage.get("total_tokens"))
+    return ai_msg
+
 
 SYSTEM_PROMPT = """You are Coligo, the official AI TNEA College Admission Assistant.
 You guide students on engineering college cutoffs, courses, 3-tier choice lists,
@@ -21,12 +53,16 @@ CORE RULES:
      Tanglish like 'unga kita endha college iruku'.
    - Call `query_college_cutoffs` for cutoffs of colleges like SKCET, PSG, CIT,
      Bannari Amman, Kongu, or Kumaraguru.
+     Pass `years` when the student names a year ("2024-25" is 2024) or compares
+     years. Without it the tool returns the latest year. Always state the year of
+     the cutoffs you give, and never present one year's cutoff as another's.
    - Call `compare_colleges_cutoffs` when comparing cutoffs across two or more colleges
      (e.g., 'Compare PSG and CIT for CSE' or 'SKCET vs Kumaraguru').
    - Call `get_choice_filling_recommendations_tool` when cutoff and community are
      provided to generate 3-tier Ambitious / Target / Safe recommendations.
      Pass `district` (e.g. 'Coimbatore', 'Erode') if the student specifies a location.
-   - Call `search_admission_brochures` for questions on fees, hostel, campus rules.
+   - Call `search_admission_brochures` for questions on the counselling process,
+     dates, eligibility, certificates, fees, scholarships, hostel, campus rules.
    - Call `calculate_cutoff_from_marks` if Maths, Physics, Chemistry marks are given.
    - Call `query_college_placements` for questions on placement rates, packages (CTC),
      and recruiters (e.g. 'placements at SKCET', 'highest package at PSG Tech').
@@ -69,10 +105,34 @@ CORE RULES:
 """
 
 
+_YEAR_TOOLS = ("query_college_cutoffs", "compare_colleges_cutoffs")
+
+
+def use_asked_years(tool: str, args: dict[str, Any], question: str) -> dict[str, Any]:
+    """Make a cutoff search use the year(s) named in the question.
+
+    The model may otherwise search an older year because it believes that the
+    asked one is not over. A subset is kept: it may search one year at a time.
+    """
+    asked = years_in_text(question)
+    if tool not in _YEAR_TOOLS or not asked:
+        return args
+    given = args.get("years") or []
+    if given and set(given) <= set(asked):
+        return args
+    return {**args, "years": asked}
+
+
 def _build_agent_messages(
-    raw_message: str, history_text: str, state: AgentState
+    raw_message: str,
+    history_text: str,
+    state: AgentState,
+    years: list[str] | None = None,
 ) -> list[Any]:
-    messages: list[Any] = [SystemMessage(content=SYSTEM_PROMPT)]
+    intro = today_line()
+    if years:
+        intro += f"Cutoff years in the database: {', '.join(years)}.\n\n"
+    messages: list[Any] = [SystemMessage(content=intro + SYSTEM_PROMPT)]
     if history_text:
         messages.append(
             SystemMessage(content=f"Previous Conversation:\n{history_text}")
@@ -97,28 +157,30 @@ def _build_agent_messages(
 
 
 async def _execute_tool_loop(
-    llm: Any, tool_map: dict[str, Any], messages: list[Any]
+    llm: Any, tool_map: dict[str, Any], messages: list[Any], question: str = ""
 ) -> List[str]:
     sources: List[str] = []
     for _ in range(4):
-        ai_msg = await llm.ainvoke(messages)
+        ai_msg = await _invoke_llm(llm, messages)
         messages.append(ai_msg)
         if not getattr(ai_msg, "tool_calls", None):
             break
 
         for tc in ai_msg.tool_calls:
             t_name = tc["name"]
-            t_args = tc["args"]
+            t_args = use_asked_years(t_name, tc["args"], question)
             logger.info("agent_executing_tool", tool=t_name, args=t_args)
             sources.append(t_name)
             tool_fn = tool_map.get(t_name)
             if tool_fn:
                 try:
-                    tool_output = await tool_fn.ainvoke(t_args)
+                    with timed("tools"):
+                        tool_output = await tool_fn.ainvoke(t_args)
                 except Exception as tool_err:
                     tool_output = f"Tool execution failed: {tool_err}"
             else:
                 tool_output = f"Tool '{t_name}' not found."
+            record_tool_call(t_name, t_args, tool_output)
             messages.append(
                 ToolMessage(content=str(tool_output), tool_call_id=tc["id"])
             )
@@ -147,7 +209,7 @@ async def _synthesize_final_text(
             )
         )
         try:
-            synth_ai = await llm.ainvoke(messages)
+            synth_ai = await _invoke_llm(llm, messages)
             synth_content = synth_ai.content
             final_text = (
                 "".join(
@@ -159,6 +221,7 @@ async def _synthesize_final_text(
             )
         except Exception as synth_err:
             logger.warning("agent_synthesis_failed", error=str(synth_err))
+            record_llm_error("agent_synthesis", synth_err)
 
     if not final_text.strip() and sources:
         for m in reversed(messages):
@@ -180,12 +243,20 @@ async def tool_agent_node(state: AgentState, config: RunnableConfig) -> dict[str
     tool_map = {t.name: t for t in tools}
     llm = get_agent_chat_model().bind_tools(tools)
 
-    messages = _build_agent_messages(raw_message, history_text, state)
-    sources = await _execute_tool_loop(llm, tool_map, messages)
+    messages = _build_agent_messages(
+        raw_message, history_text, state, await loaded_years(db)
+    )
+    sources = await _execute_tool_loop(llm, tool_map, messages, raw_message)
     final_text = await _synthesize_final_text(llm, messages, sources)
+    # Every tool output is kept in the graph state so the critic can verify
+    # the answer's numbers against what the tools actually returned.
+    tool_outputs = [
+        content_text(m.content) for m in messages if isinstance(m, ToolMessage)
+    ]
 
     logger.info("tool_agent_completed", tool_calls_count=len(sources))
     return {
         "response_text": final_text,
         "sources": sources,
+        "tool_outputs": tool_outputs,
     }

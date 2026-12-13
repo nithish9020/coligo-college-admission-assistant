@@ -1,6 +1,6 @@
 """TNEA Upward Movement & Round Seat Allotment Simulator for Coligo."""
 
-from typing import Any, Optional
+from typing import Any, Optional, cast
 
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -49,7 +49,7 @@ async def simulate_upward_movement(
     """
     from sqlalchemy import or_
 
-    from api.services.cutoff_service import BRANCH_KEYWORD_PATTERNS
+    from api.services.cutoff_service import BRANCH_KEYWORD_PATTERNS, year_condition
     from api.services.rag_service import detect_college_keywords
 
     comm = community.upper()
@@ -61,11 +61,13 @@ async def simulate_upward_movement(
         select(TNEACutoff)
         .where(
             TNEACutoff.community == comm,
+            year_condition(),
             or_(
                 TNEACutoff.college_name.ilike(f"%{search_col}%"),
                 TNEACutoff.college_code == allotted_college.strip(),
             ),
             TNEACutoff.branch_name.ilike(f"%{allotted_branch}%"),
+            TNEACutoff.cutoff_mark.is_not(None),
         )
         .limit(1)
     )
@@ -86,6 +88,7 @@ async def simulate_upward_movement(
             select(TNEACutoff)
             .where(
                 TNEACutoff.community == comm,
+                year_condition(),
                 or_(
                     TNEACutoff.college_name.ilike(f"%{search_col}%"),
                     TNEACutoff.college_code == allotted_college.strip(),
@@ -104,7 +107,7 @@ async def simulate_upward_movement(
                 continue
             seen_branches.add(b_norm)
 
-            gap = round(r.cutoff_mark - student_cutoff, 2)
+            gap = round(cast(float, r.cutoff_mark) - student_cutoff, 2)
             prob_label, prob_icon, prob_pct = calculate_upward_probability(gap)
             upward_targets.append(
                 {

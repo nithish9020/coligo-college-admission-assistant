@@ -53,12 +53,13 @@ def stream_agent_response(
 
     async def _run_query() -> tuple[str, list[str]]:
         async with async_session_factory() as db:
-            return await handle_rag_query(
+            answer, sources, _trace = await handle_rag_query(
                 db=db,
                 query_text=query,
                 session_key=session_key,
                 system_calculated_cutoff=cutoff,
             )
+            return answer, sources
 
     try:
         answer, sources = _run_async_safely(_run_query())

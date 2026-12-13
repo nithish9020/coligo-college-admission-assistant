@@ -7,6 +7,7 @@ from openai import AsyncOpenAI
 from api.core.config import settings
 from api.core.exceptions import DocumentProcessingError
 from api.core.logging import get_logger
+from api.services.trace import record_llm_call
 
 logger = get_logger(__name__)
 
@@ -67,6 +68,11 @@ def _resolve_openai_compatible_config(
         )
         model = settings.LLM_MODEL or "deepseek-chat"
         base_url = settings.LLM_BASE_URL or "https://api.deepseek.com/v1"
+    elif provider == "nvidia":
+        # Only the NVIDIA key: never send another provider's key to NVIDIA.
+        api_key = settings.NVIDIA_API_KEY or ""
+        model = settings.LLM_MODEL
+        base_url = settings.NVIDIA_BASE_URL
     elif provider == "ollama":
         api_key = settings.LLM_API_KEY or "ollama"
         model = settings.LLM_MODEL or "llama3.2:3b"
@@ -113,6 +119,8 @@ async def _generate_with_openai_compatible(
     if is_reasoning_model and "groq.com" in (base_url or ""):
         extra_params["reasoning_effort"] = "low"
     max_tokens = 2048 if is_reasoning_model else 1024
+    if base_url == settings.NVIDIA_BASE_URL:
+        max_tokens = settings.NVIDIA_MAX_TOKENS
 
     for attempt in range(2):
         try:
@@ -127,6 +135,8 @@ async def _generate_with_openai_compatible(
             if content:
                 text: str = str(content).strip()
                 if text:
+                    usage = getattr(response, "usage", None)
+                    record_llm_call(model, getattr(usage, "total_tokens", None))
                     return text
             raise DocumentProcessingError("LLM returned an empty response.")
         except Exception as e:
@@ -154,6 +164,13 @@ async def _generate_with_openai_compatible(
     )
 
 
+def _gemini_candidates(*alternatives: str) -> list[str]:
+    """Configured model first, then alternatives; pinned when fallback is off."""
+    if not settings.LLM_FALLBACK_ENABLED:
+        return [settings.GEMINI_MODEL]  # evaluation: one fixed model
+    return list(dict.fromkeys([settings.GEMINI_MODEL, *alternatives]))
+
+
 async def _generate_with_gemini(
     prompt: str, candidate_models: list[str] | None = None
 ) -> str:
@@ -161,18 +178,9 @@ async def _generate_with_gemini(
     from google.genai import types as genai_types
 
     client = _get_gemini_client()
-    models_to_try = candidate_models or [
-        settings.GEMINI_MODEL,
-        "gemini-2.5-flash-lite",
-        "gemini-3.5-flash-lite",
-        "gemini-flash-latest",
-    ]
-    deduped_models: list[str] = []
-    seen: set[str] = set()
-    for m in models_to_try:
-        if m not in seen:
-            seen.add(m)
-            deduped_models.append(m)
+    deduped_models = candidate_models or _gemini_candidates(
+        "gemini-2.5-flash-lite", "gemini-3.5-flash-lite", "gemini-flash-latest"
+    )
 
     last_error: Exception | None = None
     for model_name in deduped_models:
@@ -182,7 +190,7 @@ async def _generate_with_gemini(
 
                 def _generate(
                     current_client: Any, target_model: str = model_name
-                ) -> str:
+                ) -> tuple[str, int | None]:
                     response = current_client.models.generate_content(
                         model=target_model,
                         contents=prompt,
@@ -192,10 +200,14 @@ async def _generate_with_gemini(
                             max_output_tokens=1024,
                         ),
                     )
-                    return response.text or ""
+                    usage = getattr(response, "usage_metadata", None)
+                    return response.text or "", getattr(
+                        usage, "total_token_count", None
+                    )
 
-                text = await asyncio.to_thread(_generate, client, model_name)
+                text, tokens = await asyncio.to_thread(_generate, client, model_name)
                 if text and text.strip():
+                    record_llm_call(model_name, tokens)
                     return text.strip()
                 raise DocumentProcessingError(
                     f"Gemini model '{model_name}' returned an empty response."
@@ -253,7 +265,7 @@ async def generate_response_from_llm(prompt: str) -> str:
             has_groq = bool(
                 settings.GROQ_API_KEY or settings.LLM_API_KEY or settings.OPENAI_API_KEY
             )
-            if has_groq:
+            if has_groq and settings.LLM_FALLBACK_ENABLED:
                 try:
                     logger.info("failing_over_to_groq_llm")
                     return await _generate_with_openai_compatible(
@@ -279,7 +291,7 @@ async def generate_response_from_llm(prompt: str) -> str:
                 provider=primary_provider,
                 error=str(openai_err),
             )
-            if settings.GEMINI_API_KEY:
+            if settings.GEMINI_API_KEY and settings.LLM_FALLBACK_ENABLED:
                 try:
                     logger.info("failing_over_to_gemini_llm")
                     return await _generate_with_gemini(prompt)
@@ -303,16 +315,7 @@ async def _stream_with_gemini(
     from google.genai import types as genai_types
 
     client = _get_gemini_client()
-    models_to_try = candidate_models or [
-        settings.GEMINI_MODEL,
-        "gemini-3.8-flash",
-    ]
-    deduped_models: list[str] = []
-    seen: set[str] = set()
-    for m in models_to_try:
-        if m not in seen:
-            seen.add(m)
-            deduped_models.append(m)
+    deduped_models = candidate_models or _gemini_candidates("gemini-3.8-flash")
 
     last_error: Exception | None = None
     for model_name in deduped_models:
@@ -372,6 +375,8 @@ async def _stream_with_openai_compatible(
     if is_reasoning_model and "groq.com" in (base_url or ""):
         extra_params["reasoning_effort"] = "low"
     max_tokens = 2048 if is_reasoning_model else 1024
+    if base_url == settings.NVIDIA_BASE_URL:
+        max_tokens = settings.NVIDIA_MAX_TOKENS
 
     response = await client.chat.completions.create(
         model=model,
@@ -403,7 +408,7 @@ async def generate_stream_from_llm(prompt: str) -> AsyncIterator[str]:
             has_groq = bool(
                 settings.GROQ_API_KEY or settings.LLM_API_KEY or settings.OPENAI_API_KEY
             )
-            if has_groq:
+            if has_groq and settings.LLM_FALLBACK_ENABLED:
                 logger.info("failing_over_to_groq_streaming")
                 async for token in _stream_with_openai_compatible(
                     prompt, provider_override="groq"
@@ -422,7 +427,7 @@ async def generate_stream_from_llm(prompt: str) -> AsyncIterator[str]:
                 provider=primary_provider,
                 error=str(openai_err),
             )
-            if settings.GEMINI_API_KEY:
+            if settings.GEMINI_API_KEY and settings.LLM_FALLBACK_ENABLED:
                 logger.info("failing_over_to_gemini_streaming")
                 async for token in _stream_with_gemini(prompt):
                     yield token

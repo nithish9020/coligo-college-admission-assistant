@@ -1,10 +1,11 @@
-from typing import Any, List
+from typing import Any, List, cast
 
 from fastapi import APIRouter, Depends, Query, status
 from pydantic import BaseModel, Field
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from api.core.database import get_db
+from api.core.deps import get_current_admin
 from api.core.logging import get_logger
 from api.services.cutoff_service import (
     generate_choice_filling_recommendations,
@@ -106,7 +107,7 @@ async def search_cutoffs(
             college_name=r.college_name,
             branch_name=r.branch_name,
             community=r.community,
-            cutoff_mark=r.cutoff_mark,
+            cutoff_mark=cast(float, r.cutoff_mark),
         )
         for r in records
     ]
@@ -115,11 +116,15 @@ async def search_cutoffs(
 @router.post(
     "/seed",
     status_code=status.HTTP_200_OK,
+    dependencies=[Depends(get_current_admin)],
     summary="Seed Official TNEA Cutoffs from Knowledge Base",
 )
 async def seed_cutoffs(
+    force: bool = Query(
+        default=False, description="Delete existing rows and reseed from the file"
+    ),
     db: AsyncSession = Depends(get_db),
 ) -> dict[str, Any]:
-    """Seed the database with official closing cutoffs."""
-    inserted = await seed_cutoffs_from_file(db)
+    """Seed the database with official closing cutoffs (admin only)."""
+    inserted = await seed_cutoffs_from_file(db, force=force)
     return {"status": "success", "records_seeded": inserted}

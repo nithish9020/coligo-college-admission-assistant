@@ -3,12 +3,14 @@ from typing import Any
 from api.core.logging import get_logger
 from api.services.agent.math_evaluator import calculate_tnea_cutoff
 from api.services.agent.state import AgentState
+from api.services.cutoff_service import today_line
 from api.services.llm_service import generate_response_from_llm
 from api.services.rag_service import (
     HISTORY_BLOCK_TEMPLATE,
     SYSTEM_PROMPT_TEMPLATE,
     validate_numeric_facts,
 )
+from api.services.trace import record_llm_error
 
 logger = get_logger(__name__)
 
@@ -130,7 +132,7 @@ async def synthesizer_node(state: AgentState) -> dict[str, Any]:
     if guideline_str:
         llm_question = f"{guideline_str}\n{llm_question}"
 
-    prompt = SYSTEM_PROMPT_TEMPLATE.format(
+    prompt = today_line() + SYSTEM_PROMPT_TEMPLATE.format(
         context=compiled_context,
         question=llm_question,
         history=(
@@ -143,12 +145,13 @@ async def synthesizer_node(state: AgentState) -> dict[str, Any]:
         raw_response = await generate_response_from_llm(prompt)
     except Exception as e:
         logger.error("synthesizer_llm_failed", error=str(e))
+        record_llm_error("synthesizer", e)
         raw_response = (
             "We are currently experiencing high inquiry volume. "
             "Please check back shortly or refer to the official TNEA portal."
         )
 
-    is_valid = validate_numeric_facts(
+    is_valid, _ = validate_numeric_facts(
         raw_response, compiled_context, cutoff, query_text=raw_message
     )
     if not is_valid:

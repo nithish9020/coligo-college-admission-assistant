@@ -51,7 +51,7 @@ async def chat_endpoint(
         if calculated_cutoff is None and profile.calculated_cutoff is not None:
             calculated_cutoff = profile.calculated_cutoff
 
-    response_text, sources = await handle_rag_query(
+    response_text, sources, trace = await handle_rag_query(
         db,
         request.message,
         session_key=session_key,
@@ -66,6 +66,7 @@ async def chat_endpoint(
         session_id=request.session_id,
         suggested_followups=suggested_followups,
         calculated_cutoff=calculated_cutoff,
+        debug=trace.to_dict() if request.debug else None,
     )
 
 

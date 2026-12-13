@@ -38,23 +38,22 @@ in this repo yet (`backend/`, `frontend/`, `alembic/`).
 
 ### Knowledge base
 
-[`data/skcet_tnea_knowledge_base.pdf`](data/) is the seed corpus. It was
-compiled from official SKCET sources — the
-[academics](https://skcet.ac.in/academics/ug-pg-doctorate/),
-[admission procedure](https://skcet.ac.in/admissions/admission-procedure/)
-and [cut-off marks](https://skcet.ac.in/cut-off-marks/) pages, including the
-2024-2025 and 2023-2024 cut-off PDFs — plus the TNEA counselling process
-(cutoff formula, tie-breaking, community categories).
+The seed corpus is plain text in [`data/`](data/):
 
-Cutoff figures were transcribed from the official tables and verified
-cell-by-cell against them. Blank cells in the source (no admission recorded
-for that community) are written as "not available" rather than guessed, so
-the assistant never invents a cutoff. Ingest it with:
+- `tnea_2023_cutoffs.txt`, `tnea_2024_cutoffs.txt`, `tnea_2025_cutoffs.txt`:
+  one line per college and branch, built by `scripts/build_cutoff_data.py`.
+  Blank cells are written as "not available", never guessed.
+- `tnea_2026_brochure.txt`, `tnea_2026_schedule.txt`,
+  `tnea_fee_concessions.txt`: eligibility, documents, fees, dates and
+  concessions, built from the official TNEA PDFs by
+  `scripts/build_admission_text.py`.
+
+Ingest a file with:
 
 ```bash
 curl -X POST http://localhost:8000/documents/process \
   -H "Content-Type: application/json" \
-  -d '{"document_ref": "/app/data/skcet_tnea_knowledge_base.pdf"}'
+  -d '{"document_ref": "/app/data/tnea_2026_brochure.txt"}'
 ```
 
 (Use `/app/data/...` when the API runs in Docker — `./data` is mounted

@@ -870,7 +870,7 @@
       "y": 693,
       "width": 175,
       "height": 150,
-      "text": "Document Service\n----------\nPDF to text\nChunk (512 / 50)\nSHA-256 dedup\nEmbed + store\n\nHybrid Search\npgvector cosine\nBM25 lexical\nFlashrank reranker",
+      "text": "Document Service\n----------\nPDF to text\nChunk (512 / 50)\nSHA-256 dedup\nEmbed + store\n\nHybrid Search\npgvector cosine\nPostgreSQL FTS (ts_rank_cd)\nRRF + Flashrank reranker",
       "fontSize": 11,
       "fontFamily": 1,
       "textAlign": "center",
