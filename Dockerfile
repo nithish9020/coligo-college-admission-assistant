@@ -25,6 +25,7 @@ RUN pip install --no-cache-dir -r requirements-portal.txt && \
 COPY api ./api
 COPY data ./data
 COPY app ./app
+COPY demo ./demo
 COPY administration_portal ./administration_portal
 COPY nginx.conf.template /etc/nginx/nginx.conf.template
 COPY start.sh ./start.sh
@@ -32,5 +33,10 @@ COPY start.sh ./start.sh
 RUN chmod +x ./start.sh
 
 EXPOSE 8000
+
+# The free Render plan has little memory. The ranking model adds about 120 MB,
+# and keyword matching can push the right brochure page out of the results.
+ENV ENABLE_RERANKING=false \
+    ENABLE_HYBRID_SEARCH=false
 
 CMD ["./start.sh"]
