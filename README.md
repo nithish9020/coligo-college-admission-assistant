@@ -1,5 +1,7 @@
 # Coligo — TNEA AI Admission Assistant
 
+> **New here? Start with [FEATURES.md](FEATURES.md):** what is built, the tech stack, how CI/CD works, the roadmap and the known issues.
+
 > AI-powered student assistance chatbot for **Tamil Nadu Engineering Admissions (TNEA)** counselling. Centralized 24/7 virtual assistant over WhatsApp handling admission queries, fee structures, cutoff marks and ranks, scholarship info, and college data for Tamil Nadu engineering institutes. The current knowledge base covers Sri Krishna College of Engineering and Technology (SKCET), Coimbatore.
 
 ---
