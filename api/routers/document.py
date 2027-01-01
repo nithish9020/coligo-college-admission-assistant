@@ -2,21 +2,15 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from api.core.database import get_db
-from api.core.deps import get_current_admin, get_current_user
+from api.core.deps import get_current_admin
 from api.core.ingest_policy import validate_remote_url
 from api.core.logging import get_logger
 from api.schemas.document import (
-    DocumentItemResponse,
-    DocumentListResponse,
     DocumentProcessRequest,
     DocumentProcessResponse,
     ScrapeRequest,
 )
-from api.services.document_service import (
-    delete_document,
-    list_documents,
-    process_document,
-)
+from api.services.document_service import delete_document, process_document
 from api.services.web_scraper import scrape_college_urls_to_file
 
 router = APIRouter(prefix="/documents", tags=["Document Ingestion"])
@@ -59,8 +53,7 @@ async def process_document_endpoint(
     "/scrape",
     response_model=DocumentProcessResponse,
     status_code=status.HTTP_200_OK,
-    # Admin OR college account: the college portal's Brochures page uses it.
-    dependencies=[Depends(get_current_user)],
+    dependencies=[Depends(get_current_admin)],
     summary="Scrape College Websites & Ingest",
 )
 async def scrape_college_endpoint(
@@ -103,21 +96,6 @@ async def scrape_college_endpoint(
         skipped_chunks=skipped_chunks,
         extracted_text=extracted_text,
     )
-
-
-@router.get(
-    "",
-    response_model=DocumentListResponse,
-    status_code=status.HTTP_200_OK,
-    summary="List Ingested Documents",
-)
-async def list_documents_endpoint(
-    db: AsyncSession = Depends(get_db),
-) -> DocumentListResponse:
-    """List all ingested documents and chunk counts for the Admin Portal."""
-    docs = await list_documents(db)
-    items = [DocumentItemResponse(**doc) for doc in docs]
-    return DocumentListResponse(total=len(items), documents=items)
 
 
 @router.delete(

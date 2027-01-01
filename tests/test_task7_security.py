@@ -127,8 +127,6 @@ def test_scraper_rechecks_redirects(allow, monkeypatch):
 
 def _token(role):
     claims = {"role": role, "email": f"{role}@example.com"}
-    if role == "college":
-        claims["college_id"] = 1
     return {"Authorization": f"Bearer {create_access_token(claims)}"}
 
 
@@ -149,13 +147,6 @@ ADMIN_ONLY = [
     ("post", "/documents/process", {"document_ref": "data/x.pdf"}),
     ("delete", "/documents/1", None),
     ("post", "/cutoffs/seed", None),
-    ("get", "/escalations", None),
-    ("post", "/escalations/1/reply", {"message": "hi"}),
-    ("patch", "/escalations/1/status", {"status": "resolved"}),
-    ("patch", "/escalations/1/resolve", None),
-    ("get", "/analytics/summary", None),
-    ("get", "/analytics/conversations", None),
-    ("get", "/analytics/conversations/1", None),
 ]
 
 
@@ -166,25 +157,26 @@ def test_admin_endpoints_require_token(client, method, path, body):
 
 
 @pytest.mark.parametrize("method, path, body", ADMIN_ONLY)
-def test_admin_endpoints_reject_college_role(client, method, path, body):
+def test_admin_endpoints_reject_other_roles(client, method, path, body):
     kwargs = {"json": body} if body is not None else {}
+    # only service tokens with the admin role are recognised at all
     resp = getattr(client, method)(path, headers=_token("college"), **kwargs)
-    assert resp.status_code == 403
+    assert resp.status_code == 401
 
 
 def test_scrape_requires_login_and_allowlisted_url(client, allow):
     body = {"urls": ["https://example.com"], "college_name": "X"}
     assert client.post("/documents/scrape", json=body).status_code == 401
-    # college accounts may scrape (portal Brochures page), but only allowlisted
-    # https URLs; rejected before any network access
     resp = client.post("/documents/scrape", json=body, headers=_token("college"))
-    assert resp.status_code == 422
-    resp = client.post(
-        "/documents/scrape",
-        json={"urls": ["http://skcet.ac.in"], "college_name": "X"},
-        headers=_token("admin"),
-    )
-    assert resp.status_code == 422
+    assert resp.status_code == 401
+    # only allowlisted https URLs; rejected before any network access
+    for url in ("https://example.com", "http://skcet.ac.in"):
+        resp = client.post(
+            "/documents/scrape",
+            json={"urls": [url], "college_name": "X"},
+            headers=_token("admin"),
+        )
+        assert resp.status_code == 422
 
 
 def test_admin_process_outside_data_is_422(client):

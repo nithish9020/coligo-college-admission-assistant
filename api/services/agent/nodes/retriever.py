@@ -34,7 +34,7 @@ async def _fetch_college_chunks(
             col_stmt = (
                 select(DocumentChunk, Document.document_ref)
                 .join(Document, DocumentChunk.document_id == Document.id)
-                .where(col_filter)
+                .where(col_filter, Document.visibility == "PUBLIC")
                 .order_by(DocumentChunk.embedding.cosine_distance(query_vector))
                 .limit(per_college_k)
             )
@@ -45,8 +45,10 @@ async def _fetch_college_chunks(
                     multi_rows.append((ch, d_ref))
         return multi_rows
 
-    stmt = select(DocumentChunk, Document.document_ref).join(
-        Document, DocumentChunk.document_id == Document.id
+    stmt = (
+        select(DocumentChunk, Document.document_ref)
+        .join(Document, DocumentChunk.document_id == Document.id)
+        .where(Document.visibility == "PUBLIC")
     )
     if colleges:
         kw = colleges[0]
@@ -86,7 +88,7 @@ async def _fetch_structured_context(
         year_label,
         years_in_text,
     )
-    from api.services.message_formatter import calculate_admission_chance
+    from api.services.message_formatter import compare_with_closing_mark
 
     # 1. Choice filling / recommendations when cutoff is known
     if (intent == "choice_filling" or not colleges) and cutoff is not None:
@@ -101,7 +103,7 @@ async def _fetch_structured_context(
         lines = [
             "=== OFFICIAL TNEA 3-TIER CHOICE FILLING PREFERENCE DATA ===",
             f"Candidate Cutoff: {cutoff:g} / 200.0 | Community: {comm_label}",
-            "\nAMBITIOUS / DREAM CHOICES (Reach options):",
+            "\nAMBITIOUS (uncertain or unlikely):",
         ]
         for it in recs["ambitious"][:5]:
             d = it["difference"]
@@ -111,7 +113,7 @@ async def _fetch_structured_context(
             c_mark = it["cutoff_mark"]
             lines.append(f"• {c_name} | {b_name} | Cutoff: {c_mark} ({diff})")
 
-        lines.append("\nTARGET / REALISTIC CHOICES (High probability):")
+        lines.append("\nTARGET (likely):")
         for it in recs["target"][:6]:
             c_name = it["college_name"]
             b_name = it["branch_name"]
@@ -119,7 +121,7 @@ async def _fetch_structured_context(
             d = it["difference"]
             lines.append(f"• {c_name} | {b_name} | Cutoff: {c_mark} ({d:g})")
 
-        lines.append("\nSAFE / BACKUP CHOICES (Safe options):")
+        lines.append("\nSAFE (very likely, not guaranteed):")
         for it in recs["safe"][:5]:
             c_name = it["college_name"]
             b_name = it["branch_name"]
@@ -156,7 +158,7 @@ async def _fetch_structured_context(
             for r in sql_records:
                 chance_str = ""
                 if cutoff is not None and r.cutoff_mark is not None:
-                    badge, _ = calculate_admission_chance(cutoff, r.cutoff_mark)
+                    badge = compare_with_closing_mark(cutoff, r.cutoff_mark)
                     chance_str = f" [{badge}]"
                 value = format_cutoff_value(r.cutoff_mark, r.community)
                 lines.append(

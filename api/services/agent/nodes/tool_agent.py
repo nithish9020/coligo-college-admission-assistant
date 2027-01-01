@@ -8,6 +8,7 @@ from api.core.logging import get_logger
 from api.services.agent.llm_factory import get_agent_chat_model
 from api.services.agent.state import AgentState
 from api.services.agent.tools import create_agent_tools
+from api.services.conversation_service import said_by_student
 from api.services.cutoff_service import loaded_years, today_line, years_in_text
 from api.services.trace import (
     record_llm_call,
@@ -56,11 +57,21 @@ CORE RULES:
      Pass `years` when the student names a year ("2024-25" is 2024) or compares
      years. Without it the tool returns the latest year. Always state the year of
      the cutoffs you give, and never present one year's cutoff as another's.
-   - Call `compare_colleges_cutoffs` when comparing cutoffs across two or more colleges
-     (e.g., 'Compare PSG and CIT for CSE' or 'SKCET vs Kumaraguru').
+   - Call `compare_colleges_cutoffs` when comparing two or more colleges in any way
+     (e.g., 'Compare PSG and CIT for CSE' or 'SKCET vs Kumaraguru'). Pass the
+     student's community and cutoff if you know them.
+   - Call `plan_college_cost` for the total cost, scholarships, fee concessions or
+     money worries. Pass everything the student has said so far.
+   - Call `show_counselling_calendar` when asked about dates or what comes next.
    - Call `get_choice_filling_recommendations_tool` when cutoff and community are
-     provided to generate 3-tier Ambitious / Target / Safe recommendations.
+     provided to generate Ambitious / Target / Safe recommendations. Give
+     each seat's chance as the tool states it. Never call a seat guaranteed.
      Pass `district` (e.g. 'Coimbatore', 'Erode') if the student specifies a location.
+   - Call `check_admission_chance` when asked if a cutoff can get a college or
+     branch. Give its label, range and past mark as they are, and say that it is an
+     estimate. Never make up a percentage.
+   - Call `review_choice_list` when the student sends a list of their own choices.
+     Explain its findings in order. Do not add problems that it did not find.
    - Call `search_admission_brochures` for questions on the counselling process,
      dates, eligibility, certificates, fees, scholarships, hostel, campus rules.
    - Call `calculate_cutoff_from_marks` if Maths, Physics, Chemistry marks are given.
@@ -72,6 +83,7 @@ CORE RULES:
    - If the student writes in Tanglish, reply warmly in friendly Tanglish.
    - If the student writes in Tamil, reply in clear Tamil/English text.
    - If in English, reply in friendly English.
+   - Do not guess a gender: no "thambi", "anna", "sir" or "madam".
 3. WhatsApp & Text Formatting (CRITICAL):
    - WhatsApp CANNOT render Markdown tables (| col1 | col2 |).
    - NEVER output markdown tables or pipes (|---|).
@@ -98,6 +110,10 @@ CORE RULES:
      • College – Branch (Cutoff: Y)
      *Safe (Backup)*
      • College – Branch (Cutoff: Z)
+   - When a tool says that the student sees a table, chart or card, do not repeat
+     it: answer in 2 to 4 short sentences with your advice, and no list of colleges.
+   - Say nothing about the quality, placements or campus of a college unless a tool
+     said it.
    - Use *bold* with single asterisks. Keep answers scannable on mobile screens.
 4. Multi-Turn Context:
    - When the student previously provided cutoff/marks and now gives their community,
@@ -105,6 +121,11 @@ CORE RULES:
 """
 
 
+_LANGUAGES = {
+    "english": "English",
+    "tanglish": "Tanglish",
+    "tamil": "Tamil script",
+}
 _YEAR_TOOLS = ("query_college_cutoffs", "compare_colleges_cutoffs")
 
 
@@ -151,6 +172,9 @@ def _build_agent_messages(
         messages.append(
             SystemMessage(content=f"Student Profile Context: {', '.join(profile_info)}")
         )
+
+    if language := _LANGUAGES.get(state.get("language_preference") or ""):
+        messages.append(SystemMessage(content=f"Write this answer in {language}."))
 
     messages.append(HumanMessage(content=raw_message))
     return messages
@@ -239,7 +263,11 @@ async def tool_agent_node(state: AgentState, config: RunnableConfig) -> dict[str
     history_text = state.get("history_text", "")
     session_key = state.get("session_key", "")
 
-    tools = create_agent_tools(db, session_key=session_key)
+    tools = create_agent_tools(
+        db,
+        session_key=session_key,
+        said=f"{said_by_student(history_text)}\n{raw_message}",
+    )
     tool_map = {t.name: t for t in tools}
     llm = get_agent_chat_model().bind_tools(tools)
 

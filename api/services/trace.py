@@ -45,6 +45,8 @@ class PipelineTrace:
     error: str | None = None
     # LLM failures the app handled itself (fallback text, raw query, ...).
     llm_errors: list[str] = field(default_factory=list)
+    # What the web chat draws below the answer, by kind (see web cards.tsx).
+    cards: dict[str, Any] = field(default_factory=dict)
 
     def add_time(self, stage: str, ms: float) -> None:
         self.timings_ms[stage] = round(self.timings_ms.get(stage, 0.0) + ms, 2)
@@ -121,6 +123,13 @@ def record_llm_error(stage: str, error: Exception) -> None:
     trace = _CURRENT.get()
     if trace is not None:
         trace.llm_errors.append(f"{stage}: {str(error)[:300]}")
+
+
+def add_card(kind: str, data: dict[str, Any]) -> None:
+    """Show a card with this answer. A later card of the same kind replaces it."""
+    trace = _CURRENT.get()
+    if trace is not None:
+        trace.cards[kind] = data
 
 
 def record_tool_call(name: str, args: Any, output: Any) -> None:

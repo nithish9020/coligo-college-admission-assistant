@@ -6,6 +6,7 @@ from api.services.agent.math_evaluator import (
     extract_marks_from_text,
 )
 from api.services.agent.state import AgentState
+from api.services.conversation_service import said_by_student
 from api.services.rag_service import detect_college_keywords
 
 COMMUNITIES = ["BCM", "MBC", "SCA", "OC", "BC", "SC", "ST"]
@@ -20,6 +21,24 @@ ESCALATION_KEYWORDS = [
     "seat booking",
     "capitation",
 ]
+
+_PERSON = (
+    r"(?:human|real person|person|someone|counsell?ors?|staff|officer|"
+    r"admissions? (?:office|team))"
+)
+# A student asking for a person, in English or Tanglish. Only direct requests:
+# "TNEA counselling" or "how many staff" must not match.
+HUMAN_REQUEST = re.compile(
+    rf"\b(?:talk|speak|chat|connect(?: me)?|call)\b(?: \w+)? (?:to|with)"
+    rf"(?: (?:a|an|the|your|any|some|real|live|college))*"
+    rf" {_PERSON}\b"
+    rf"|\b(?:need|want) (?:a|some) (?:human|real person|counsell?or)\b"
+    rf"|\b(?:yaar|yaaru|aal|staff|officer|counsell?or|person)"
+    rf" ?(?:kitta|kitte|kita)\w* (?:pesa|kekka)\w*"
+    rf"|\b(?:human|counsell?or|staff) (?:venum|vendum)\b",
+    re.IGNORECASE,
+)
+HUMAN_REQUEST_REASON = "The student asked for a person"
 
 CHOICE_KEYWORDS = [
     "choice filling",
@@ -207,6 +226,13 @@ async def router_node(state: AgentState) -> dict[str, Any]:
                 "escalation_reason": reason,
             }
 
+    if HUMAN_REQUEST.search(raw_text):
+        return {
+            "intent": "escalation",
+            "is_escalated": True,
+            "escalation_reason": HUMAN_REQUEST_REASON,
+        }
+
     # 2. Retrieve persistent student profile memory
     session_key = state.get("session_key", "")
     from api.services.student_profile_service import (
@@ -216,7 +242,7 @@ async def router_node(state: AgentState) -> dict[str, Any]:
 
     profile = get_student_profile(session_key) if session_key else None
 
-    history_text = state.get("history_text", "")
+    history_text = said_by_student(state.get("history_text", ""))
 
     # 3. Extract community (fallback to profile and history)
     community = (

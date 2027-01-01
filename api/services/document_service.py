@@ -1,10 +1,11 @@
 import os
 import urllib.error
 import urllib.request
-from typing import Tuple
+from collections.abc import Awaitable, Callable
+from typing import Any, Tuple
 from urllib.parse import urlparse
 
-from sqlalchemy import func, select
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from api.core.config import settings
@@ -122,6 +123,72 @@ def _fetch_from_local_path(path: str) -> bytes:
         ) from e
 
 
+async def store_document(
+    db: AsyncSession,
+    document_ref: str,
+    chunks: list[dict[str, Any]],
+    before_save: Callable[[AsyncSession], Awaitable[Callable[[Document], None]]]
+    | None = None,
+) -> Tuple[Document, int]:
+    """Embed the chunks and store them as one searchable document, replacing any
+    earlier copy with the same reference. Returns (document, vectors reused).
+
+    `before_save` runs in the same transaction, after embedding and before
+    anything is written; the function it returns receives the new document.
+    """
+    # Reuse existing embeddings by sha256 to save API calls, while every
+    # document still owns its own DocumentChunk rows.
+    vectors: dict[str, Any] = {}
+    hashes = [c["sha256"] for c in chunks]
+    if hashes:
+        known = await db.execute(
+            select(DocumentChunk.sha256, DocumentChunk.embedding).where(
+                DocumentChunk.sha256.in_(hashes)
+            )
+        )
+        for sha256_hash, emb in known.all():
+            vectors.setdefault(sha256_hash, emb)
+    missing = [c for c in chunks if c["sha256"] not in vectors]
+    if missing:
+        embedded = await get_embeddings([c["text_content"] for c in missing])
+        for c, emb in zip(missing, embedded, strict=True):
+            vectors[c["sha256"]] = emb
+
+    link = await before_save(db) if before_save else None
+
+    existing_query = select(Document).where(Document.document_ref == document_ref)
+    existing = (await db.execute(existing_query)).scalars().first()
+    if existing:
+        logger.info(
+            "document_reprocessing_deleting_old_record", document_ref=document_ref
+        )
+        await db.delete(existing)
+        await db.flush()
+
+    document = Document(document_ref=document_ref)
+    db.add(document)
+    await db.flush()  # Populates document.id
+    if link:
+        link(document)
+    for c in chunks:
+        db.add(
+            DocumentChunk(
+                document_id=document.id,
+                chunk_index=c["chunk_index"],
+                text_content=c["text_content"],
+                sha256=c["sha256"],
+                embedding=vectors[c["sha256"]],
+            )
+        )
+    await db.commit()
+
+    # New documents must be retrievable at once, so drop remembered answers.
+    from api.services.rag_service import clear_rag_response_cache
+
+    clear_rag_response_cache()
+    return document, len(chunks) - len(missing)
+
+
 async def process_document(
     db: AsyncSession, document_ref: str, chunk_mode: str | None = None
 ) -> Tuple[str, int, int, int]:
@@ -168,62 +235,7 @@ async def process_document(
     # "<ref>#record" so both chunkings of the same file can coexist.
     document_ref = stored_document_ref(document_ref, mode)
 
-    # 2. Manage existing document references (re-processing scenario)
-    existing_doc_query = select(Document).where(Document.document_ref == document_ref)
-    existing_doc = (await db.execute(existing_doc_query)).scalars().first()
-    if existing_doc:
-        logger.info(
-            "document_reprocessing_deleting_old_record", document_ref=document_ref
-        )
-        await db.delete(existing_doc)
-        await db.flush()
-
-    # 3. Create new Document record
-    db_document = Document(document_ref=document_ref)
-    db.add(db_document)
-    await db.flush()  # Populates db_document.id
-
-    # 4. Smart Deduplication: Reuse existing embeddings by sha256 to save API calls
-    # while ensuring every document owns its own DocumentChunk rows.
-    all_hashes = [c["sha256"] for c in chunks]
-    existing_embedding_map = {}
-    if all_hashes:
-        existing_chunks_query = select(
-            DocumentChunk.sha256, DocumentChunk.embedding
-        ).where(DocumentChunk.sha256.in_(all_hashes))
-        result = await db.execute(existing_chunks_query)
-        for sha256_hash, emb in result.all():
-            if sha256_hash not in existing_embedding_map:
-                existing_embedding_map[sha256_hash] = emb
-
-    # 5. Fetch Embeddings only for brand new hashes to save cost/time
-    missing_chunks = [c for c in chunks if c["sha256"] not in existing_embedding_map]
-    if missing_chunks:
-        texts_to_embed = [c["text_content"] for c in missing_chunks]
-        new_embeddings = await get_embeddings(texts_to_embed)
-        for c, emb in zip(missing_chunks, new_embeddings, strict=False):
-            existing_embedding_map[c["sha256"]] = emb
-
-    # 6. Add all chunks for this document using the embedding map
-    for chunk_data in chunks:
-        db_chunk = DocumentChunk(
-            document_id=db_document.id,
-            chunk_index=chunk_data["chunk_index"],
-            text_content=chunk_data["text_content"],
-            sha256=chunk_data["sha256"],
-            embedding=existing_embedding_map[chunk_data["sha256"]],
-        )
-        db.add(db_chunk)
-
-    # Commit all changes to the database
-    await db.commit()
-
-    # Invalidate in-memory RAG query cache so new documents are immediately retrievable
-    from api.services.rag_service import clear_rag_response_cache
-
-    clear_rag_response_cache()
-
-    reused_embeddings_count = total_chunks - len(missing_chunks)
+    _, reused_embeddings_count = await store_document(db, document_ref, chunks)
     logger.info(
         "document_processing_db_success",
         document_ref=document_ref,
@@ -238,33 +250,6 @@ async def process_document(
         total_chunks,
         reused_embeddings_count,
     )
-
-
-async def list_documents(db: AsyncSession) -> list[dict]:
-    """List all ingested documents with chunk counts for the Admin Portal."""
-    stmt = (
-        select(
-            Document.id,
-            Document.document_ref,
-            Document.created_at,
-            func.count(DocumentChunk.id).label("chunk_count"),
-        )
-        .outerjoin(DocumentChunk, DocumentChunk.document_id == Document.id)
-        .group_by(Document.id, Document.document_ref, Document.created_at)
-        .order_by(Document.created_at.desc())
-    )
-    result = await db.execute(stmt)
-    rows = result.all()
-
-    return [
-        {
-            "id": row.id,
-            "document_ref": row.document_ref,
-            "chunk_count": row.chunk_count,
-            "created_at": row.created_at.isoformat(),
-        }
-        for row in rows
-    ]
 
 
 async def delete_document(db: AsyncSession, document_id: int) -> bool:

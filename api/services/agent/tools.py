@@ -8,6 +8,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from api.core.logging import get_logger
 from api.models.cutoff import TNEACutoff
 from api.models.document import Document
+from api.services.choice_review import NOTE, _line, _short_name
 from api.services.cutoff_service import (
     format_cutoff_value,
     generate_choice_filling_recommendations,
@@ -16,15 +17,19 @@ from api.services.cutoff_service import (
     year_label,
 )
 from api.services.embedding_service import get_embeddings
-from api.services.trace import record_llm_error
+from api.services.trace import add_card, record_llm_error
 
 logger = get_logger(__name__)
+SHOWN_AS_TABLE = (
+    "The student sees every one of these seats in a table below your answer. Name "
+    "the best two or three and say why. Do not repeat the whole list."
+)
 
 
 async def _list_colleges_impl(db: AsyncSession) -> str:
     """Query distinct documents and cutoffs to list verified colleges."""
     try:
-        doc_stmt = select(Document.document_ref)
+        doc_stmt = select(Document.document_ref).where(Document.visibility == "PUBLIC")
         doc_res = await db.execute(doc_stmt)
         doc_refs = [r[0] for r in doc_res.all()]
 
@@ -57,7 +62,7 @@ async def _list_colleges_impl(db: AsyncSession) -> str:
 
         if not seen_names:
             lines.append(
-                "• Sri Krishna College of Engg & Tech (SKCET 2722)\n"
+                "• Sri Krishna College of Engg & Tech (SKCET 2718)\n"
                 "• PSG College of Technology (PSG 2006)\n"
                 "• Coimbatore Institute of Technology (CIT 2007)\n"
                 "• Bannari Amman Institute of Tech (BIT 2702)\n"
@@ -68,7 +73,7 @@ async def _list_colleges_impl(db: AsyncSession) -> str:
     except Exception as e:
         logger.error("tool_list_colleges_failed", error=str(e))
         return (
-            "Available Colleges: SKCET 2722, PSG Tech 2006, CIT 2007, "
+            "Available Colleges: SKCET 2718, PSG Tech 2006, CIT 2007, "
             "Bannari Amman 2702, Kongu KEC 2711, Kumaraguru KCT 2712."
         )
 
@@ -200,33 +205,32 @@ async def _choice_recs_impl(
             branches=preferred_branches,
             district=district,
         )
-        dist_label = f" in {district.title()}" if district else ""
-        lines = [
-            f"TNEA 3-Tier Choice Filling List{dist_label} ({cutoff:g} / 200.0 | "
-            f"{community.upper()}):",
-            "\nAMBITIOUS (Reach Options):",
+        shown = [
+            row | {"tier": tier, "college_name": _short_name(row["college_name"])}
+            for tier, most in (("ambitious", 4), ("target", 5), ("safe", 4))
+            for row in recs[tier][:most]
         ]
-        for it in recs["ambitious"][:5]:
-            d = it["difference"]
-            diff = f"+{d:g}" if d > 0 else f"{d:g}"
-            lines.append(
-                f"• {it['college_name']} | {it['branch_name']} | "
-                f"Cutoff: {it['cutoff_mark']:g} ({diff})"
+        if not shown:
+            return (
+                "No seat in the official lists fits this mark and these wishes. "
+                "Suggest another branch or district."
             )
-
-        lines.append("\nTARGET (Realistic Options):")
-        for it in recs["target"][:6]:
-            lines.append(
-                f"• {it['college_name']} | {it['branch_name']} | "
-                f"Cutoff: {it['cutoff_mark']:g} ({it['difference']:g})"
-            )
-
-        lines.append("\nSAFE (Backup Options):")
-        for it in recs["safe"][:5]:
-            lines.append(
-                f"• {it['college_name']} | {it['branch_name']} | "
-                f"Cutoff: {it['cutoff_mark']:g} ({it['difference']:g})"
-            )
+        add_card(
+            "seats",
+            {"cutoff": cutoff, "community": community.upper(), "rows": shown},
+        )
+        dist_label = f" in {district.title()}" if district else ""
+        lines = [f"Seats{dist_label} for {cutoff:g}, {community.upper()}:"]
+        for tier, title in (
+            ("ambitious", "AMBITIOUS (uncertain or unlikely)"),
+            ("target", "TARGET (likely)"),
+            ("safe", "SAFE (very likely, never guaranteed)"),
+        ):
+            lines.append(f"\n{title}:")
+            lines += [f"• {_line(r, cutoff)}" for r in shown if r["tier"] == tier] or [
+                "• None"
+            ]
+        lines += ["", NOTE, SHOWN_AS_TABLE]
         return "\n".join(lines)
     except Exception as e:
         logger.error("tool_choice_recommendations_failed", error=str(e))
@@ -276,9 +280,12 @@ def _calc_cutoff_impl(maths: float, physics: float, chemistry: float) -> str:
 
 
 def create_agent_tools(  # noqa: C901
-    db: AsyncSession, session_key: str = ""
+    db: AsyncSession, session_key: str = "", said: str = ""
 ) -> list[Any]:
-    """Create and bind database-connected tools for the TNEA counselor agent."""
+    """Create and bind database-connected tools for the TNEA counselor agent.
+
+    said: what the student wrote, to check that an amount came from them.
+    """
 
     @tool
     async def list_available_colleges() -> str:
@@ -326,15 +333,17 @@ def create_agent_tools(  # noqa: C901
         branch: Optional[str] = None,
         community: Optional[str] = None,
         years: Optional[List[int]] = None,
+        cutoff: Optional[float] = None,
     ) -> str:
-        """Compare official TNEA cutoffs between two or more colleges
-        (e.g. ['PSG', 'SKCET']).
+        """Compare two or three colleges: cutoffs over the years, the student's
+        chance, and fees, hostel and placements from the colleges' documents.
 
         Args:
             colleges: List of college names or aliases (e.g. ['PSG', 'SKCET', 'CIT']).
             branch: Optional department to compare (e.g. 'CSE', 'ECE').
             community: Optional reservation community (e.g. 'BC', 'OC').
             years: Counselling years, e.g. [2024]. Leave out for the latest year.
+            cutoff: The student's own cutoff out of 200, if known.
         """
         logger.info(
             "tool_invoked_compare_colleges_cutoffs",
@@ -343,7 +352,14 @@ def create_agent_tools(  # noqa: C901
             community=community,
             years=years,
         )
-        return await _compare_colleges_impl(db, colleges, branch, community, years)
+        from api.services.college_compare import compare_card, compare_text
+
+        text = await _compare_colleges_impl(db, colleges, branch, community, years)
+        card = await compare_card(db, colleges, branch, community or "OC", cutoff)
+        if card is None:
+            return text
+        add_card("compare", card)
+        return f"{compare_text(card)}\n\n{text}" if years else compare_text(card)
 
     @tool
     async def get_choice_filling_recommendations_tool(
@@ -428,17 +444,16 @@ def create_agent_tools(  # noqa: C901
         return format_placement_card(college, branch)
 
     @tool
-    def predict_tnea_rank_tool(cutoff: float, community: str = "BC") -> str:
-        """Predict expected TNEA State Overall Rank and Counselling Round.
+    def predict_tnea_rank_tool(cutoff: float) -> str:
+        """The counselling round and official rank range for a cutoff.
 
         Args:
             cutoff: Student's TNEA cutoff score out of 200.0.
-            community: Student's community (OC, BC, BCM, MBC, SC, SCA, ST).
         """
-        logger.info("tool_invoked_predict_rank", cutoff=cutoff, community=community)
+        logger.info("tool_invoked_predict_rank", cutoff=cutoff)
         from api.services.rank_predictor import format_rank_prediction_message
 
-        return format_rank_prediction_message(cutoff, community)
+        return format_rank_prediction_message(cutoff)
 
     @tool
     async def download_choice_sheet_pdf_tool(
@@ -447,7 +462,7 @@ def create_agent_tools(  # noqa: C901
         preferred_branches: Optional[List[str]] = None,
         district: Optional[str] = None,
     ) -> str:
-        """Generate and deliver an official TNEA Choice Filling Sheet PDF.
+        """Make the student's draft choice list as a PDF.
 
         Args:
             cutoff: Student's TNEA cutoff score out of 200.0.
@@ -473,11 +488,19 @@ def create_agent_tools(  # noqa: C901
                 district=district,
                 session_key=session_key,
             )
+            if session_key.startswith("web:"):
+                name = pdf_url.rsplit("/", 1)[-1]
+                add_card("file", {"url": f"/files/choice_sheets/{name}"})
+                where = (
+                    "A button to open it is shown below your answer, so do not "
+                    "write a link or a button yourself."
+                )
+            else:
+                where = f"Download link: {pdf_url}"
             return (
-                f"Your official TNEA Choice Sheet PDF has been generated!\n"
-                f"Download link: {pdf_url}\n"
-                f"Cutoff: {cutoff:g} | Community: {community.upper()}\n"
-                f"Please review the choices and lock them on tneaonline.org."
+                f"The draft choice list for {cutoff:g}, {community.upper()} is ready "
+                f"as a PDF. {where} The student should review it and lock the "
+                "choices on tneaonline.org."
             )
         except Exception as e:
             logger.error("tool_generate_pdf_failed", error=str(e))
@@ -491,7 +514,7 @@ def create_agent_tools(  # noqa: C901
         community: str = "BC",
         target_branches: Optional[List[str]] = None,
     ) -> str:
-        """Simulate TNEA Upward Movement outcomes, probabilities, and best option.
+        """Harder seats in the allotted college with their chance, and every option.
 
         Call this when a student asks about upward movement, tentative allotment,
         or whether to Accept & Join vs Accept & Upward.
@@ -524,12 +547,120 @@ def create_agent_tools(  # noqa: C901
                 community=community,
                 target_branches=target_branches,
             )
+            if sim_data and sim_data["targets"]:
+                add_card(
+                    "seats",
+                    {
+                        "cutoff": cutoff,
+                        "community": community.upper(),
+                        "rows": sim_data["targets"],
+                    },
+                )
             return format_upward_movement_text(sim_data)
         except Exception as e:
             logger.error("tool_upward_simulation_failed", error=str(e))
             return f"Error simulating upward movement: {str(e)}"
 
+    @tool
+    async def check_admission_chance(
+        college: str, cutoff: float, community: str, branch: Optional[str] = None
+    ) -> str:
+        """How likely a cutoff is to get a college and branch, from past cutoffs.
+
+        Call this for "can I get SKCET CSE with 185?" or "what are my chances".
+
+        Args:
+            college: College name or TNEA code (e.g. 'SKCET', '2718').
+            cutoff: Student's cutoff out of 200.
+            community: OC, BC, BCM, MBC, SC, SCA or ST. Ask if it is not known.
+            branch: Optional branch (e.g. 'CSE'). Leave out for every branch.
+        """
+        from api.services.choice_review import chance_rows, chance_text
+
+        rows = await chance_rows(db, college, branch, cutoff, community)
+        if rows:
+            add_card(
+                "seats",
+                {"cutoff": cutoff, "community": community.upper(), "rows": rows},
+            )
+        return await chance_text(db, college, branch, cutoff, community)
+
+    @tool
+    async def review_choice_list(choices: str, cutoff: float, community: str) -> str:
+        """Check a choice list the student has made: order, safe seats, mistakes.
+
+        Args:
+            choices: The student's list, unchanged, one choice on each line.
+            cutoff: Student's cutoff out of 200.
+            community: OC, BC, BCM, MBC, SC, SCA or ST. Ask if it is not known.
+        """
+        from api.services.choice_review import review_text
+
+        return await review_text(db, choices, cutoff, community)
+
+    @tool
+    async def plan_college_cost(
+        college: Optional[str] = None,
+        tuition_per_year: Optional[float] = None,
+        hostel_per_year: Optional[float] = None,
+        community: Optional[str] = None,
+        family_income_per_year: Optional[float] = None,
+        first_graduate: Optional[bool] = None,
+        government_school: Optional[bool] = None,
+        brother_or_sister_used_concession: Optional[bool] = None,
+    ) -> str:
+        """Cost of four years, and the scholarships or fee concessions that fit.
+
+        Call this for fees, total cost, scholarships, "I cannot afford it", first
+        graduate or government school students. Leave out what the student has not
+        said, also in earlier messages. Never guess an amount.
+
+        Args:
+            college: College name or TNEA code.
+            tuition_per_year: In rupees, from the student or the college's document.
+            hostel_per_year: In rupees, from the student or the college's document.
+            community: OC, BC, BCM, MBC, SC, SCA or ST.
+            family_income_per_year: In rupees ("2 lakh" is 200000).
+            first_graduate: True if nobody in the family has a degree.
+            government_school: True if in government schools from class 6 to 12.
+            brother_or_sister_used_concession: For the first graduate concession.
+        """
+        from api.services.cost_helper import cost_card, cost_text
+
+        card = await cost_card(
+            db,
+            said=said,
+            college=college,
+            tuition=tuition_per_year,
+            hostel=hostel_per_year,
+            community=community,
+            income=family_income_per_year,
+            first_graduate=first_graduate,
+            government_school=government_school,
+            family_used_concession=brother_or_sister_used_concession,
+        )
+        add_card("cost", card)
+        return cost_text(card)
+
+    @tool
+    def show_counselling_calendar(cutoff: Optional[float] = None) -> str:
+        """The official TNEA dates as a calendar, for the student's own round.
+
+        Args:
+            cutoff: Student's cutoff out of 200, if known.
+        """
+        from datetime import date
+
+        from api.services.tnea_2026 import calendar_card, calendar_text
+
+        add_card("calendar", calendar_card(date.today(), cutoff))
+        return calendar_text(date.today(), cutoff)
+
     return [
+        plan_college_cost,
+        show_counselling_calendar,
+        check_admission_chance,
+        review_choice_list,
         list_available_colleges,
         query_college_cutoffs,
         compare_colleges_cutoffs,

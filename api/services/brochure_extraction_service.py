@@ -7,7 +7,6 @@ from openai import AsyncOpenAI, OpenAIError
 from api.core.config import settings
 from api.core.exceptions import BrochureExtractionError
 from api.core.logging import get_logger
-from api.services.pdf_extractor import extract_text_from_pdf_bytes
 
 logger = get_logger(__name__)
 
@@ -99,11 +98,10 @@ EXTRACTION_SCHEMA = {
 }
 
 
-async def extract_brochure_details(pdf_bytes: bytes) -> dict:
-    """Extract structured college/course/facility details from a brochure PDF.
+async def extract_brochure_details(document_text: str) -> dict:
+    """Extract structured college/course/facility details from a brochure's text.
 
     Raises:
-        CorruptedDocumentError / EmptyDocumentTextError: from PDF text extraction.
         BrochureExtractionError: if OpenAI is unconfigured, unreachable, or
             returns output that cannot be parsed as the expected JSON shape.
     """
@@ -113,7 +111,7 @@ async def extract_brochure_details(pdf_bytes: bytes) -> dict:
             "OPENAI_API_KEY is not configured in the application environment."
         )
 
-    text = extract_text_from_pdf_bytes(pdf_bytes)[:MAX_CHARS]
+    text = document_text[:MAX_CHARS]
 
     client = AsyncOpenAI(api_key=settings.OPENAI_API_KEY)
     logger.debug("sending_brochure_to_openai", model=settings.OPENAI_MODEL)

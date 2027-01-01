@@ -40,14 +40,26 @@ class AdministrationPortalError(Exception):
     pass
 
 
-class DuplicateEmailError(AdministrationPortalError):
-    """Raised when signing up with an email that is already registered."""
+class ConflictError(AdministrationPortalError):
+    """Raised when a value that must be unique is already in use."""
 
     pass
 
 
 class InvalidCredentialsError(AdministrationPortalError):
     """Raised when login credentials are incorrect."""
+
+    pass
+
+
+class AccountLockedError(AdministrationPortalError):
+    """Raised after too many failed sign-ins."""
+
+    pass
+
+
+class BadRequestError(AdministrationPortalError):
+    """Raised when a request is well formed but not allowed by the rules."""
 
     pass
 

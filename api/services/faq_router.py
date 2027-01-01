@@ -1,14 +1,17 @@
 import re
+from datetime import date
 from typing import Optional, Tuple
 
 from api.core.logging import get_logger
+from api.services.tnea_2026 import EVENTS, ROUNDS, YEAR, indian, span
+from api.services.upward_movement_simulator import OPTIONS_TEXT
 
 logger = get_logger(__name__)
 
 COLLEGE_CODES: dict[str, dict[str, str]] = {
     "skcet": {
         "name": "Sri Krishna College of Engineering and Technology (Autonomous)",
-        "code": "2722",
+        "code": "2718",
         "location": "Kuniamuthur, Coimbatore",
     },
     "psg": {
@@ -103,34 +106,63 @@ TNEA_PROCESS_REPLY = (
     "college within deadline."
 )
 
-TNEA_SCHEDULE_REPLY = (
-    "*Official TNEA Counselling Schedule & Round Architecture:*\n\n"
-    "• *Round 1:* Typically ranks 1 to 25,000 (Cutoff ~200.0 to 179.0)\n"
-    "• *Round 2:* Typically ranks 25,001 to 65,000 (Cutoff ~178.9 to 145.0)\n"
-    "• *Round 3:* Typically ranks 65,001 to 1,30,000 (Cutoff ~144.9 to 77.5)\n\n"
-    "*Each Round 5-Day Lifecycle:*\n"
-    "• *Days 1–3 (Choice Filling):* 3 full days to add & order college choices\n"
-    "• *Day 4 (Tentative Allotment):* Result published by 10:00 AM\n"
-    "• *Days 4–5 (Confirmation):* Confirm with Accept / Accept & Upward\n"
-    "• *Day 6:* Final allotment release & college reporting date\n\n"
-    "Reply with *Upward Movement* to understand how to upgrade your seat!"
+
+def schedule_reply(today: date) -> str:
+    lines = [f"*TNEA {YEAR} counselling rounds (official schedule)*", ""]
+    if today > max(e.end for e in EVENTS):
+        lines += [
+            f"These dates are over. The {YEAR + 1} dates will be on tneaonline.org.",
+            "",
+        ]
+    for r in ROUNDS:
+        choices, result = (
+            next(e for e in EVENTS if e.round == r.number and e.title == title)
+            for title in ("Fill your choices", "Tentative allotment")
+        )
+        lines += [
+            f"*Round {r.number}:* marks {r.high:g} to {r.low:g}, general rank "
+            f"{indian(r.first_rank)} to {indian(r.last_rank)}",
+            f"• Fill choices: {span(choices)}",
+            f"• Tentative allotment: {span(result)}",
+            "",
+        ]
+    lines += [
+        "You have 3 days to fill choices, and must confirm a seat within 2 days of "
+        "the allotment.",
+    ]
+    return "\n".join(lines)
+
+
+SCHEDULE_SOURCES = ["TNEA 2026 Official Schedule"]
+
+# From the TNEA 2026 information brochure, section 10 (data/tnea_2026_brochure.txt).
+TNEA_UPWARD_MOVEMENT_REPLY = (
+    "*Upward movement (TNEA 2026 brochure)*\n\n"
+    "When seats are left empty, students who asked for upward movement can move to "
+    "a choice higher on their own list. After an allotment you choose one of "
+    "these:\n\n"
+    f"{OPTIONS_TEXT}\n\n"
+    "*Accept and Upward* suits you if you would take this seat but want a higher "
+    "choice, and you can report to the TFC in time. If nothing better comes, you "
+    "keep the seat you have."
 )
 
-TNEA_UPWARD_MOVEMENT_REPLY = (
-    "*How TNEA Upward Movement Works (The Golden Rule):*\n\n"
-    "When you receive your tentative allotment, you get 5 confirmation options:\n\n"
-    "1. *Accept and Join:* You are 100% happy with this seat and confirm "
-    "admission.\n"
-    "2. *Accept and Upward (RECOMMENDED):* You KEEP your currently allotted "
-    "seat as a guaranteed backup, BUT if a higher-priority choice from your list "
-    "becomes vacant, TNEA upgrades you automatically! You NEVER lose your "
-    "current seat.\n"
-    "3. *Decline and Upward:* You reject the current seat and only wait for "
-    "higher choices.\n"
-    "4. *Decline and Next Round:* You skip to the next counselling round.\n"
-    "5. *Quit:* You exit TNEA counselling.\n\n"
-    "*Always select 'Accept and Upward' if you want a better college without "
-    "risking your seat!*"
+# From the TNEA 2026 information brochure, section 10 (data/tnea_2026_brochure.txt).
+TNEA_UPWARD_REFUND_REPLY = (
+    "*Refund after Accept and Upward (TNEA 2026 brochure):*\n\n"
+    "• To hold the seat you pay the tuition fee and hand in your original "
+    "certificates at the nearest TFC.\n"
+    "• If you then do not want to join the college you were provisionally "
+    "allotted, go to the same TFC in person with an undertaking letter. You get "
+    "your original certificates back there.\n"
+    "• *75% of the fees you paid at the TFC is refunded*, after the whole "
+    "approval process is over.\n\n"
+    "Money paid directly to a college follows other rules. Ask the college, or "
+    "check tneaonline.org."
+)
+_REFUND = re.compile(
+    r"\b(?:refund\w*|money back|fees? back|(?:get|return) (?:\w+ ){0,3}(?:money|fees?)"
+    r"|(?:panam|kaasu|fees?) (?:thirumb|thirup|return)\w*)\b"
 )
 
 
@@ -146,6 +178,11 @@ def _has_phrase(text: str, phrases: tuple[str, ...]) -> bool:
 def match_instant_faq(query: str) -> Optional[Tuple[str, list[str]]]:
     """Check if query matches a deterministic institutional FAQ for sub-50ms reply."""
     q = query.strip().lower()
+
+    # Before the general reply on upward movement, which does not cover money.
+    if _REFUND.search(q) and _has_phrase(q, ("upward", "upward movement", "tfc")):
+        logger.info("instant_faq_hit", topic="upward_refund")
+        return TNEA_UPWARD_REFUND_REPLY, ["TNEA 2026 Information Brochure"]
 
     # 1. College Code queries
     code_match = re.search(r"\b(?:code|counselling code|tnea code)\b", q)
@@ -216,6 +253,7 @@ def match_instant_faq(query: str) -> Optional[Tuple[str, list[str]]]:
         q,
         (
             "schedule",
+            "calendar",
             "timeline",
             "dates",
             "round 1",
@@ -227,10 +265,11 @@ def match_instant_faq(query: str) -> Optional[Tuple[str, list[str]]]:
         ),
     ):
         logger.info("instant_faq_hit", topic="counselling_schedule")
-        return TNEA_SCHEDULE_REPLY, ["TNEA Official Annual Schedule"]
+        return schedule_reply(date.today()), SCHEDULE_SOURCES
 
-    # 6. Upward Movement Explanation
-    if _has_phrase(
+    # 6. Upward Movement Explanation. A mark means the question is about the
+    # student's own seat, which the assistant works out.
+    if not re.search(r"\b\d{3}\b", q) and _has_phrase(
         q,
         (
             "upward movement",

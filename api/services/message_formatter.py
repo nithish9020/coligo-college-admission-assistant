@@ -98,7 +98,7 @@ def get_college_list_menu_sections() -> List[dict]:
             "rows": [
                 {
                     "id": "col_skcet",
-                    "title": "SKCET (Code: 2722)",
+                    "title": "SKCET (Code: 2718)",
                     "description": "Sri Krishna College of Engg, Kuniamuthur",
                 },
                 {
@@ -342,25 +342,46 @@ def format_whatsapp_response(query: str, answer: str, sources: List[str]) -> str
     return strip_emojis(cleaned_answer)
 
 
-def calculate_admission_chance(
-    candidate_cutoff: float, closing_cutoff: float
-) -> tuple[str, str]:
-    """Return badge and advisory comparing candidate cutoff with previous cutoff."""
-    margin = round(candidate_cutoff - closing_cutoff, 2)
-    if margin >= 2.0:
-        return (
-            "*Safe Choice*",
-            f"High chance! Your cutoff is +{margin:g} above last year's closing mark.",
-        )
-    elif margin >= -2.0:
-        return (
-            "*Target Choice*",
-            f"Competitive! Cutoff is within {abs(margin):g} marks of closing mark.",
-        )
-    return (
-        "*Reach Choice*",
-        f"Aspirational! Previous closing mark was {abs(margin):g} marks higher.",
-    )
+def compare_with_closing_mark(mark: float, closing: float) -> str:
+    """Where a mark stands against a closing mark. A fact, not a chance."""
+    gap = round(mark - closing, 2)
+    if gap == 0:
+        return "the same as the closing mark"
+    return f"{abs(gap):g} {'above' if gap > 0 else 'below'} the closing mark"
+
+
+def card_followups(cards: dict[str, dict]) -> list[str]:
+    """What to ask next after a card. Empty if there is no card."""
+    if "cost" in cards:
+        return [*cards["cost"]["ask"], "Show the counselling calendar"][:3]
+    if "compare" in cards:
+        # Only a college whose fees are known can be worked out.
+        cost = [
+            f"What will 4 years at {c['name']} cost me with hostel?"
+            for c in cards["compare"]["colleges"]
+            if any(f["topic"] == "Fees" for f in c["facts"])
+        ]
+        return [
+            *cost[:1],
+            "What help can I get with the fees?",
+            "Show the counselling calendar",
+        ]
+    if "seats" in cards:
+        several = len({r["college_code"] for r in cards["seats"]["rows"]}) > 1
+        return [
+            "Compare the first two colleges"
+            if several
+            else "Which other colleges can I get?",
+            "What help can I get with the fees?",
+            "Make my choice list as a PDF",
+        ]
+    if "calendar" in cards or "file" in cards:
+        return [
+            "How does upward movement work?",
+            "What documents do I need for TNEA?",
+            "What help can I get with the fees?",
+        ]
+    return []
 
 
 def get_suggested_followups(query: str, answer: str) -> list[str]:
@@ -369,9 +390,9 @@ def get_suggested_followups(query: str, answer: str) -> list[str]:
 
     if any(k in lowered for k in ("cutoff", "mark", "rank", "admission chance")):
         return [
-            "What is the fee structure for this branch?",
-            "Show placement statistics and top recruiters",
-            "What are the hostel and mess facilities?",
+            "Which colleges can I get?",
+            "What help can I get with the fees?",
+            "Show the counselling calendar",
         ]
     if any(k in lowered for k in ("fee", "fees", "tuition", "cost", "scholarship")):
         return [

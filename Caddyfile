@@ -6,12 +6,7 @@
     # email your-email@example.com
 }
 
-# API Subdomain (FastAPI Backend)
-api.{$DOMAIN:localhost} {
+# Staff portal, student chat (/demo) and API
+{$DOMAIN:localhost} {
     reverse_proxy api:8000
-}
-
-# Admin Portal Subdomain (Streamlit)
-admin.{$DOMAIN:localhost} {
-    reverse_proxy portal:8501
 }

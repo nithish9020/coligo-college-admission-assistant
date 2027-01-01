@@ -40,3 +40,12 @@ async def get_db() -> AsyncIterator[AsyncSession]:
     """FastAPI dependency to yield an async database session."""
     async with async_session_factory() as session:
         yield session
+
+
+def system_session(db: AsyncSession) -> AsyncSession:
+    """A second session on the same database with no college scope bound.
+
+    For the few steps that must look past the signed-in person's colleges,
+    such as checking that an email address is free.
+    """
+    return AsyncSession(db.bind, expire_on_commit=False)

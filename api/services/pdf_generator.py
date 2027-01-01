@@ -93,8 +93,7 @@ def generate_tnea_choice_sheet_pdf(
     elements.append(Paragraph("<b>COLIGO TNEA COUNSELLING ASSISTANT</b>", header_style))
     elements.append(
         Paragraph(
-            "Official Personalized Choice Filling Preference Draft • "
-            "Tamil Nadu Engineering Admissions",
+            "Your draft choice list for Tamil Nadu Engineering Admissions",
             sub_style,
         )
     )
@@ -139,7 +138,10 @@ def generate_tnea_choice_sheet_pdf(
             if tier_val == "Ambitious"
             else ("#2563EB" if tier_val == "Target" else "#059669")
         )
-        tier_markup = f"<font color='{tier_color}'><b>{tier_val}</b></font>"
+        tier_markup = (
+            f"<font color='{tier_color}'><b>{tier_val}</b></font><br/>"
+            f"{c.get('label', '')}"
+        )
 
         row = [
             Paragraph(str(idx), cell_style),
@@ -207,9 +209,9 @@ def generate_tnea_choice_sheet_pdf(
     )
     elements.append(
         Paragraph(
-            "2. <b>Never Put Safe Choices First:</b> If you place a Safe college at "
-            "Priority 1, TNEA will allot it immediately and you will lose all "
-            "chances for higher choices.",
+            "2. <b>Put Safe choices last:</b> You are given the first seat on the "
+            "list that you can get, so nothing below a safe choice is reached. "
+            "Safe means very likely, going by 2023 to 2025. It is not a guarantee.",
             notes_style,
         )
     )

@@ -1,0 +1,416 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+@import '@fontsource-variable/geist';
+
+@custom-variant dark (&:is(.dark *));
+
+/* ───────────────────────────────────────────────────────────
+   Coligo design foundation, from Invo AI, with soft corners.
+   Every colour is a variable here. Components use the Tailwind
+   tokens below, never hex values, so a theme switch only swaps
+   these variables (e.g. [data-accent='orange']).
+   ─────────────────────────────────────────────────────────── */
+
+:root {
+  /* Surfaces */
+  --c-canvas: #ffffff;
+  --c-page: #f4f6fb;
+  --c-rail: #f6f8fc;
+  --c-hover: #f0f3f9;
+  --c-subtle: #f9fafd;
+
+  /* Ink */
+  --c-ink: #091120;
+  --c-ink-muted: #5b6472;
+  --c-ink-faint: #8a93a3;
+  --c-night: #091120;
+  --c-night-elev: #1a2333;
+
+  /* Lines */
+  --c-hairline: #e7eaf1;
+  --c-hairline-soft: #eff1f6;
+  --c-hairline-strong: #d3d9e4;
+
+  /* Accent */
+  --c-brand: #0562ef;
+  --c-brand-hover: #0450c4;
+  --c-brand-soft: #ebf2fe;
+  --c-brand-ink: #0347ad;
+  --c-brand-ring: rgba(5, 98, 239, 0.25);
+
+  /* Status */
+  --c-pass: #157f3c;
+  --c-pass-soft: #e8f5ed;
+  --c-warn: #9a5b00;
+  --c-warn-soft: #fff4e0;
+  --c-warn-border: #f2c97d;
+  --c-warn-mark: rgba(234, 160, 0, 0.22);
+  --c-fail: #c8281e;
+  --c-fail-soft: #fdeceb;
+  --c-fail-border: #f2b1ab;
+  --c-fail-mark: rgba(220, 38, 38, 0.16);
+
+  /* shadcn bridge */
+  --background: var(--c-canvas);
+  --foreground: var(--c-ink);
+  --card: var(--c-canvas);
+  --card-foreground: var(--c-ink);
+  --popover: var(--c-canvas);
+  --popover-foreground: var(--c-ink);
+  --primary: var(--c-ink);
+  --primary-foreground: #ffffff;
+  --secondary: var(--c-rail);
+  --secondary-foreground: var(--c-ink);
+  --muted: var(--c-rail);
+  --muted-foreground: var(--c-ink-muted);
+  --accent: var(--c-brand-soft);
+  --accent-foreground: var(--c-brand-ink);
+  --destructive: var(--c-fail);
+  --destructive-foreground: #ffffff;
+  --border: var(--c-hairline);
+  --input: var(--c-hairline-strong);
+  --ring: var(--c-brand);
+  --radius: 1rem;
+
+  /* Chart series, in fixed order. Checked for colour-blind separation and
+     contrast on white; they do not follow the accent, so a series keeps its
+     colour. */
+  --c-series-1: #0562ef;
+  --c-series-2: #e8710a;
+  --c-series-3: #0f9d6b;
+}
+
+/* Accent colours, picked per browser (user menu, saved in localStorage).
+   Only the brand blue changes; status colours and greys stay. */
+:root[data-accent='indigo'] {
+  --c-brand: #4f46e5;
+  --c-brand-hover: #4338ca;
+  --c-brand-soft: #eef0fe;
+  --c-brand-ink: #3730a3;
+  --c-brand-ring: rgba(79, 70, 229, 0.25);
+}
+
+:root[data-accent='violet'] {
+  --c-brand: #7c3aed;
+  --c-brand-hover: #6d28d9;
+  --c-brand-soft: #f3edfe;
+  --c-brand-ink: #5b21b6;
+  --c-brand-ring: rgba(124, 58, 237, 0.25);
+}
+
+:root[data-accent='teal'] {
+  --c-brand: #0d9488;
+  --c-brand-hover: #0f766e;
+  --c-brand-soft: #e7f6f4;
+  --c-brand-ink: #115e59;
+  --c-brand-ring: rgba(13, 148, 136, 0.25);
+}
+
+:root[data-accent='pink'] {
+  --c-brand: #db2777;
+  --c-brand-hover: #be185d;
+  --c-brand-soft: #fdecf4;
+  --c-brand-ink: #9d174d;
+  --c-brand-ring: rgba(219, 39, 119, 0.25);
+}
+
+:root[data-accent='slate'] {
+  --c-brand: #334155;
+  --c-brand-hover: #1e293b;
+  --c-brand-soft: #eef1f5;
+  --c-brand-ink: #1e293b;
+  --c-brand-ring: rgba(51, 65, 85, 0.25);
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family:
+    'Geist Variable',
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+  font-feature-settings: 'tnum' on;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+::selection {
+  background: var(--c-brand-soft);
+  color: var(--c-ink);
+}
+
+@theme inline {
+  --font-sans: 'Geist Variable', -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Geist Variable', -apple-system, 'Segoe UI', sans-serif;
+
+  --radius-xs: 0.375rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 1.875rem;
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+
+  /* Surfaces */
+  --color-canvas: var(--c-canvas);
+  --color-page: var(--c-page);
+  --color-series-1: var(--c-series-1);
+  --color-series-2: var(--c-series-2);
+  --color-series-3: var(--c-series-3);
+  --color-paper: var(--c-canvas);
+  --color-rail: var(--c-rail);
+  --color-subtle: var(--c-subtle);
+  --color-hover: var(--c-hover);
+  --color-hairline: var(--c-hairline);
+  --color-hairline-soft: var(--c-hairline-soft);
+  --color-hairline-strong: var(--c-hairline-strong);
+
+  /* Ink */
+  --color-ink: var(--c-ink);
+  --color-ink-muted: var(--c-ink-muted);
+  --color-ink-faint: var(--c-ink-faint);
+
+  /* Accent (brand and signal are the same accent; link too) */
+  --color-brand: var(--c-brand);
+  --color-brand-hover: var(--c-brand-hover);
+  --color-brand-soft: var(--c-brand-soft);
+  --color-brand-ink: var(--c-brand-ink);
+  --color-signal: var(--c-brand);
+  --color-signal-ink: var(--c-brand-ink);
+  --color-link: var(--c-brand);
+  --color-link-soft: var(--c-brand-soft);
+
+  /* Dark surfaces (auth panel, tooltips) */
+  --color-night: var(--c-night);
+  --color-night-elev: var(--c-night-elev);
+  --color-night-line: rgba(255, 255, 255, 0.08);
+
+  /* Status */
+  --color-pass: var(--c-pass);
+  --color-pass-soft: var(--c-pass-soft);
+  --color-warn: var(--c-warn);
+  --color-warn-border: var(--c-warn-border);
+  --color-warn-soft: var(--c-warn-soft);
+  --color-warn-mark: var(--c-warn-mark);
+  --color-hold: var(--c-warn);
+  --color-hold-soft: var(--c-warn-soft);
+  --color-fail: var(--c-fail);
+  --color-fail-border: var(--c-fail-border);
+  --color-fail-soft: var(--c-fail-soft);
+  --color-fail-mark: var(--c-fail-mark);
+  --color-na: var(--c-ink-muted);
+  --color-na-soft: var(--c-hover);
+}
+
+@layer components {
+  .t-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 28px;
+  }
+  .t-title {
+    color: var(--color-ink);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    line-height: 20px;
+  }
+  .t-body {
+    font-size: 13.5px;
+    font-weight: 400;
+    line-height: 20px;
+  }
+  .t-micro {
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 15px;
+  }
+  .t-label {
+    color: var(--color-ink-muted);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+  }
+  .t-caps {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0;
+    line-height: 16px;
+    color: var(--color-ink-muted);
+  }
+  .t-num {
+    font-variant-numeric: tabular-nums;
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 20px;
+  }
+  .font-display {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .shadow-pop {
+    box-shadow: 0 10px 30px -6px rgba(23, 43, 99, 0.16);
+  }
+  .shadow-modal {
+    box-shadow: 0 24px 60px -12px rgba(23, 43, 99, 0.28);
+  }
+  .shadow-card {
+    box-shadow:
+      0 1px 2px rgba(23, 43, 99, 0.04),
+      0 8px 24px -12px rgba(23, 43, 99, 0.1);
+  }
+  .surface {
+    background: var(--color-canvas);
+    border: 1px solid var(--color-hairline-soft);
+    border-radius: 26px;
+    box-shadow:
+      0 1px 2px rgba(23, 43, 99, 0.04),
+      0 8px 24px -12px rgba(23, 43, 99, 0.1);
+  }
+  /* The tinted page behind the floating panels. */
+  .page-wash {
+    background:
+      radial-gradient(
+        900px 520px at 100% -10%,
+        color-mix(in srgb, var(--c-brand) 12%, transparent),
+        transparent 70%
+      ),
+      radial-gradient(
+        700px 480px at -5% 105%,
+        color-mix(in srgb, var(--c-brand) 8%, transparent),
+        transparent 70%
+      ),
+      var(--c-page);
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}
+
+@keyframes soft-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-rise {
+  animation: soft-rise 260ms ease-out backwards;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Slim scrollbars: 6px, no arrows, thumb darkens on hover. */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background-color: var(--c-hairline-strong);
+  border: 1px solid transparent;
+  background-clip: content-box;
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--c-ink-faint);
+}
+::-webkit-scrollbar-button {
+  display: none;
+}
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--c-hairline-strong) transparent;
+  }
+}
+
+/* The dashboard on paper: the page flows freely and the menu is left out. */
+@media print {
+  aside,
+  [data-sonner-toaster] {
+    display: none !important;
+  }
+  .page-wash,
+  main {
+    display: block !important;
+    height: auto !important;
+    overflow: visible !important;
+    background: none !important;
+  }
+  .surface {
+    break-inside: avoid;
+    box-shadow: none;
+  }
+  * {
+    print-color-adjust: exact;
+  }
+}

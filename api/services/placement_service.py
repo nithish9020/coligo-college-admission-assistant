@@ -32,7 +32,7 @@ COLLEGE_PLACEMENTS: dict[str, dict[str, Any]] = {
     },
     "skcet": {
         "name": "Sri Krishna College of Engineering & Technology (SKCET)",
-        "code": "2722",
+        "code": "2718",
         "highest_ctc": "₹44.0 LPA",
         "average_ctc": "₹7.5 LPA (CSE/IT) / ₹6.2 LPA (Overall)",
         "placement_rate": "97.2%",

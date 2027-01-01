@@ -7,11 +7,13 @@ by ``ts_rank_cd`` — it is *not* BM25.
 """
 
 import re
+from collections.abc import Sequence
 from typing import Any, Optional
 
 from sqlalchemy import func, literal_column, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from api.core.access import SCOPE_KEY
 from api.core.config import settings
 from api.core.logging import get_logger
 from api.models.document import Document, DocumentChunk
@@ -223,6 +225,18 @@ def _chunk_mode_filter(stmt: Any) -> Any:
     return stmt.where(Document.document_ref.not_like(f"%{RECORD_SUFFIX}"))
 
 
+def visible(db: Any, stmt: Any) -> Any:
+    """Limit a search to documents the asker may read.
+
+    A staff session carries its own row-level rule (api/core/access.py). Every
+    other caller is answering the public, so internal documents are left out.
+    """
+    info = getattr(db, "info", None)
+    if isinstance(info, dict) and info.get(SCOPE_KEY) is not None:
+        return stmt
+    return stmt.where(Document.visibility == "PUBLIC")
+
+
 def _college_filter(stmt: Any, college: Optional[str]) -> Any:
     if not college:
         return stmt
@@ -233,7 +247,11 @@ def _college_filter(stmt: Any, college: Optional[str]) -> Any:
 
 
 async def keyword_search(
-    db: AsyncSession, query: str, college: Optional[str], limit: int
+    db: AsyncSession,
+    query: str,
+    college: Optional[str],
+    limit: int,
+    where: Sequence[Any] = (),
 ) -> list[tuple[DocumentChunk, str, float]]:
     """PostgreSQL full-text search ranked by ts_rank_cd (descending)."""
     keywords = extract_keywords(query)
@@ -244,9 +262,9 @@ async def keyword_search(
     stmt = (
         select(DocumentChunk, Document.document_ref, rank)
         .join(Document, DocumentChunk.document_id == Document.id)
-        .where(_fts_vector().op("@@")(tsq))
+        .where(_fts_vector().op("@@")(tsq), *where)
     )
-    stmt = _chunk_mode_filter(_college_filter(stmt, college))
+    stmt = visible(db, _chunk_mode_filter(_college_filter(stmt, college)))
     stmt = stmt.order_by(rank.desc(), DocumentChunk.id).limit(limit)
     with timed("retrieve"):
         res = await db.execute(stmt)
@@ -258,13 +276,16 @@ async def dense_search(
     query_vector: list[float],
     college: Optional[str],
     limit: int,
+    where: Sequence[Any] = (),
 ) -> list[tuple[DocumentChunk, str, float]]:
     """pgvector cosine search; score = cosine similarity (1 - distance)."""
     distance = DocumentChunk.embedding.cosine_distance(query_vector)
     stmt = select(DocumentChunk, Document.document_ref, distance.label("dist")).join(
         Document, DocumentChunk.document_id == Document.id
     )
-    stmt = _chunk_mode_filter(_college_filter(stmt, college))
+    if where:
+        stmt = stmt.where(*where)
+    stmt = visible(db, _chunk_mode_filter(_college_filter(stmt, college)))
     stmt = stmt.order_by(distance).limit(limit)
     with timed("retrieve"):
         res = await db.execute(stmt)

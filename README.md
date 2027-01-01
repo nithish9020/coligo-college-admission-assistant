@@ -29,7 +29,7 @@ report.
 | PostgreSQL + pgvector via Docker Compose | ✅ Live (`docker compose up -d`) |
 | Admin command execution (`/ingest`, `/stats`, `/refresh`) | ❌ Detected and logged only, not executed |
 | Redis, Celery background jobs | ❌ Not built yet |
-| React frontend (`app/` is currently an empty placeholder) | ❌ Not built yet |
+| Staff portal and student chat (`web/`, React): documents, users and access, escalations, dashboard | ✅ Live (see [web/README.md](web/README.md)) |
 | CI workflow, Alembic migrations | ❌ Not built yet (tables auto-create at startup in dev) |
 
 If you just want to run what's here and poke at it with Swagger, skip ahead
@@ -130,6 +130,9 @@ cp .env.example .env
 # 4. Run the dev server with hot reload
 make dev
 # equivalent to: source .venv/bin/activate && uvicorn api.main:app --reload --port 8000
+
+# 5. Build the web app: portal at http://localhost:8000, student chat at /demo
+make web
 ```
 
 Then open in a browser:
@@ -389,7 +392,7 @@ concepts you already know onto what you'll see in `api/`:
 | **ESLint + Prettier** | **Ruff** (`ruff check`, `ruff format`) | One tool doing both lint + format, instead of two separate Node packages. |
 | **pino** (+ `pino-http` middleware, `pino-pretty`) | **structlog** (`api/core/logging.py`) + `RequestLoggingMiddleware` (`api/core/middleware.py`) | Same shape: a `logger.info("event", key=value)` structured-logging call per layer, an HTTP access-log middleware, and colored pretty-printing in dev vs. single-line JSON in prod. `get_logger(__name__)` in any router/service ≈ a pino child logger scoped to that module. |
 | **`swagger-jsdoc` + `swagger-ui-express`** (manual JSDoc comments → spec) | **Auto-generated OpenAPI** at `/docs`, `/redoc`, `/openapi.json` | Biggest workflow difference (ADR-008): in Express you hand-annotate routes to build the spec; FastAPI derives the spec automatically from your Pydantic schemas and type hints — it can't drift out of sync with the code. |
-| **React + Vite frontend** | **Same** — `app/` (currently empty, reserved) | The frontend plan is unchanged from a typical MERN app: React talking to a JSON/REST API over HTTP. |
+| **React + Vite frontend** | **Same** — `web/` | React talking to a JSON/REST API over HTTP. FastAPI also serves the built files. |
 | **npm scripts in `package.json`** | **`Makefile`** targets (`make setup/lint/format/check/test/dev`) | Same purpose: named shortcuts for common dev tasks. |
 
 ---
