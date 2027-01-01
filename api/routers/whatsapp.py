@@ -15,7 +15,7 @@ from fastapi import (
 from api.core.config import settings
 from api.core.database import async_session_factory
 from api.core.logging import get_logger
-from api.models import Escalation
+from api.models import Escalation, EscalationMessage
 from api.schemas.whatsapp import ParsedMessage, WhatsAppWebhookPayload
 from api.services.message_formatter import (
     format_whatsapp_response,
@@ -25,6 +25,7 @@ from api.services.message_formatter import (
     is_brochure_query,
     is_greeting,
 )
+from api.services.portal.routing import open_escalation
 from api.services.rag_service import handle_rag_query
 from api.services.whatsapp_service import (
     execute_admin_command,
@@ -186,7 +187,7 @@ async def _handle_college_menu_query(sender: str, query: str) -> bool:
         await send_text(
             sender,
             "*Featured TNEA Institutions:*\n"
-            "• SKCET Coimbatore (2722)\n"
+            "• SKCET Coimbatore (2718)\n"
             "• PSG Tech Coimbatore (2006)\n"
             "• CIT Coimbatore (2007)\n"
             "• Kumaraguru KCT (2712)\n"
@@ -258,7 +259,7 @@ async def _handle_choice_list_query(sender: str, query: str, session_key: str) -
                 to=sender,
                 document_url=pdf_url,
                 caption=(
-                    "*Your Official TNEA Choice Filling Sheet (PDF)*\n"
+                    "*Your draft choice list (PDF)*\n"
                     "Save or print this to fill choices on tneaonline.org!"
                 ),
                 filename="TNEA_Choice_Filling_Sheet.pdf",
@@ -381,9 +382,7 @@ async def _handle_rank_predictor_query(
 
     profile = get_student_profile(session_key)
     if profile.calculated_cutoff is not None:
-        msg = format_rank_prediction_message(
-            profile.calculated_cutoff, profile.community or "BC"
-        )
+        msg = format_rank_prediction_message(profile.calculated_cutoff)
         await send_text(sender, msg)
         buttons = [
             ("btn_choice_list", "3-Tier Choice List"),
@@ -410,7 +409,7 @@ async def _handle_marks_calculation_query(
 ) -> bool:
     """Handle direct marks inputs or cutoff calculations and present instant admission card."""
     from api.services.message_formatter import calculate_tnea_cutoff
-    from api.services.rank_predictor import predict_tnea_rank
+    from api.services.rank_predictor import format_rank_prediction_message
     from api.services.student_profile_service import (
         get_student_profile,
         update_student_profile,
@@ -449,20 +448,9 @@ async def _handle_marks_calculation_query(
     profile = get_student_profile(session_key)
     comm = profile.community or "BC"
 
-    rank_data = predict_tnea_rank(cutoff, comm)
-
     card = (
-        f"*Official TNEA Cutoff Calculation & Rank Roadmap*\n\n"
-        f"• *Calculated Cutoff:* *{cutoff:g} / 200.0*\n"
-        f"• *Community Quota:* *{comm}*\n"
-        f"• *Estimated State Rank:* *~{rank_data['overall_rank_min']:,} – {rank_data['overall_rank_max']:,}*\n"
-        f"• *Estimated Community Rank ({comm}):* *~{rank_data['community_rank_min']:,} – {rank_data['community_rank_max']:,}*\n"
-        f"• *Counselling Round:* *ROUND {rank_data['round_number']}* — _{rank_data['round_name']}_\n\n"
-        f"*Round Advisory:*\n{rank_data['strategy']}\n\n"
-        f"*Top College Matches for Cutoff {cutoff:g}:*\n"
-        f"• *SKCET (2722)*: CSE / IT / AI&DS / ECE\n"
-        f"• *CIT Coimbatore (2007)*: Circuit & Core branches\n"
-        f"• *Kumaraguru KCT (2712)*: Tech & Circuit branches\n\n"
+        f"{format_rank_prediction_message(cutoff)}\n\n"
+        f"• *Community:* {comm}\n\n"
         f"_Tap below to generate your 3-tier choice order or explore colleges:_"
     )
     await send_text(sender, card)
@@ -610,7 +598,7 @@ async def _handle_matchmaker_flow(sender: str, query: str, session_key: str) -> 
         generate_tnea_choice_list,
     )
     from api.services.message_formatter import calculate_tnea_cutoff
-    from api.services.rank_predictor import predict_tnea_rank
+    from api.services.rank_predictor import format_rank_prediction_message
     from api.services.student_profile_service import (
         get_student_profile,
         update_student_profile,
@@ -799,7 +787,6 @@ async def _handle_matchmaker_flow(sender: str, query: str, session_key: str) -> 
 
         cutoff_val = profile.calculated_cutoff or 185.0
         comm_val = profile.community or "BC"
-        rank_data = predict_tnea_rank(cutoff_val, comm_val)
 
         async with async_session_factory() as db:
             pref_colls = None
@@ -821,10 +808,7 @@ async def _handle_matchmaker_flow(sender: str, query: str, session_key: str) -> 
                 f"• *Cutoff Score:* *{cutoff_val:g} / 200.0*\n"
                 f"• *Community Quota:* *{comm_val}*\n"
                 f"• *Preferred Region:* *{dist}*\n\n"
-                f"*Predicted State Overall Rank:* *~{rank_data['overall_rank_min']:,} to {rank_data['overall_rank_max']:,}*\n"
-                f"*Predicted Community Rank ({comm_val}):* *~{rank_data['community_rank_min']:,} to {rank_data['community_rank_max']:,}*\n"
-                f"*Eligible Counselling:* *ROUND {rank_data['round_number']}* — _{rank_data['round_name']}_\n\n"
-                f"*Expert Round Strategy:*\n{rank_data['strategy']}\n\n"
+                f"{format_rank_prediction_message(cutoff_val)}\n\n"
                 f"{choice_draft}\n\n"
                 f"_Delivering your official PDF Choice Sheet below..._"
             )
@@ -983,7 +967,7 @@ def _build_dynamic_reply_buttons(
                 "community rank",
             )
         )
-        or "predicted state overall rank" in ans_low
+        or "general rank in this round" in ans_low
     ):
         return [
             ("btn_choice_list", "3-Tier Choice List"),
@@ -1098,7 +1082,11 @@ async def _answer_student_task(message: ParsedMessage) -> None:
                 try:
                     conv = await get_or_create_conversation(db, session_key)
                     await append_turn(db, conv, "user", query)
-                    active_esc.query_text += f"\n[Student Follow-up]: {query}"
+                    db.add(
+                        EscalationMessage(
+                            escalation_id=active_esc.id, kind="STUDENT", body=query
+                        )
+                    )
                     await db.commit()
                 except Exception as e:
                     logger.error("failed_to_log_paused_message", error=str(e))
@@ -1239,7 +1227,7 @@ async def _answer_student_task(message: ParsedMessage) -> None:
         "btn_comm_mbc": "I belong to MBC community. What are my college admission chances?",
         "btn_comm_oc": "I belong to OC community. What are my college admission chances?",
         "btn_comm_sc": "I belong to SC community. What are my college admission chances?",
-        "col_skcet": "What are the cutoff marks, top branches, and placements at Sri Krishna College of Engineering and Technology (SKCET 2722)?",
+        "col_skcet": "What are the cutoff marks, top branches, and placements at Sri Krishna College of Engineering and Technology (SKCET 2718)?",
         "col_psg": "What are the cutoff marks, top branches, and placements at PSG College of Technology (PSG 2006)?",
         "col_cit": "What are the cutoff marks, top branches, and placements at Coimbatore Institute of Technology (CIT 2007)?",
         "col_kct": "What are the cutoff marks, top branches, and placements at Kumaraguru College of Technology (KCT 2712)?",
@@ -1262,11 +1250,11 @@ async def _answer_student_task(message: ParsedMessage) -> None:
     if query.lower() in ("btn_unhelpful", "need help", "unhelpful"):
         async with async_session_factory() as db:
             try:
-                db.add(
-                    Escalation(
-                        sender=f"whatsapp:{message.sender}",
-                        query_text="User marked answer as unhelpful / requested human counselor",
-                    )
+                await open_escalation(
+                    db,
+                    f"whatsapp:{message.sender}",
+                    "The student marked an answer as unhelpful and asked for a person",
+                    "Asked for a counselor",
                 )
                 await db.commit()
             except Exception as e:

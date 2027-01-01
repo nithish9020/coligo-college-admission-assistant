@@ -97,7 +97,7 @@ coligo/
 │   │   └── whatsapp_service.py  # signature verify, parse, routing, send_text
 │   └── models/                 # SQLAlchemy ORM: Document/DocumentChunk (pgvector),
 │                               #   Conversation/ConversationMessage (chat memory)
-├── app/                      # Reserved for a future frontend/UI app — empty today
+├── web/                      # React app: staff portal (/) and student chat (/demo)
 ├── docker-compose.yml        # postgres (pgvector) + api
 ├── Dockerfile                # API image
 ├── .env.example              # Copy to .env; never commit .env

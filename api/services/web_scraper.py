@@ -122,19 +122,13 @@ async def fetch_web_page_and_links(url: str) -> Tuple[str, List[str]]:
     return extracted_text, same_domain_links
 
 
-async def scrape_college_urls_to_file(
+async def scrape_college_urls(
     urls: List[str], college_name: str, max_pages: int = 15
-) -> str:
+) -> tuple[str, int]:
     """Scrape college root URLs and discover/crawl internal subpages automatically.
 
-    Returns the file path of the combined scraped knowledge base.
+    Returns (combined text, number of pages read).
     """
-    output_dir = os.path.join("data", "scraped")
-    os.makedirs(output_dir, exist_ok=True)
-
-    safe_name = re.sub(r"[^\w\-]", "_", college_name.lower().strip())
-    file_path = os.path.join(output_dir, f"{safe_name}_scraped.txt")
-
     visited_urls = set()
     to_visit = list(urls)
     all_content_parts = [
@@ -165,14 +159,24 @@ async def scrape_college_urls_to_file(
             logger.error("scrape_url_failed", url=current_url, error=str(e))
 
     combined_text = "\n".join(all_content_parts)
-    with open(file_path, "w", encoding="utf-8") as f:
-        f.write(combined_text)
-
     logger.info(
         "college_scraping_completed",
         college_name=college_name,
-        file_path=file_path,
         scraped_pages_count=scraped_count,
         total_length=len(combined_text),
     )
+    return combined_text, scraped_count
+
+
+async def scrape_college_urls_to_file(
+    urls: List[str], college_name: str, max_pages: int = 15
+) -> str:
+    """Scrape and save under data/scraped; returns the file path."""
+    combined_text, _ = await scrape_college_urls(urls, college_name, max_pages)
+    output_dir = os.path.join("data", "scraped")
+    os.makedirs(output_dir, exist_ok=True)
+    safe_name = re.sub(r"[^\w\-]", "_", college_name.lower().strip())
+    file_path = os.path.join(output_dir, f"{safe_name}_scraped.txt")
+    with open(file_path, "w", encoding="utf-8") as f:
+        f.write(combined_text)
     return file_path

@@ -134,17 +134,21 @@ class Settings(BaseSettings):
     # Administration Portal — Auth Settings
     JWT_SECRET_KEY: str = "change-this-secret-key-in-production"
     JWT_ALGORITHM: str = "HS256"
-    # 7 days, to support "remember me" login persistence
+    # Service tokens (ingestion scripts, evaluation kit): 7 days.
     JWT_EXPIRE_MINUTES: int = 10080
+    # Staff portal: a short access token, renewed by a rotating refresh token.
+    ACCESS_TOKEN_MINUTES: int = 15
+    REFRESH_TOKEN_DAYS: int = 7
 
-    # Administration Portal — Fixed Platform Admin Login
+    # Staff portal — the first super admin. Used once, to create the account
+    # when there is none; afterwards the password is changed in the portal.
     ADMIN_EMAIL: str = "admin@coligo.com"
     ADMIN_PASSWORD: str = "coligo@123"
 
     # Administration Portal — File Uploads
     UPLOAD_DIR: str = "uploads"
     MAX_LOGO_SIZE_MB: int = 2
-    MAX_BROCHURE_SIZE_MB: int = 10
+    MAX_DOCUMENT_SIZE_MB: int = 15
 
     model_config = SettingsConfigDict(
         env_file=".env", env_file_encoding="utf-8", extra="ignore"

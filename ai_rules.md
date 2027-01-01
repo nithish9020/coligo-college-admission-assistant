@@ -16,7 +16,7 @@ This repository follows strict modular conventions for FastAPI and Python monore
   - `api/schemas/`: Pydantic V2 Request & Response DTOs.
   - `api/services/`: Pure business logic layer.
   - `api/models/`: Database / ORM entities.
-- **`app/`**: Module reserved for future application UI components.
+- **`web/`**: React app (staff portal and student chat). See `web/README.md`.
 - **`pyproject.toml`**: Single source of truth for tool settings (`ruff`, `mypy`, dependencies).
 - **`Makefile`**: Developer task runner (`make setup`, `make lint`, `make format`, `make check`).
 

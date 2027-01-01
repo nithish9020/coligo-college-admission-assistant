@@ -113,7 +113,24 @@ async def append_turn(
         )
     )
     conversation.last_message_at = datetime.now(timezone.utc)
+    if role == "user":
+        from api.services.portal.routing import link_conversation
+
+        await link_conversation(db, conversation, content)
     await db.flush()
+
+
+def said_by_student(history: str) -> str:
+    """Only the student's turns. What the assistant wrote, such as "OC, BC or
+    SCA?", says nothing about the student."""
+    lines, mine = [], False
+    for line in history.splitlines():
+        if line.startswith(("User: ", "Assistant: ")):
+            mine = line.startswith("User: ")
+            line = line.removeprefix("User: ")
+        if mine:
+            lines.append(line)
+    return "\n".join(lines)
 
 
 def format_history(turns: List[ConversationMessage]) -> str:

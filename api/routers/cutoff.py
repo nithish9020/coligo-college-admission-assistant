@@ -24,6 +24,13 @@ class CutoffItemResponse(BaseModel):
     community: str = Field(..., examples=["BC"])
     cutoff_mark: float = Field(..., examples=[198.5])
     difference: float | None = Field(default=None, examples=[1.5])
+    # Only in recommendations: the chance that put the seat in its tier.
+    branch_code: str | None = None
+    closing: float | None = None
+    year: int | None = None
+    label: str | None = Field(default=None, examples=["Likely"])
+    low: float | None = None
+    high: float | None = None
 
 
 class ChoiceFillingResponse(BaseModel):

@@ -1,3 +1,4 @@
+import asyncio
 import os
 from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
@@ -10,10 +11,14 @@ from fastapi.staticfiles import StaticFiles
 from api.core import settings
 from api.core.config import cors_settings, enforce_production_settings
 from api.core.exceptions import (
+    AccountLockedError,
+    AdministrationPortalError,
+    BadRequestError,
     BrochureExtractionError,
+    ConflictError,
     CorruptedDocumentError,
     DocumentNotFoundError,
-    DuplicateEmailError,
+    DocumentProcessingError,
     EmptyDocumentTextError,
     InvalidCredentialsError,
     InvalidDocumentRefError,
@@ -24,18 +29,14 @@ from api.core.exceptions import (
 )
 from api.core.logging import configure_logging, get_logger
 from api.core.middleware import RequestLoggingMiddleware
+from api.core.web import mount_web_app
 from api.routers import (
-    analytics_router,
     auth_router,
-    brochure_router,
     chat_router,
-    college_router,
-    course_router,
     cutoff_router,
     document_router,
-    escalation_router,
-    facility_router,
     health_router,
+    portal_router,
     whatsapp_router,
 )
 
@@ -55,7 +56,13 @@ async def lifespan(_: FastAPI) -> AsyncGenerator[None, None]:
     from sqlalchemy import text
 
     import api.models  # noqa: F401
-    from api.core.database import Base, engine
+    from api.core.database import Base, async_session_factory, engine
+    from api.core.schema_upgrade import bootstrap_accounts, upgrade_schema
+    from api.services.portal.documents import resume_interrupted
+    from api.services.portal.gaps import backfill
+    from api.services.portal.notifications import sweep_forever
+
+    tasks: list[asyncio.Task[None]] = []
 
     logger.info("initializing_database_tables_at_startup")
     try:
@@ -91,11 +98,19 @@ async def lifespan(_: FastAPI) -> AsyncGenerator[None, None]:
                     "USING gin (to_tsvector('simple'::regconfig, text_content));"
                 )
             )
+            await upgrade_schema(conn)
         logger.info("database_tables_initialized_successfully")
+
+        async with async_session_factory() as db:
+            await bootstrap_accounts(db)
+        # Kept in a variable: asyncio holds only a weak reference to tasks.
+        tasks = [
+            asyncio.create_task(job(async_session_factory))
+            for job in (resume_interrupted, backfill, sweep_forever)
+        ]
 
         # Automatically seed structured TNEA cutoffs from knowledge base if table empty
         try:
-            from api.core.database import async_session_factory
             from api.services.cutoff_service import seed_cutoffs_from_file
 
             async with async_session_factory() as db:
@@ -107,6 +122,8 @@ async def lifespan(_: FastAPI) -> AsyncGenerator[None, None]:
         logger.error("database_table_initialization_failed", error=str(e))
 
     yield
+    for task in tasks:
+        task.cancel()
     logger.info("app_stopped")
 
 
@@ -121,6 +138,7 @@ counseling, RAG document search, and user interactions.
 #### Key Features:
 * **Health Checks**: Endpoint `/health` and `/health/detailed` for monitoring.
 * **WhatsApp Webhook**: `/webhook` receives and routes Meta Cloud API events.
+* **Staff portal**: `/api/...`, used by the web app (cookie sign-in).
 * **Interactive Swagger Documentation**: Available at `/docs`.
 * **ReDoc Documentation**: Available at `/redoc`.
 """,
@@ -150,129 +168,41 @@ app.include_router(document_router)
 app.include_router(chat_router)
 app.include_router(whatsapp_router)
 app.include_router(auth_router)
-app.include_router(college_router)
-app.include_router(course_router)
-app.include_router(facility_router)
-app.include_router(brochure_router)
-app.include_router(escalation_router)
-app.include_router(analytics_router)
 app.include_router(cutoff_router)
+app.include_router(portal_router)
 
 # Mount static files directory so official brochures and PDFs are accessible
-# NOTE: mounted at /files (not /static) to avoid conflict with Streamlit's
-# own /static/js, /static/css, /static/media assets served through Nginx.
 if os.path.exists("data"):
     app.mount("/files", StaticFiles(directory="data"), name="static")
 
 
-# Register global exception handlers for document processing errors
-@app.exception_handler(InvalidDocumentRefError)
-async def invalid_document_ref_handler(
-    request: Request, exc: InvalidDocumentRefError
-) -> JSONResponse:
-    return JSONResponse(
-        status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-        content={"detail": str(exc)},
-    )
+# Errors raised by services, and the status each one is sent with. An exception
+# class not listed here uses its parent's entry.
+ERROR_STATUS: dict[type[Exception], int] = {
+    DocumentProcessingError: status.HTTP_502_BAD_GATEWAY,
+    InvalidDocumentRefError: status.HTTP_422_UNPROCESSABLE_ENTITY,
+    DocumentNotFoundError: status.HTTP_404_NOT_FOUND,
+    CorruptedDocumentError: status.HTTP_400_BAD_REQUEST,
+    EmptyDocumentTextError: status.HTTP_422_UNPROCESSABLE_ENTITY,
+    BrochureExtractionError: status.HTTP_502_BAD_GATEWAY,
+    AdministrationPortalError: status.HTTP_400_BAD_REQUEST,
+    BadRequestError: status.HTTP_400_BAD_REQUEST,
+    ConflictError: status.HTTP_409_CONFLICT,
+    AccountLockedError: status.HTTP_429_TOO_MANY_REQUESTS,
+    InvalidCredentialsError: status.HTTP_401_UNAUTHORIZED,
+    NotAuthenticatedError: status.HTTP_401_UNAUTHORIZED,
+    NotAuthorizedError: status.HTTP_403_FORBIDDEN,
+    ResourceNotFoundError: status.HTTP_404_NOT_FOUND,
+    InvalidFileError: status.HTTP_422_UNPROCESSABLE_ENTITY,
+}
 
 
-@app.exception_handler(DocumentNotFoundError)
-async def document_not_found_handler(
-    request: Request, exc: DocumentNotFoundError
-) -> JSONResponse:
-    return JSONResponse(
-        status_code=status.HTTP_404_NOT_FOUND,
-        content={"detail": str(exc)},
-    )
+async def service_error(_: Request, exc: Exception) -> JSONResponse:
+    code = next(ERROR_STATUS[c] for c in type(exc).__mro__ if c in ERROR_STATUS)
+    return JSONResponse(status_code=code, content={"detail": str(exc)})
 
 
-@app.exception_handler(CorruptedDocumentError)
-async def corrupted_document_handler(
-    request: Request, exc: CorruptedDocumentError
-) -> JSONResponse:
-    return JSONResponse(
-        status_code=status.HTTP_400_BAD_REQUEST,
-        content={"detail": str(exc)},
-    )
+for error_class in ERROR_STATUS:
+    app.add_exception_handler(error_class, service_error)
 
-
-@app.exception_handler(EmptyDocumentTextError)
-async def empty_document_text_handler(
-    request: Request, exc: EmptyDocumentTextError
-) -> JSONResponse:
-    return JSONResponse(
-        status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-        content={"detail": str(exc)},
-    )
-
-
-@app.exception_handler(BrochureExtractionError)
-async def brochure_extraction_error_handler(
-    request: Request, exc: BrochureExtractionError
-) -> JSONResponse:
-    return JSONResponse(
-        status_code=status.HTTP_502_BAD_GATEWAY,
-        content={"detail": str(exc)},
-    )
-
-
-# Register global exception handlers for administration portal (auth/college) errors
-@app.exception_handler(DuplicateEmailError)
-async def duplicate_email_handler(
-    request: Request, exc: DuplicateEmailError
-) -> JSONResponse:
-    return JSONResponse(
-        status_code=status.HTTP_409_CONFLICT, content={"detail": str(exc)}
-    )
-
-
-@app.exception_handler(InvalidCredentialsError)
-async def invalid_credentials_handler(
-    request: Request, exc: InvalidCredentialsError
-) -> JSONResponse:
-    return JSONResponse(
-        status_code=status.HTTP_401_UNAUTHORIZED, content={"detail": str(exc)}
-    )
-
-
-@app.exception_handler(NotAuthenticatedError)
-async def not_authenticated_handler(
-    request: Request, exc: NotAuthenticatedError
-) -> JSONResponse:
-    return JSONResponse(
-        status_code=status.HTTP_401_UNAUTHORIZED, content={"detail": str(exc)}
-    )
-
-
-@app.exception_handler(NotAuthorizedError)
-async def not_authorized_handler(
-    request: Request, exc: NotAuthorizedError
-) -> JSONResponse:
-    return JSONResponse(
-        status_code=status.HTTP_403_FORBIDDEN, content={"detail": str(exc)}
-    )
-
-
-@app.exception_handler(ResourceNotFoundError)
-async def resource_not_found_handler(
-    request: Request, exc: ResourceNotFoundError
-) -> JSONResponse:
-    return JSONResponse(
-        status_code=status.HTTP_404_NOT_FOUND, content={"detail": str(exc)}
-    )
-
-
-@app.exception_handler(InvalidFileError)
-async def invalid_file_handler(request: Request, exc: InvalidFileError) -> JSONResponse:
-    return JSONResponse(
-        status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, content={"detail": str(exc)}
-    )
-
-
-@app.get("/", include_in_schema=False)
-async def root():
-    return {
-        "message": "Welcome to Coligo API",
-        "docs": settings.DOCS_URL,
-        "health": "/health",
-    }
+mount_web_app(app)

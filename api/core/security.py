@@ -1,3 +1,5 @@
+import hashlib
+import secrets
 from datetime import datetime, timedelta, timezone
 from typing import Any
 
@@ -23,10 +25,22 @@ def verify_password(plain_password: str, hashed_password: str) -> bool:
         return False
 
 
-def create_access_token(data: dict[str, Any]) -> str:
+def generate_refresh_token() -> tuple[str, str]:
+    """A random refresh token and the hash of it that is stored."""
+    raw = secrets.token_urlsafe(64)
+    return raw, hash_token(raw)
+
+
+def hash_token(token: str) -> str:
+    return hashlib.sha256(token.encode("utf-8")).hexdigest()
+
+
+def create_access_token(data: dict[str, Any], minutes: int | None = None) -> str:
     """Create a signed JWT access token embedding the given claims."""
     to_encode = data.copy()
-    expire = datetime.now(timezone.utc) + timedelta(minutes=settings.JWT_EXPIRE_MINUTES)
+    expire = datetime.now(timezone.utc) + timedelta(
+        minutes=minutes or settings.JWT_EXPIRE_MINUTES
+    )
     to_encode.update({"exp": expire})
     return jwt.encode(
         to_encode, settings.JWT_SECRET_KEY, algorithm=settings.JWT_ALGORITHM

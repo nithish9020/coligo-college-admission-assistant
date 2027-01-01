@@ -1,7 +1,7 @@
 import os
 import re
 from datetime import date
-from typing import Any, List, cast
+from typing import Any, List
 
 from sqlalchemy import delete, func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -349,38 +349,8 @@ async def get_cutoff_records(
     return list(result.scalars().all())
 
 
-def _build_recommendation_base_stmt(
-    community: str,
-    branches: list[str] | None,
-    colleges: list[str] | None,
-    district: str | None,
-) -> Any:
-    """Build base SQLAlchemy statement for recommendation tiers."""
-    base_stmt = select(TNEACutoff).where(
-        TNEACutoff.community == community.upper(), year_condition()
-    )
-
-    if branches:
-        branch_conds = []
-        for b in branches:
-            clean_b = b.lower().strip()
-            patterns = BRANCH_KEYWORD_PATTERNS.get(clean_b, [clean_b])
-            for pat in patterns:
-                branch_conds.append(TNEACutoff.branch_name.ilike(f"%{pat}%"))
-        if branch_conds:
-            base_stmt = base_stmt.where(or_(*branch_conds))
-
-    if colleges:
-        col_conds = [TNEACutoff.college_name.ilike(f"%{c}%") for c in colleges]
-        base_stmt = base_stmt.where(or_(*col_conds))
-
-    if district:
-        d_lower = district.strip().lower()
-        d_patterns = DISTRICT_KEYWORD_PATTERNS.get(d_lower, [district])
-        dist_cond = or_(*(TNEACutoff.college_name.ilike(f"%{p}%") for p in d_patterns))
-        base_stmt = base_stmt.where(dist_cond)
-
-    return base_stmt
+def _has_any(text: str, patterns: list[str]) -> bool:
+    return any(p.lower() in text.lower() for p in patterns)
 
 
 async def generate_choice_filling_recommendations(
@@ -391,92 +361,78 @@ async def generate_choice_filling_recommendations(
     colleges: list[str] | None = None,
     district: str | None = None,
 ) -> dict[str, list[dict[str, Any]]]:
-    """Generate 3-tier TNEA choice filling preference list.
+    """Seats of the latest year in three tiers, by their chance and not by a
+    fixed distance from last year's mark.
 
-    - Ambitious (Dream): cutoff <= mark <= cutoff + 3.0 (higher competition)
-    - Realistic (Target): cutoff - 2.5 <= mark < cutoff (strong chance)
-    - Safe (Backup): cutoff - 6.0 <= mark < cutoff - 2.5 (guaranteed admission)
+    - ambitious: Uncertain or Unlikely (or no estimate, if just above the mark)
+    - target: Likely
+    - safe: Very likely, in the worse of the two years as well
     """
-    from api.core.config import settings
-    from api.services.cache_service import (
-        get_cached_json,
-        make_choice_filling_cache_key,
-        set_cached_json,
-    )
+    from api.services.chance_service import NO_ESTIMATE, load_history
+    from api.services.rag_service import detect_college_keywords
 
-    # Check Redis cache first if no ad-hoc college list override
-    cache_key = None
-    if not colleges:
-        cache_key = make_choice_filling_cache_key(
-            cutoff=cutoff,
-            community=community,
-            branches=tuple(branches or []),
-            district=district,
-        )
-        cached_result = await get_cached_json(cache_key)
-        if cached_result is not None and isinstance(cached_result, dict):
-            logger.debug(
-                "choice_recommendations_served_from_cache", cache_key=cache_key
+    branch_terms = [
+        p
+        for b in branches or []
+        for p in BRANCH_KEYWORD_PATTERNS.get(b.lower().strip(), [b.strip()])
+    ]
+    college_terms = [
+        k for c in colleges or [] for k in detect_college_keywords(c) or [c.strip()]
+    ]
+    place = (district or "").strip().lower()
+    places = DISTRICT_KEYWORD_PATTERNS.get(place, [place]) if place else []
+
+    history = await load_history(db, community)
+    tiers: dict[str, list[dict[str, Any]]] = {"ambitious": [], "target": [], "safe": []}
+    for seat in history.seats.values():
+        name = seat.college_name
+        if (
+            (branch_terms and not _has_any(seat.branch_name, branch_terms))
+            or (places and not _has_any(name, places))
+            or (
+                college_terms
+                and not _has_any(name, college_terms)
+                and seat.college_code not in college_terms
             )
-            return cached_result
-
-    base_stmt = _build_recommendation_base_stmt(
-        community=community,
-        branches=branches,
-        colleges=colleges,
-        district=district,
-    )
-
-    # 1. Ambitious / Dream choices (Cutoff to Cutoff + 3.0)
-    dream_stmt = (
-        base_stmt.where(
-            TNEACutoff.cutoff_mark >= cutoff,
-            TNEACutoff.cutoff_mark <= cutoff + 3.0,
+        ):
+            continue
+        chance = history.chance(seat, cutoff)
+        if chance.closing is None or chance.year != history.years[-1]:
+            continue
+        above = round(chance.closing - cutoff, 2)
+        if chance.label == NO_ESTIMATE and not 0 <= above <= 3:
+            continue
+        tier = {
+            "Very likely": "safe",
+            "Likely": "target",
+            "Uncertain": "ambitious",
+            "Unlikely": "ambitious",
+            NO_ESTIMATE: "ambitious",
+        }.get(chance.label)
+        if tier is None:
+            continue
+        tiers[tier].append(
+            {
+                "college_code": seat.college_code,
+                "college_name": name,
+                "branch_code": seat.branch_code,
+                "branch_name": seat.branch_name,
+                "community": community.upper(),
+                "cutoff_mark": chance.closing,
+                "difference": above,
+                "closing": chance.closing,
+                "year": chance.year,
+                "label": chance.label,
+                "low": chance.low,
+                "high": chance.high,
+            }
         )
-        .order_by(TNEACutoff.cutoff_mark.asc())
-        .limit(8)
-    )
-    dream_rows = (await db.execute(dream_stmt)).scalars().all()
-
-    # 2. Realistic / Target choices (Cutoff - 2.5 to Cutoff)
-    target_stmt = (
-        base_stmt.where(
-            TNEACutoff.cutoff_mark >= cutoff - 2.5,
-            TNEACutoff.cutoff_mark < cutoff,
-        )
-        .order_by(TNEACutoff.cutoff_mark.desc())
-        .limit(10)
-    )
-    target_rows = (await db.execute(target_stmt)).scalars().all()
-
-    # 3. Safe / Backup choices (Cutoff - 6.0 to Cutoff - 2.5)
-    safe_stmt = (
-        base_stmt.where(
-            TNEACutoff.cutoff_mark >= cutoff - 6.0,
-            TNEACutoff.cutoff_mark < cutoff - 2.5,
-        )
-        .order_by(TNEACutoff.cutoff_mark.desc())
-        .limit(8)
-    )
-    safe_rows = (await db.execute(safe_stmt)).scalars().all()
-
-    def format_row(r: TNEACutoff) -> dict[str, Any]:
-        return {
-            "college_code": r.college_code,
-            "college_name": r.college_name,
-            "branch_name": r.branch_name,
-            "community": r.community,
-            "cutoff_mark": r.cutoff_mark,
-            "difference": round(cast(float, r.cutoff_mark) - cutoff, 2),
-        }
-
-    res = {
-        "ambitious": [format_row(r) for r in dream_rows],
-        "target": [format_row(r) for r in target_rows],
-        "safe": [format_row(r) for r in safe_rows],
+    # The best seats of each tier; for ambitious ones, those nearest to reach.
+    tiers["ambitious"].sort(key=lambda r: (r["cutoff_mark"], r["college_code"]))
+    tiers["target"].sort(key=lambda r: (-r["cutoff_mark"], r["college_code"]))
+    tiers["safe"].sort(key=lambda r: (-r["cutoff_mark"], r["college_code"]))
+    return {
+        "ambitious": tiers["ambitious"][:8],
+        "target": tiers["target"][:10],
+        "safe": tiers["safe"][:8],
     }
-    if cache_key:
-        await set_cached_json(
-            cache_key, res, ttl_seconds=settings.CUTOFF_CACHE_TTL_SECONDS
-        )
-    return res

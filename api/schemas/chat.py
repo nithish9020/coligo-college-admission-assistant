@@ -61,6 +61,14 @@ class ChatResponse(BaseModel):
         description="Suggested follow-up questions relevant to the student query",
         examples=[["What is the fee structure for this branch?"]],
     )
+    cards: List[Dict[str, Any]] = Field(
+        default_factory=list,
+        description="Tables, charts and calendars to draw below the answer.",
+    )
+    message_id: Optional[int] = Field(
+        default=None,
+        description="Id of this answer, for POST /chat/feedback. Null if stateless.",
+    )
     calculated_cutoff: Optional[float] = Field(
         default=None,
         description="System-calculated TNEA cutoff out of 200 if student gave marks",

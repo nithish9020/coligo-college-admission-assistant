@@ -112,15 +112,3 @@ def make_cutoff_cache_key(
     clean_branch = branch.strip().lower()
     clean_community = community.strip().upper()
     return f"coligo:cutoff:{clean_college}:{clean_branch}:{clean_community}:{round_no}"
-
-
-def make_choice_filling_cache_key(
-    cutoff: float,
-    community: str,
-    branches: tuple[str, ...],
-    district: Optional[str] = None,
-) -> str:
-    """Generate a deterministic cache key for recommendation lists."""
-    branches_str = ",".join(sorted(b.strip().lower() for b in branches))
-    dist_str = (district or "all").strip().lower()
-    return f"coligo:choices:{cutoff:.1f}:{community.upper()}:{branches_str}:{dist_str}"

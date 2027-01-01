@@ -1,13 +1,14 @@
 import re
 import time
 from collections.abc import AsyncIterator
+from datetime import date
 from typing import Any, Dict, List, Tuple
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from api.core.config import settings
 from api.core.logging import get_logger
-from api.models import DocumentChunk, Escalation
+from api.models import DocumentChunk
 from api.services.conversation_service import (
     append_turn,
     format_history,
@@ -31,10 +32,13 @@ from api.services.numeric_verifier import (
     apply_numeric_verifier,
     validate_numeric_facts,
 )
+from api.services.portal.routing import open_escalation
 from api.services.query_normalizer import normalize_query
 from api.services.query_rewriter import condense_question
+from api.services.tnea_2026 import calendar_card
 from api.services.trace import (
     PipelineTrace,
+    add_card,
     end_trace,
     start_trace,
     timed,
@@ -478,6 +482,25 @@ async def _save_turns(
         )
 
 
+async def _note_gap(
+    db: AsyncSession, session_key: str | None, query_text: str, answer: str
+) -> None:
+    """Show staff the questions that had no answer."""
+    if session_key and not settings.EVAL_MODE:
+        from api.services.portal.gaps import note_answer
+
+        await note_answer(db, session_key, query_text, answer)
+
+
+async def _count_documents(
+    db: AsyncSession, session_key: str | None, chunk_ids: List[int]
+) -> None:
+    if session_key and not settings.EVAL_MODE:
+        from api.services.portal.usage import count_documents
+
+        await count_documents(db, chunk_ids)
+
+
 async def handle_rag_query(
     db: AsyncSession,
     query_text: str,
@@ -497,6 +520,8 @@ async def handle_rag_query(
         answer, sources = await _run_pipeline(
             db, query_text, session_key, system_calculated_cutoff, trace
         )
+        await _note_gap(db, session_key, query_text, answer)
+        await _count_documents(db, session_key, trace.chunk_ids)
     except Exception as e:
         logger.error(
             "rag_pipeline_failed",
@@ -554,12 +579,14 @@ async def _run_pipeline(
 
     # 1b. Check Instant FAQ Router (<50ms deterministic institutional facts).
     # Skipped in EVAL_MODE so every question is answered by the pipeline under test.
-    from api.services.faq_router import match_instant_faq
+    from api.services.faq_router import SCHEDULE_SOURCES, match_instant_faq
 
     faq_hit = None if settings.EVAL_MODE else match_instant_faq(query_text)
     if faq_hit:
         trace.path = "faq"
         ans, faq_sources = faq_hit
+        if faq_sources == SCHEDULE_SOURCES:
+            add_card("calendar", calendar_card(date.today(), system_calculated_cutoff))
         if conversation is not None:
             try:
                 await append_turn(db, conversation, "user", query_text)
@@ -627,9 +654,11 @@ async def _run_pipeline(
         answer = res.get("response_text", "")
         agent_sources = res.get("sources", [])
 
-        if not history_str and not settings.EVAL_MODE:
-            set_cached_rag_response(cache_key, answer, agent_sources)
-        sem.store(answer, agent_sources)
+        # The caches keep words only, so an answer with a card is made afresh.
+        if not trace.cards:
+            if not history_str and not settings.EVAL_MODE:
+                set_cached_rag_response(cache_key, answer, agent_sources)
+            sem.store(answer, agent_sources)
 
         await _save_turns(db, conversation, session_key, query_text, answer)
 
@@ -732,7 +761,9 @@ async def _run_pipeline(
         logger.warning("rag_search_returned_empty_context")
         if session_key:
             try:
-                db.add(Escalation(sender=session_key, query_text=query_text))
+                await open_escalation(
+                    db, session_key, query_text, "No document has the answer"
+                )
                 await db.commit()
             except Exception as e:
                 logger.error("escalation_logging_failed", error=str(e))
@@ -947,6 +978,7 @@ async def stream_rag_query(
             "that query in our database. Please ask about SKCET, PSG Tech, or other top colleges."
         )
         yield {"event": "delta", "text": empty_msg}
+        await _note_gap(db, session_key, query_text, empty_msg)
         yield {
             "event": "done",
             "full_text": empty_msg,
@@ -1005,6 +1037,8 @@ async def stream_rag_query(
             await db.commit()
         except Exception as e:
             logger.error("stream_history_save_failed", error=str(e))
+    await _note_gap(db, session_key, query_text, full_text)
+    await _count_documents(db, session_key, [c.id for c, _ in reordered_rows])
 
     yield {
         "event": "done",

@@ -1,19 +1,29 @@
 from datetime import datetime, timezone
-from typing import List
+from typing import Any, List
 
 from pgvector.sqlalchemy import Vector
 from sqlalchemy import DateTime, ForeignKey, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
+from api.core.access import CollegeScoped, own_or_public
 from api.core.database import Base
 
 
-class Document(Base):
+class Document(CollegeScoped, Base):
+    """A searchable source. Official TNEA documents have no college and are
+    public; college uploads carry their college and visibility."""
+
     __tablename__ = "documents"
 
     id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
     document_ref: Mapped[str] = mapped_column(
         String(1024), unique=True, nullable=False, index=True
+    )
+    college_id: Mapped[int | None] = mapped_column(
+        ForeignKey("colleges.id"), nullable=True, index=True
+    )
+    visibility: Mapped[str] = mapped_column(
+        String(20), default="PUBLIC", server_default="PUBLIC", nullable=False
     )
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
@@ -26,6 +36,10 @@ class Document(Base):
         back_populates="document",
         cascade="all, delete-orphan",
     )
+
+    @classmethod
+    def scope_criteria(cls, college_ids: list[int]) -> Any:
+        return own_or_public(cls, college_ids)
 
 
 class DocumentChunk(Base):

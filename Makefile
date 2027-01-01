@@ -1,4 +1,4 @@
-.PHONY: venv install-deps install-hooks setup lint format check dev clean streamlit
+.PHONY: venv install-deps install-hooks setup lint format check dev web web-dev web-check clean
 
 # Create virtual environment if it does not exist
 venv:
@@ -35,9 +35,17 @@ check:
 dev:
 	.venv/bin/uvicorn api.main:app --reload --port 8000 --no-access-log
 
-# Start the Streamlit visual admissions and analytics portal
-streamlit:
-	.venv/bin/streamlit run app/main.py --server.port 8501 --server.headless true
+# Build the web app; the API then serves it at / (portal) and /demo (chat)
+web:
+	cd web && pnpm install --frozen-lockfile && pnpm build
+
+# Web app with hot reload on http://localhost:5173; needs `make dev` running
+web-dev:
+	cd web && pnpm install --frozen-lockfile && pnpm dev
+
+# Lint, test and type-check the web app
+web-check:
+	cd web && pnpm lint && pnpm test && pnpm build
 
 # Clean up bytecode cache directories and temporary files
 clean:

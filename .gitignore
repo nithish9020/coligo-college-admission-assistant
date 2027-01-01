@@ -15,6 +15,7 @@ downloads/
 eggs/
 .eggs/
 lib/
+!web/src/lib/
 lib64/
 parts/
 sdist/
@@ -61,7 +62,7 @@ db.sqlite3-journal
 instance/
 .webassets-cache
 
-# Administration Portal — uploaded college logos/brochures
+# Uploaded college files from older versions
 uploads/
 
 # Sphinx documentation

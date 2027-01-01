@@ -4,6 +4,7 @@ from typing import List, Optional
 from sqlalchemy import Boolean, DateTime, ForeignKey, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
+from api.core.access import CollegeScoped
 from api.core.database import Base
 
 
@@ -12,11 +13,30 @@ class College(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
 
-    # Auth
-    email: Mapped[str] = mapped_column(
-        String(255), unique=True, nullable=False, index=True
+    # Hierarchy: a trust or group at the top, then colleges, campuses,
+    # departments and offices. Access flows down this tree.
+    parent_id: Mapped[Optional[int]] = mapped_column(
+        ForeignKey("colleges.id"), nullable=True, index=True
     )
-    hashed_password: Mapped[str] = mapped_column(String(255), nullable=False)
+    # Another unit whose staff also look after this one.
+    managed_by_id: Mapped[Optional[int]] = mapped_column(
+        ForeignKey("colleges.id"), nullable=True
+    )
+    entity_type: Mapped[str] = mapped_column(
+        String(20), default="COLLEGE", server_default="COLLEGE", nullable=False
+    )
+    code: Mapped[Optional[str]] = mapped_column(String(20), nullable=True)
+    short_name: Mapped[Optional[str]] = mapped_column(String(60), nullable=True)
+    deleted_at: Mapped[Optional[datetime]] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+
+    # Legacy single college login. Moved to portal_users at startup
+    # (schema_upgrade.py); nothing signs in with these any more.
+    email: Mapped[Optional[str]] = mapped_column(
+        String(255), unique=True, nullable=True, index=True
+    )
+    hashed_password: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
     is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
 
     # Basic Information
@@ -71,7 +91,7 @@ class College(Base):
     )
 
 
-class Course(Base):
+class Course(CollegeScoped, Base):
     __tablename__ = "courses"
 
     id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
@@ -109,7 +129,7 @@ class Course(Base):
     college: Mapped["College"] = relationship("College", back_populates="courses")
 
 
-class Facility(Base):
+class Facility(CollegeScoped, Base):
     __tablename__ = "facilities"
 
     id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
@@ -129,7 +149,7 @@ class Facility(Base):
     college: Mapped["College"] = relationship("College", back_populates="facilities")
 
 
-class Brochure(Base):
+class Brochure(CollegeScoped, Base):
     __tablename__ = "brochures"
 
     id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)

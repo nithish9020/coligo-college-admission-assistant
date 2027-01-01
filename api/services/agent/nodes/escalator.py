@@ -4,8 +4,9 @@ from langchain_core.runnables import RunnableConfig
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from api.core.logging import get_logger
-from api.models.escalation import Escalation
+from api.services.agent.nodes.router import HUMAN_REQUEST_REASON
 from api.services.agent.state import AgentState
+from api.services.portal.routing import open_escalation
 
 logger = get_logger(__name__)
 
@@ -24,12 +25,7 @@ async def escalator_node(state: AgentState, config: RunnableConfig) -> dict[str,
     )
 
     try:
-        escalation = Escalation(
-            sender=session_key,
-            query_text=f"[{reason}] {raw_message}",
-            status="pending",
-        )
-        db.add(escalation)
+        await open_escalation(db, session_key, raw_message, reason)
         await db.commit()
     except Exception as e:
         logger.error("failed_to_persist_escalation", error=str(e))
@@ -41,6 +37,13 @@ async def escalator_node(state: AgentState, config: RunnableConfig) -> dict[str,
         "• An officer will review your request. For immediate assistance, "
         "please visit the college admissions office or tneaonline.org."
     )
+
+    if reason == HUMAN_REQUEST_REASON:
+        response_text = (
+            "I have passed your question to the admission staff. "
+            "**Their reply will appear in this chat.**\n\n"
+            "You can keep asking me other questions while you wait."
+        )
 
     return {
         "response_text": response_text,

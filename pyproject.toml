@@ -30,9 +30,7 @@ dependencies = [
     "langchain-openai>=1.6.0",
     "langchain-google-genai>=4.4.0",
     "reportlab>=4.0.0",
-    "streamlit>=1.35.0",
-    "altair>=5.0.0",
-    "pandas>=2.0.0",
+    "python-docx>=1.1.0",
     "edge-tts>=6.1.12",
     "redis>=5.0.0",
     "flashrank>=0.2.8",
@@ -40,7 +38,7 @@ dependencies = [
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["api*", "app*"]
+include = ["api*"]
 
 [project.optional-dependencies]
 dev = [
@@ -69,21 +67,11 @@ select = [
 ignore = ["B008"]
 
 [tool.ruff.lint.per-file-ignores]
-# Streamlit view functions are long, linear UI code: each one walks through
-# form state, create-vs-edit modes and delete confirmations in sequence.
-# Splitting them to satisfy the complexity limit would fragment the page
-# layout without making it easier to follow. Everything under api/ stays
-# subject to the full rule set.
-"administration_portal/**" = ["C901", "E501", "E402"]
 # Frozen copies of superseded evaluation scripts, kept as a record only.
 "archive/**" = ["C901", "E501", "E402"]
-"app/**" = ["C901", "E501"]
 "api/routers/whatsapp.py" = ["C901", "E501"]
 "api/services/whatsapp_service.py" = ["C901", "E501"]
 "api/services/rag_service.py" = ["C901", "E501"]
-"api/routers/analytics.py" = ["C901", "E501"]
-"api/routers/escalation.py" = ["C901", "E501"]
-"api/services/analytics_service.py" = ["C901", "E501"]
 "api/services/message_formatter.py" = ["C901", "E501"]
 "api/services/embedding_service.py" = ["C901"]
 "api/services/query_normalizer.py" = ["C901", "E501"]
